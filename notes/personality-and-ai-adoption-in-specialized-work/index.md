@@ -101,35 +101,35 @@ These are practices to test, not a validated package: no study here compares the
 | Day 7, optional return | Send everyone the same 48-hour invitation to a comparable review. Offer an optional question about skipping. | Primary: logged reveals within 48 hours / triers with delivered invitations and observable outcomes. Exclude and tally withdrawals, failed deliveries, and missing logs separately from nonattendance. The attendee-only rate is descriptive. |
 | After the day-seven choice, short calibration task | For four new binary code-review decisions, commit to an answer, see fixed advice, then answer again. Assign balanced case/advice variants by a recorded random schedule and report how many invitees completed the task. | On initial disagreements, record corrections when the AI was right and decisions to keep a correct answer when it was wrong. Report both eligible counts and analyze the four decisions per participant as paired counts of successes and opportunities for each rate. |
 
-**Who enters the return estimate?**
+**Who enters the return estimate?** Anyone who never revealed advice on day one, or who was never validly invited back, sits outside the estimate. Both a closed window and an opened-but-unrevealed session count as no return.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#0b1220","lineColor":"#7c3aed"}}}%%
-flowchart LR
+%%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#0b1220","lineColor":"#7c3aed"},"flowchart":{"nodeSpacing":20,"rankSpacing":30}}}%%
+flowchart TB
     O["Offered review"] -->|revealed| T["Tried"]
-    O -->|did not reveal| X["Outside return estimate"]
-    T -->|valid invitation delivered| I["Eligible invited triers"]
-    T -->|no valid invitation| X
-    I -->|opened review| A["Attended"]
-    I -->|never opened| N["No attendance: no return"]
-    A -->|revealed| R["Day-seven reveal: numerator"]
-    A -->|no reveal| D["No reveal: no return"]
+    O -->|not revealed| X["Not in estimate"]
+    T -->|invited| I["Eligible triers"]
+    T -->|no invite| X
+    I -->|attended| A["Attended"]
+    I -->|did not attend| N["No return"]
+    A -->|revealed| R["Return: numerator"]
+    A -->|did not reveal| D["No return"]
     classDef default fill:#0b1220,stroke:#7c3aed,color:#e2e8f0
     linkStyle default color:#e2e8f0
 ```
 
-**How to score a disagreement** (binary pilot decisions). Each branch has its own denominator, and applying the same logic to a published clinical task requires that task’s outcome definitions.
+**How to score a disagreement** (binary pilot decisions). Each branch carries its own denominator; agreement leaves both empty. Applying the same logic to a published clinical task requires that task’s outcome definitions.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#0b1220","lineColor":"#7c3aed"}}}%%
+%%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#0b1220","lineColor":"#7c3aed"},"flowchart":{"nodeSpacing":18,"rankSpacing":26,"wrappingWidth":120}}}%%
 flowchart TD
-    P["Locked initial answer and fixed advice"] -->|agree| X["Outside disagreement denominators"]
-    P -->|disagree and test key favors AI| C["Eligible for correction"]
-    P -->|disagree and test key favors reviewer| H["Eligible for correct rejection"]
-    C -->|switch to advice| Y["Corrected initial error"]
-    C -->|keep initial answer| E["Initial error retained"]
-    H -->|keep initial answer| K["Correct answer retained"]
-    H -->|switch to advice| W["Error introduced"]
+    P["Locked answer + advice"] -->|agree| X["Excluded"]
+    P -->|key favors AI| C["Correction eligible"]
+    P -->|key favors reviewer| H["Rejection eligible"]
+    C -->|switch| Y["Corrected"]
+    C -->|keep| E["Error retained"]
+    H -->|keep| K["Correct retained"]
+    H -->|switch| W["Error introduced"]
     classDef default fill:#0b1220,stroke:#7c3aed,color:#e2e8f0
     linkStyle default color:#e2e8f0
 ```
