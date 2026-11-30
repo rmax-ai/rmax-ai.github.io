@@ -22,6 +22,8 @@ license: CC BY 4.0
 
 # Who Tries AI, Who Comes Back, and When Experts Trust It
 
+![A reviewer circles the point where two overlaid tracings diverge.](expert-review.jpg)
+
 > **Abstract.** Personality helps explain who explores AI. It gives much less guidance about when an expert will act on a particular answer. In pooled two-wave U.S. panel data, openness was associated with having tried a large language model; neither frequent use among users nor prospective uptake among baseline nonusers was conclusive. Enjoying effortful thinking predicted repeat activity among German ChatGPT visitors, yet the same trait had no detectable association with dermatologists’ reliance on diagnostic advice. Teams introducing AI should measure trial, voluntary return, and decision quality separately, and give specialists the evidence and authority to challenge a recommendation. (Angrisani et al., 2026; Kacperski et al., 2025; Küper et al., 2025)
 
 In one episode from an ethnography of 40 radiologists, a chest radiologist saw three places on a CT scan that the AI had marked as possible nodules. He had flagged none of them on his first read. He inspected each location on the CT images, added two findings to his assessment, and overruled the third. A dashboard could record one active user or two accepted suggestions. The radiologist could investigate each disagreement. (Lebovitz et al., 2022)
