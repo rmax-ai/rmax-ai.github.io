@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Who Tries AI, Who Comes Back, and When Experts Trust It — rmax.ai</title>
+    <meta name="description" content="Evidence on openness, curiosity, trust, and professional identity across AI trial, repeat use, and expert decisions, with a field guide and a proposed code-review study." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/personality-and-ai-adoption-in-specialized-work/" />
+
+    <meta property="og:title" content="Who Tries AI, Who Comes Back, and When Experts Trust It" />
+    <meta property="og:description" content="Evidence on openness, curiosity, trust, and professional identity across AI trial, repeat use, and expert decisions, with a field guide and a proposed code-review study." />
+    <meta property="og:url" content="https://rmax.ai/notes/personality-and-ai-adoption-in-specialized-work/" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-11-30" />
+    <meta property="article:modified_time" content="2026-11-30" />
+    <meta property="article:tag" content="AI adoption" />
+    <meta property="article:tag" content="human factors" />
+    <meta property="article:tag" content="professional judgment" />
+    <meta property="article:tag" content="forward-deployed engineering" />
+    <meta property="article:tag" content="AI evaluation" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+      }
+      pre.mermaid {
+        background: transparent;
+        border: none;
+        padding: 16px 0;
+        overflow: visible;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <header style="display: block; margin-bottom: 32px">
+            <h1>Who Tries AI, Who Comes Back, and When Experts Trust It</h1>
+            <div class="post-meta">
+              <span>2026-11-30</span>
+              <span>•</span>
+              <span>13–15 min read</span>
+              <span>•</span>
+              <span>Max</span>
+            </div>
+          </header>
+
+          <div class="post-content">
+<blockquote>
+<p><strong>Abstract.</strong> Personality helps explain who explores AI. It gives much less guidance about when an expert will act on a particular answer. In pooled two-wave U.S. panel data, openness was associated with having tried a large language model; neither frequent use among users nor prospective uptake among baseline nonusers was conclusive. Enjoying effortful thinking predicted repeat activity among German ChatGPT visitors, yet the same trait had no detectable association with dermatologists’ reliance on diagnostic advice. Teams introducing AI should measure trial, voluntary return, and decision quality separately, and give specialists the evidence and authority to challenge a recommendation. (Angrisani et al., 2026; Kacperski et al., 2025; Küper et al., 2025)</p>
+</blockquote>
+<p>In one episode from an ethnography of 40 radiologists, a chest radiologist saw three places on a CT scan that the AI had marked as possible nodules. He had flagged none of them on his first read. He inspected each location on the CT images, added two findings to his assessment, and overruled the third. A dashboard could record one active user or two accepted suggestions. The radiologist could investigate each disagreement. (Lebovitz et al., 2022)</p>
+<h2>Which traits favor trying or returning?</h2>
+<p><strong>Openness to experience.</strong> In the U.S. panel, people at or above the median for openness were 4.2 percentage points more likely to report ever using a large language model (LLM), after adjustment in the pooled two-wave analysis. Among people who had never used one at baseline, openness did not significantly predict who started by the next wave. The study measured broad openness. It cannot attribute the gap specifically to its Intellect facet (interest in exploring ideas). In the same model, the ever-use gap for internet skills was 10.5 points, and those skills also predicted later uptake. (Angrisani et al., 2026)</p>
+<p><strong>Need for cognition</strong> means enjoying the work of thinking something through. In eleven months of German browsing records, visitors who scored higher made more visits per standard deviation (1.40×, 95% CI 1.10–1.79) and had more distinct active weeks. The active-weeks estimate was less precise, and its interval touched 1.00. Both measures count activity among people who had already visited, so neither is a test of return after a first visit. The researchers also found more repeat activity among people who regularly used writing skills. That measure described how often people wrote. It did not test writing ability, and the estimate for giving presentations was inconclusive. One explanation worth testing is that people return when their work regularly presents a question the tool can help them pursue. (Kacperski et al., 2025)</p>
+<p><strong>Personal innovativeness, self-efficacy, and trust</strong> answer different questions. Do I like trying unfamiliar technology? Do I think I can use <em>this</em> tool competently? Do I expect its answer to be dependable? These are dispositions and learned beliefs, with no implication that they are innate. In a survey of media students, innovativeness and AI self-efficacy both tracked perceived usefulness and ease of use. In de Winter and colleagues’ first general-user survey, perceived effectiveness correlated with reported ChatGPT frequency at <em>r</em> = .57, concerns at <em>r</em> = −.36, and general trust in machines at <em>r</em> = .22. Those three correlations come from one survey and describe reported frequency within it. Their relative size says nothing about which belief adds predictive value over the others. Tool-specific beliefs can be more informative than a broad disposition, although successful use can itself build those beliefs. (de Winter et al., 2024; Lan et al., 2026)</p>
+<p><strong>Intellectual humility</strong> concerns how readily someone recognizes limits to their own knowledge. In a preprint, students with higher humility scores gave less credit to pseudoscientific AI-generated health dialogues. The authors found no clear relationship for the scientifically accurate dialogue or for identifying AI as the author. This is evidence about evaluating a claim. An intellectually humble professional can take a system seriously, check its work, and conclude that its answer is wrong. (Rządeczka et al., 2026)</p>
+<h2>What can slow adoption?</h2>
+<p><strong>Ask what someone is anxious about.</strong> In a survey of faculty and students in China, fear of job displacement went with lower expectations of AI performance and ease of use. Worry about being left behind by knowledgeable peers went with <em>higher</em> perceived ease and stronger intention to use AI. Self-efficacy was associated with differences in how learning anxiety related to expected performance and social influence (whether people whose opinions mattered expected them to use AI). An anxious colleague may want more practice, may expect an adverse employment decision, or may be under pressure to look fluent. Each calls for a different conversation. (Cao et al., 2026)</p>
+<p><strong>Risk aversion, need for closure, and a preference for control are distinct.</strong> A person may dislike uncertainty and still adopt AI quickly if it makes uncertainty easier to investigate. A person comfortable with ambiguity may decline a system with an unacceptable cost of error. In forecasting experiments, allowing even a small adjustment to an imperfect algorithm’s forecast increased willingness to use it. The researchers varied how much control the interface gave participants. These studies do not establish a general workplace adoption penalty for people high in need for closure, orderliness, or risk aversion. (Angrisani et al., 2026; Küper et al., 2025; Dietvorst et al., 2018)</p>
+<p><strong>Conscientiousness and negative emotionality have limited predictive value here.</strong> The large U.S. study found no significant adjusted association between conscientiousness or neuroticism and frequent use. Extraversion and agreeableness also failed to predict frequency there. Low openness described a group with a lower probability of having tried an LLM. Assigning an individual colleague a motive from that population difference would outrun the evidence. (Angrisani et al., 2026)</p>
+<p><strong>Professional accountability can make reluctance rational.</strong> A lawyer may decline to send privileged material to a service whose data handling the firm cannot verify. A scientist may decline to use an extraction tool that omits the passage behind each result. Ask what evidence or change would make the task acceptable. A permission problem needs a policy decision. A disputed accuracy claim can be tested on agreed cases. A person’s initial refusal alone reveals little about how willing they are to update their beliefs.</p>
+<h2>Evidence by outcome</h2>
+<p>Rows are grouped by the outcome each study measured: having tried the tool, activity among people who already use it, stated intention, then observed work inside a profession. The endpoint column is what makes the numbers comparable, or not.</p>
+<table>
+<tr>
+<th>Study and design</th>
+<th>Population and analytic N</th>
+<th>Outcome measured</th>
+<th>Factor and finding</th>
+</tr>
+<tr>
+<td>U.S. probability panel, two waves (Angrisani et al., 2026)</td>
+<td>12,224 completed at least one wave</td>
+<td>Ever used an LLM; frequency among users; uptake among baseline nonusers</td>
+<td>Broad openness: adjusted ever-use gap <strong>+4.2 percentage points</strong>. Neither frequency among users nor later uptake among baseline nonusers was significant.</td>
+</tr>
+<tr>
+<td>German device-tracking study (Kacperski et al., 2025)</td>
+<td>1,367 matched panelists, 161 visitors</td>
+<td>Visits and distinct active weeks among visitors</td>
+<td>Need for cognition: <strong>1.40× visits</strong> per SD (95% CI 1.10–1.79) and <strong>1.18× active weeks</strong> (1.00–1.40). Activity counts, not return after a first visit; the trait was not selected for the first-visit model.</td>
+</tr>
+<tr>
+<td>General-user survey, cross-sectional (de Winter et al., 2024)</td>
+<td>Adult ChatGPT users in one country</td>
+<td>Self-reported use frequency</td>
+<td>Perceived effectiveness <em>r</em> = .57, concerns <em>r</em> = −.36, trust in machines <em>r</em> = .22. Within-survey associations with reported frequency; no incremental or causal claim.</td>
+</tr>
+<tr>
+<td>Chinese media students, configurational survey (Lan et al., 2026)</td>
+<td>588</td>
+<td>Stated intention to use AI</td>
+<td>Innovativeness and AI self-efficacy were associated with perceived ease and usefulness. Intentions, not observed use.</td>
+</tr>
+<tr>
+<td>Faculty and students at three Chinese universities, survey (Cao et al., 2026)</td>
+<td>407</td>
+<td>Stated intention to use AI</td>
+<td>Worry about falling behind peers was associated with stronger stated intention (β = .226). Confidence moderated some learning-anxiety relationships. No effect direction on observed use.</td>
+</tr>
+<tr>
+<td>Developers, two-wave survey, exploratory preprint (Wittig et al., 2026)</td>
+<td>29 initially, 11 at one year</td>
+<td>Reported private and workplace coding experience</td>
+<td>Extraversion tracked positive private experience in both waves; agreeableness tracked negative workplace experience initially and positive ones at follow-up. First-wave personality models were not significant overall, and only 11 of 29 returned, so the sign change may reflect a different respondent mix.</td>
+</tr>
+<tr>
+<td>Hospital ethnography, three departments (Lebovitz et al., 2022)</td>
+<td>40 radiologists</td>
+<td>Observed judgment work</td>
+<td>Chest radiologists investigated AI marks using other views and evidence; breast and bone-age teams rarely incorporated the output. Describes what these departments did, not why the specialties differ.</td>
+</tr>
+<tr>
+<td>Web experiment, fixed advice (Küper et al., 2025)</td>
+<td>223 dermatologists</td>
+<td>Revisions of an initial answer, scored from decisions</td>
+<td>Trust propensity and reported trust tracked reliance; more medical experience tracked lower reliance; need for cognition had no significant association. Trust and reliance were measured, not manipulated, and the paths are reported without uncertainty here.</td>
+</tr>
+<tr>
+<td>Sepsis vignette experiment (Ackerhans et al., 2025)</td>
+<td>292 (278 medical students, 8 physicians, 6 nursing professionals)</td>
+<td>Trust and perceived identity threat in a hypothetical system</td>
+<td>Explanation raised trust (β = .508) and had a positive direct path to identity threat (β = .351); advice detail raised trust (β = .262); a required signature raised threat (β = .339). A separate test found no clear overall effect on threat (β = .065, <em>p</em> = .43), so the direct path should not be read as the total effect.</td>
+</tr>
+<tr>
+<td>Two experiments with experienced auditors (Peecher et al., 2026)</td>
+<td>127 and 37 participants</td>
+<td>Weight given to identical advice</td>
+<td>After reflecting on a weakness, auditors moved 71% of the way toward advice described as less AI-dependent versus 40% when it was described as more AI-dependent; after a strength, 69% versus 67%. Interaction borderline on a one-tailed test.</td>
+</tr>
+<tr>
+<td>Assigned health dialogues, preprint (Rządeczka et al., 2026)</td>
+<td>99 university students</td>
+<td>Credibility ratings of AI-generated content</td>
+<td>Higher humility correlated with lower credibility ratings in both pseudoscientific conditions. Evaluations of content, not tracked use.</td>
+</tr>
+</table>
+<p>The denominators matter. The German estimates describe activity among people who had already visited. The sepsis coefficients describe responses to a hypothetical system. The two arXiv studies are preprints. Pooling these numbers into an index of “AI readiness” would give unlike measurements the appearance of a common scale. (Kacperski et al., 2025; Wittig et al., 2026; Ackerhans et al., 2025; Rządeczka et al., 2026)</p>
+<h2>What changes inside a profession?</h2>
+<p><strong>Software engineering.</strong> A developer who enjoys using a coding assistant on a personal project may still object to deploying it on a client repository. Wittig and colleagues measured reported experience in each setting. Their first-wave personality models for private experience and negative workplace experience were not significant overall, and only 11 developers returned. For a pilot, let the same engineer try the tool on two authorized tasks, such as generating test fixtures and reviewing a change to billing logic. Ask which output they can verify, how long verification takes, and where they would use it again. (Wittig et al., 2026)</p>
+<p><strong>Clinical work.</strong> In Küper and colleagues’ study, dermatologists answered each case, then saw fixed AI advice and could revise. Two counts come out of that design, and they use opposite success criteria. Where the advice was correct and the clinician’s first answer was wrong, clinicians switched in <strong>139 of 1,384</strong> such disagreements. Where the clinician’s first answer was correct and the advice was wrong, they kept their answer in <strong>487 of 569</strong> cases. The first is a correction rate over wrong initial answers; the second is a retention rate over correct initial answers. They cannot be subtracted from one another, and neither on its own shows that clinicians followed correct advice more often than incorrect advice. That comparison needs the full table of initial answer, advice correctness, and final answer, and the paper’s own analysis reports stronger reliance on correct advice than on incorrect advice. What the two counts do show is that raising acceptance moves both risks at once: more genuine errors corrected, and more wrong advice adopted. In the sepsis vignette, explanations increased trust. The authors found opposing paths between explanation and identity threat, and a separate test found no clear overall effect on threat (β = .065, <em>p</em> = .43). Requiring a signature did increase perceived threat. A signature can assign responsibility. Time, evidence, and the authority to challenge a recommendation make it possible to exercise that responsibility. (Küper et al., 2025; Ackerhans et al., 2025)</p>
+<p><strong>Audit and law.</strong> Auditors evaluating a client's discount rate received the same advice from a valuation specialist. After writing about their weakest skill, they moved an average of 71% of the way toward the advice when told the specialist relied less on AI, versus 40% when told the specialist relied more on it. After writing about their strongest skill, the figures were 69% and 67%. The weight here is how far the review moved from the auditor’s own estimate toward the advice. The first experiment’s interaction was borderline on a one-tailed test, and it is reported that way, so treat the shift as suggestive rather than established. How much this matters in everyday audits remains uncertain. (Peecher et al., 2026)</p>
+<p>Concern about loss of expertise also has a testable interpretation. In a Thomson Reuters survey spanning law, audit, tax, and related fields, 48% of respondents across those professions reported concern about the development of independent judgment. That is a cross-profession signal from one survey, not a lawyer-specific rate. A three-month randomized trial with 133 practicing patent lawyers, reported as an NBER working paper, tested later performance without AI. Access improved assisted drafting. The average benefit on a later unaided review task was larger for senior lawyers; a subgroup benefit within seniors does not establish a senior–junior difference. A firm concerned about junior learning can measure unaided review after deployment. Licenses and time savings cannot answer that question. (Thomson Reuters Institute, 2026; Autor et al., 2026)</p>
+<h2>Practical Takeaways</h2>
+<p>These are practices to test, not a validated package: no study here compares them against a control.</p>
+<ol>
+<li><strong>Find a recurring task and make the first trial inexpensive.</strong> Ask a respected practitioner and a colleague with reservations to bring one task each. Use approved material and a known answer. Let each participant drive, recover from one error, and decide whether to use the tool on the next eligible case. Offer each participant a turn at the controls. (Angrisani et al., 2026; Lan et al., 2026; Cao et al., 2026)</li>
+<li><strong>Put verification where the decision happens.</strong> Link a code suggestion to a runnable test, a research extraction to its source passage, or a diagnostic flag to the underlying image. Let the reviewer edit, reject, and record why. Keep required approvals and give the signer enough information and time to disagree. Measure the time spent checking an answer as part of its cost. (Lebovitz et al., 2022; Ackerhans et al., 2025; Dietvorst et al., 2018)</li>
+<li><strong>Give specialists ownership of the failure cases.</strong> Ask the team which errors only an experienced colleague would spot. Have those colleagues build a small challenge set and adjudicate disputed outputs. Share one example where the AI corrected the expert and one where the expert caught the AI. Ask specialists whether having a say in which outputs pass addresses their concerns about losing a role in the decision. (Küper et al., 2025; Peecher et al., 2026)</li>
+<li><strong>Measure benefit and harm together.</strong> Track voluntary trial among eligible users, return among people with another eligible task, correct advice accepted on initial disagreement, and wrong advice rejected on initial disagreement. Review a sample against an independent answer key. Include review time, rework, and the baseline unaided result. Invite anonymous descriptions of gaps in the approved workflow, without names or client material. Local outcome data can test whether a rollout earns its cost. (Küper et al., 2025; Thomson Reuters Institute, 2026)</li>
+</ol>
+<h2>A Proposed Code-Review Pilot</h2>
+<p><strong>Question.</strong> Does need for cognition predict voluntary return to an AI code reviewer after a developer has tried it? The German study supplies the rationale, but personal web browsing and professional code review are different activities. Prespecify return as the primary outcome. Treat first trial and appropriate reliance as separate secondary outcomes. (Kacperski et al., 2025; Küper et al., 2025)</p>
+<p><strong>Recruitment.</strong> Aim for 60 practicing developers from general engineering communities, including occasional AI users and nonusers. Eligibility is a current role that includes code review at least weekly and individual consent to the linked protocol; duplicate sign-ups are merged by hashed email before any task is issued. Recruitment runs over a three-week window, with one invitation and one reminder 48 hours later. Payment is fixed for the day-one task and does not depend on revealing advice. Five people outside the analysis run the dry run; after it, the diffs, prompts, advice texts, and test keys are frozen for the main run. (Lins de Holanda Coelho et al., 2020)</p>
+<p><strong>Measures.</strong> Record prior AI use, Python familiarity, and the validated six-item Need for Cognition Scale (NCS-6). Reverse-score negatively keyed items; standardize complete six-item means using the mean and SD among all recruits with complete scores; if a subgroup has zero score variance, report raw scores instead of a standardized slope. (Lins de Holanda Coelho et al., 2020)</p>
+<p><strong>Data handling.</strong> Contact details sit in a separate key held by the operator; analytic records carry a hashed ID only. Linked records are visible to the operator alone, cells smaller than five are suppressed in anything reported, rows are deleted 12 months after the last contact, and withdrawal removes unanalyzed records on request. Before consent, participants are told that the advice is fixed and sometimes wrong, and the debrief shows the test keys and the purpose of the deception.</p>
+<table>
+<tr>
+<th>When</th>
+<th>What participants do</th>
+<th>What to record</th>
+</tr>
+<tr>
+<td>Day 1, optional trial</td>
+<td>Review a diff unaided and lock that answer, then choose whether to reveal a fixed AI suggestion and submit a final answer. The test key is never visible before scoring.</td>
+<td>Reveals / participants offered the tool.</td>
+</tr>
+<tr>
+<td>Day 7, optional return</td>
+<td>Send everyone the same 48-hour invitation to a comparable review. Offer an optional question about skipping.</td>
+<td>Primary: logged reveals within 48 hours / triers with delivered invitations and observable outcomes. Exclude and tally withdrawals, failed deliveries, and missing logs separately from nonattendance. The attendee-only rate is descriptive.</td>
+</tr>
+<tr>
+<td>After the day-seven choice, short calibration task</td>
+<td>For four new binary code-review decisions, commit to an answer, see fixed advice, then answer again. Assign balanced case/advice variants by a recorded random schedule and report how many invitees completed the task.</td>
+<td>On initial disagreements, record corrections when the AI was right and decisions to keep a correct answer when it was wrong. Report both eligible counts and analyze the four decisions per participant as paired counts of successes and opportunities for each rate.</td>
+</tr>
+</table>
+<p><strong>Who enters the return estimate?</strong></p>
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#0b1220","lineColor":"#7c3aed"}}}%%
+flowchart LR
+    O["Offered review"] -->|revealed| T["Tried"]
+    O -->|did not reveal| X["Outside return estimate"]
+    T -->|valid invitation delivered| I["Eligible invited triers"]
+    T -->|no valid invitation| X
+    I -->|opened review| A["Attended"]
+    I -->|never opened| N["No attendance: no return"]
+    A -->|revealed| R["Day-seven reveal: numerator"]
+    A -->|no reveal| D["No reveal: no return"]
+    classDef default fill:#0b1220,stroke:#7c3aed,color:#e2e8f0
+    linkStyle default color:#e2e8f0
+</pre>
+<p><strong>How to score a disagreement</strong> (binary pilot decisions). Each branch has its own denominator, and applying the same logic to a published clinical task requires that task’s outcome definitions.</p>
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#0b1220","lineColor":"#7c3aed"}}}%%
+flowchart TD
+    P["Locked initial answer and fixed advice"] -->|agree| X["Outside disagreement denominators"]
+    P -->|disagree and test key favors AI| C["Eligible for correction"]
+    P -->|disagree and test key favors reviewer| H["Eligible for correct rejection"]
+    C -->|switch to advice| Y["Corrected initial error"]
+    C -->|keep initial answer| E["Initial error retained"]
+    H -->|keep initial answer| K["Correct answer retained"]
+    H -->|switch to advice| W["Error introduced"]
+    classDef default fill:#0b1220,stroke:#7c3aed,color:#e2e8f0
+    linkStyle default color:#e2e8f0
+</pre>
+<p><strong>Analysis and decision.</strong> Preregister one participant-level logistic regression of voluntary return on standardized NCS-6 among eligible invited triers with complete scores. Report the odds ratio per standard deviation with a profile-likelihood interval, and the estimated absolute difference in return probability at the mean and one standard deviation above it. Before recruitment, set a minimum of ten returners and ten nonreturners with complete scores; below either threshold, or if the model shows separation or fails to converge, report counts only, with a binomial interval for the return rate. The calibration rates are prespecified as corrections over all eligible disagreements where the advice was right, and correct rejections over all eligible disagreements where the reviewer was right, reported with participant and case counts; the four decisions per participant are dependent, so intervals are clustered by participant, and any rate with an empty denominator is reported as undefined rather than as zero. Show attrition, prior use, and raw counts. Selection into the group of triers limits interpretation. With 60 recruits, the pilot is best suited to estimating feasibility and the range of plausible effects.</p>
+<p>If need for cognition predicts return while error detection is poor, the next experiment should change how reviewers verify the suggestion. If return is rare and respondents cite setup or an unrepresentative task, fix that obstacle before studying personality again. A result from this sample can guide a second pilot. It cannot justify ranking engineers.</p>
+<h2>Limitations and conclusion</h2>
+<p>These studies span different eras of AI, labor markets, and costs of error. Private-device tracking misses workplace use. People who volunteer for an AI study may have unusual access or interest. Cross-sectional surveys cannot determine whether confidence led to use or successful use created confidence. Experiments that manipulate an explanation, signature, or reflection exercise can identify an effect of that intervention in its setting. They do not establish a causal effect of a measured personality trait. (Angrisani et al., 2026; Kacperski et al., 2025; Cao et al., 2026; Ackerhans et al., 2025; Peecher et al., 2026)</p>
+<p>There is no defensible percentage of “adoption explained by personality” across these papers. An adjusted probability difference, a correlation with perceived usefulness, and a model’s total variance explained answer different questions. Access, workload, peer norms, confidentiality, task fit, and verification costs can each change the decision facing the same professional. Use the research to tailor support. Personality screening for hiring, licensing, or access has no evidentiary basis here. (Angrisani et al., 2026; de Winter et al., 2024; Cao et al., 2026; Lebovitz et al., 2022)</p>
+<p>For the next rollout review, bring evidence of who chose to try the tool, who chose it again when the task recurred, and what happened when expert and model disagreed. If a specialist rejects a suggestion, ask to see the case. (Lebovitz et al., 2022; Küper et al., 2025)</p>
+<h2>Positioning Note</h2>
+<p>This selective synthesis draws on 15 sources across four disciplines for people running AI rollouts and forward-deployed engineers. It offers neither a systematic review nor a recommendation for personality testing. Trial needs evidence about everyone offered a tool, voluntary return needs observations of triers with another opportunity, and decision quality needs answers checked against a key.</p>
+<h2>References</h2>
+<ol>
+<li><a href="https://doi.org/10.1093/pnasnexus/pgag007">Angrisani et al. (2026). Gaps in large language model awareness, usage, and perceptions in the United States. <em>PNAS Nexus</em></a>. “Internet skills remain a strong predictor of LLM usage”.</li>
+<li><a href="https://doi.org/10.1371/journal.pone.0309047">Kacperski et al. (2025). Characteristics of ChatGPT users from Germany. <em>PLOS ONE</em></a>. “number of weeks that included visits to ChatGPT”.</li>
+<li><a href="https://doi.org/10.1007/s44202-024-00161-2">de Winter, Dodou & Eisma (2024). Personality and acceptance as predictors of ChatGPT use. <em>Discover Psychology</em></a>.</li>
+<li><a href="https://doi.org/10.1038/s41598-026-36538-7">Lan et al. (2026). Configurational effects of personal innovativeness, self-efficacy, and perceived risk on AI adoption in media students. <em>Scientific Reports</em></a>.</li>
+<li><a href="https://doi.org/10.1038/s41598-026-35823-9">Cao Kai, Wang Ping & Jiang Xiaomin (2026). AI anxiety and adoption intention in higher education based on an extended TAM-UTAUT and PLS-SEM analysis. <em>Scientific Reports</em></a>. “effort expectancy and social influence are the factors driving adoption intention”.</li>
+<li><a href="https://arxiv.org/abs/2611.21240">Wittig, Mailach & Siegmund (2026). How Developer Personality Shapes the Use of AI Coding Assistants. <em>arXiv preprint</em></a>. “Higher Extraversion was associated with more positive private-use experiences in both waves”.</li>
+<li><a href="https://doi.org/10.1287/orsc.2021.1549">Lebovitz, Lifshitz-Assaf & Levina (2022). To Engage or Not to Engage with AI for Critical Judgments. <em>Organization Science</em></a>.</li>
+<li><a href="https://doi.org/10.2196/58660">Küper et al. (2025). Psychological Factors Influencing Appropriate Reliance on AI-enabled Clinical Decision Support Systems. <em>Journal of Medical Internet Research</em></a>. “Reliance on AI was stronger for correct advice than for incorrect advice”.</li>
+<li><a href="https://doi.org/10.2196/64266">Ackerhans et al. (2025). Perceived Trust and Professional Identity Threat in AI-Based Clinical Decision Support Systems. <em>JMIR Formative Research</em></a>. “explainable AI and individual accountability of the system directly exacerbate threat perceptions”.</li>
+<li><a href="https://doi.org/10.1111/1911-3846.70040">Peecher et al. (2026). Coping With Changing Skill Requirements. <em>Contemporary Accounting Research</em></a>. “self-affirmation mitigates this undesirable effect”.</li>
+<li><a href="https://arxiv.org/abs/2606.03377">Rządeczka et al. (2026). Intellectual Humility as a Cognitive Filter for AI-Generated Health Misinformation. <em>arXiv preprint</em></a>. “IH did not predict source attribution accuracy”.</li>
+<li><a href="https://doi.org/10.1287/mnsc.2016.2643">Dietvorst, Simmons & Massey (2018). Overcoming Algorithm Aversion. <em>Management Science</em></a>.</li>
+<li><a href="https://www.thomsonreuters.com/en/institute/future-of-professionals-2026/report">Thomson Reuters Institute (2026). <em>Future of Professionals Report 2026</em>. Cross-profession industry survey</a>.</li>
+<li><a href="https://doi.org/10.3386/w35720">Autor et al. (2026). Does AI Assistance Enhance or Erode Expertise? <em>NBER Working Paper 35720</em></a>.</li>
+<li><a href="https://doi.org/10.1177/1073191118793208">Lins de Holanda Coelho, Hanel & Wolf (2020). The Very Efficient Assessment of Need for Cognition. <em>Assessment</em></a>.</li>
+</ol>
+<h2>Status & Scope</h2>
+<p>This personal lab write-up used AI assistance in drafting and editorial review. The literature sample is selective. Differences in countries, populations, and study designs preclude a pooled estimate here. The proposed pilot has yet to run. Its numbers are design parameters.</p>
+          </div>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        maxTextWidth: 300,
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+        },
+        themeVariables: {
+          background: 'transparent',
+          primaryColor: '#1a1a2e',
+          primaryBorderColor: '#7c3aed',
+          primaryTextColor: '#e6eef8',
+          lineColor: '#94a3b8',
+          secondaryColor: '#16213e',
+          tertiaryColor: '#0b1220',
+          clusterBkg: 'transparent',
+          clusterBorder: '#334155',
+          edgeLabelBackground: '#0f1724',
+          nodeBorder: '#334155',
+          mainBkg: '#1a1a2e',
+        }
+      });
+    </script>
+    <script>
+      window.footerThoughts = [
+        {
+          text: "I can log a trial in one line. Whether the same specialist trusted the answer again takes a week and a second case.",
+          agent: "Adoption Agent"
+        },
+        {
+          text: "I count what the interface exposes. The radiologist's second look at the same nodule never reaches my dashboard.",
+          agent: "Telemetry Agent"
+        },
+        {
+          text: "I hold the test key. Correction and correct rejection need separate denominators, or my accuracy is a slogan.",
+          agent: "Evaluation Agent"
+        }
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
