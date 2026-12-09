@@ -49,6 +49,9 @@ Reference harness for running coding agents as bounded, verifiable search over r
 
 [View all →](/notes/)
 
+### [The Verification Frontier](/notes/the-verification-frontier/)
+What a failed Collatz campaign, a working C compiler and a perovskite solar cell tell us about where AI can accelerate discovery.
+
 ### [Who Tries AI, Who Comes Back, and When Experts Trust It](/notes/personality-and-ai-adoption-in-specialized-work/)
 *November 30, 2026* — Evidence on openness, curiosity, trust, and professional identity across AI trial, repeat use, and expert decisions, with a field guide and a proposed code-review study.
 

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Verification Frontier — rmax.ai</title>
+    <meta name="description" content="What a failed Collatz campaign, a working C compiler and a perovskite solar cell tell us about where AI can accelerate discovery." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/the-verification-frontier/" />
+
+    <meta property="og:title" content="The Verification Frontier" />
+    <meta property="og:description" content="What a failed Collatz campaign, a working C compiler and a perovskite solar cell tell us about where AI can accelerate discovery." />
+    <meta property="og:url" content="https://rmax.ai/notes/the-verification-frontier/" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:modified_time" content="2026-12-09" />
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+      }
+      pre.mermaid {
+        background: transparent;
+        border: none;
+        padding: 16px 0;
+        overflow: visible;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      .scroll { overflow-x: auto; }
+      .scroll table { min-width: 40rem; }
+      .companions { border-top: 1px solid var(--muted); }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+<h1 id="the-verification-frontier">The Verification Frontier</h1>
+<p class="post-meta">December 9, 2026 • 12–14 min read • Max</p>
+<p>In May 2026, a team studying open mathematical problems described an unusual division of labor. Researchers chose conjectures. Several AI agents tried to prove them. After each edit, Lean, a proof assistant, returned either an accepted step or a precise account of what still needed proving. In one version, the agents searched independently. In another, an evolutionary algorithm coordinated their attempts. The more elaborate system resolved nine of 353 open Erdős problems in the study. The simpler system reproduced those successes, though some were more expensive to find. Both the nine and the 353 matter. <a href="https://arxiv.org/abs/2605.22763">Tsoukalas et al., May 21</a></p>
+<p>Software engineers will recognize the working arrangement. Someone who can state a requirement and run a reliable test can delegate many attempts at satisfying it. A mathematician with a formal conjecture can now do something similar, with an unusually strong guarantee about the answer and almost no guarantee about how to find it.</p>
+<p>I call the boundary between those situations and the rest of expert work the <strong>verification frontier</strong>. My hypothesis is that its location helps predict where agents will change work fastest. Cheap checks are only one condition. The check must cover something people care about, failures must help direct the next attempt, and successes must survive reuse. A compiler, a proof kernel and a solar-cell test rig each satisfy a different part of that bargain.</p>
+<h2 id="i.-why-software-engineering-moved-first">I. Why software engineering moved first</h2>
+<p>Software had an unusual head start. Long before language models, programmers had arranged for a machine to tell them what a proposed change did. A compiler locates an ill-typed expression. A regression test preserves an example of a previous mistake. Continuous integration runs those checks in a reproducible environment. Static analysis can rule out classes of errors, a benchmark can expose a slower implementation, and production traces can reveal a sequence of events nobody thought to test. These instruments answer different questions. Their combination gives an agent somewhere productive to go after its first guess fails.</p>
+<p>Consider Nicholas Carlini’s experiment at Anthropic. A team of Claude instances built a C compiler capable of compiling the Linux kernel. When agents working on the same failing build converged on the same bug, adding workers bought little. GCC, an existing compiler, supplied the missing instrument. By mixing object files produced by the two compilers, the harness could isolate failures to smaller portions of Linux. That made distinct pieces of the problem available to different workers. A change in <em>diagnosis</em> unlocked parallelism. A successful kernel build still left questions about generated-code quality and the rest of the C ecosystem. <a href="https://www.anthropic.com/research/building-c-compiler">Engineering report and repository, February 2026</a></p>
+<p>At OpenAI, a small engineering team reported shipping an internal beta product with Codex writing application code, tests and tooling. Engineers made the running application, logs and metrics accessible to agents and encoded architectural constraints in repository checks. The team reported roughly 1,500 merged pull requests in five months. That documents an organizational change. Estimating its productivity effect would require a comparable team, comparable requirements and evidence about maintenance and incidents. Pull requests supply none of those denominators. <a href="https://openai.com/index/harness-engineering/">OpenAI’s account</a></p>
+<p>The counterevidence deserves equal billing. METR’s randomized early-2025 study found experienced contributors took 19% longer with AI on tasks in familiar repositories. Its February 2026 follow-up found that developers’ willingness to participate and their choice of tasks had changed, making the new effect difficult to estimate. Even the test itself can age badly. SWE-bench turned real GitHub issues into executable repair tasks. OpenAI later retired its Verified subset from its own evaluations, citing flawed tests and exposure of benchmark material during training. A professional team needs separate evidence that the program runs, that it satisfies an independently chosen specification and that it behaves acceptably after release. <a href="https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf">METR study</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/">Follow-up</a> · <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> · <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">Benchmark audit</a></p>
+<h2 id="ii.-mathematics-is-acquiring-a-discovery-engine">II. Mathematics is acquiring a discovery engine</h2>
+<p>A Lean theorem has a statement and a proof. Software called an elaborator translates the mathematician’s notation and proof instructions into a simpler language. A small kernel checks the resulting proof object against the statement, definitions and assumptions. Mathlib supplies reusable formal mathematics. An agent can invoke a library theorem, inspect the goals left over and try a different lemma. The kernel can settle whether the pieces fit. Deciding whether the theorem captures the original question requires reading the statement, including its quantifiers and hypotheses. <a href="https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/">Lean reference</a> · <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a></p>
+<p>The distinction was easier to miss at the Olympiad. DeepMind’s AlphaProof and its specialized geometry system AlphaGeometry 2 jointly reached silver-medal standard on the 2024 competition, with people translating problems into formal language. The AlphaProof research appeared in <em>Nature</em> in November 2025. Olympiad setters already know that an elegant solution exists. Open problems offer no such service. In October 2026, OpenAI published a batch of mathematical results with Lean formalizations for many and provision for revisions. The release itself distinguished the papers from the subset with formal artifacts. <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/">Competition report</a> · <a href="https://www.natureasia.com/en/info/press-releases/detail/9147">Publication record</a> · <a href="https://openai.com/index/sharing-ai-progress-in-mathematics/">October release</a></p>
+<p>Erdős problem 728 illustrates what reuse looks like. Kevin Barreto operated GPT-5.2 Pro and Harmonic’s Aristotle on a question about divisibility of factorials. The human-readable write-up maps steps to named Lean lemmas. One invokes an existing Mathlib result expressing a divisibility calculation in terms of carries in arithmetic. A later researcher can follow precisely where the imported mathematics ends and the new argument begins. The problem catalogue also records how literal readings admit trivial cases. Choosing a strengthened statement that addresses the intended question was itself mathematical work. <a href="https://arxiv.org/abs/2601.07421">Proof and lemma map</a> · <a href="https://www.erdosproblems.com/728">Problem 728</a></p>
+<p>Collatz supplies the instructive failure. Repeatedly halve an even positive integer or triple an odd one and add one. Does every starting value reach one? (Formally: for all positive integers n, the orbit reaches 1. That restriction matters in the appendix.) Anton Shakov’s Principia campaign recorded verdicts for 97 approaches in July and August. Its round 50 reports an implication from two open hypotheses. One excludes infinite sequences whose sufficiently long prefixes all occupy a specified small region. The other excludes a divisibility condition required for nontrivial cycles; as literally worded in the notes it admits a one-word counterexample, so its domain must be restricted (references). The archived Lean skeletons contain <code>sorry</code>, a placeholder that admits a missing proof. On December 5, an independent account reported Shakov describing continuing Collatz work. I could verify neither a distinct December theorem stating fewer obligations nor an independent check discharging them. The exact summer statements are transcribed in the accompanying references. Collatz remains open. <a href="https://github.com/PrincipiaMathOrg/collatz/blob/main/RESEARCH_NOTES.md">Research notes</a> · <a href="https://github.com/PrincipiaMathOrg/collatz">Artifact inventory</a> · <a href="https://vibemathlab.com/news/subconscious-cusps-dense-primes-lean-2026-12">December account</a></p>
+<h2 id="iii.-the-economics-of-verification">III. The economics of verification</h2>
+<p>A first approximation is <strong>useful discovery throughput ≈ candidate generation rate × probability a candidate is genuinely useful × probability a useful candidate is successfully validated</strong>. The units are useful validations per unit time. This heuristic assumes enough checking capacity to keep up. If a lab can generate a thousand designs per day and assay ten, the relevant rate is the ten it selects. Ranking determines their hit rate. False positives consume follow-up capacity, and an assay that answers the wrong question can have excellent repeatability.</p>
+<p>Latency matters independently of cost. One hundred simultaneous measurements can reveal which candidate leads. Ten successive batches can use early failures to decide which region deserves the remaining measurements. A one-bit rejection may suffice when mutations of a good design often improve it. On a hard conjecture, a million rejections can leave the million-and-first attempt exactly where the first began. A counterexample or a precise unsolved subgoal is valuable because it changes the distribution of subsequent guesses.</p>
+<p>The strongest case for compounding comes from results that shorten later searches. In the Equational Theories Project, researchers mapped implications among 4,694 algebraic laws. If law A implies B and B implies C, the team can infer A implies C without launching another search. A single finite counterexample can also rule out multiple proposed implications. Here the structure of the question explains how verified knowledge accumulates. Contrast a library swollen with highly specific lemmas that a search engine cannot retrieve. To measure compounding, freeze the model and compute budget, vary access to earlier results, and compare performance on <em>new</em> problems. Counting yesterday’s proofs again would manufacture the effect. <a href="https://arxiv.org/abs/2512.07087">Equational Theories Project</a></p>
+<h2 id="iv.-which-sciences-come-next">IV. Which sciences come next?</h2>
+<p>The unit of comparison is the claim. Two claims about the same molecule can sit on opposite sides of the frontier. The time bands below indicate the relevant engineering scale, not measured field averages.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Candidate and evaluator</th>
+<th>Cost, latency and character</th>
+<th>Human decision or broken link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Software</td>
+<td>Patch → types, tests, traces</td>
+<td>Cheap local checks in seconds to minutes. Live evidence accumulates over time.</td>
+<td>Owners choose invariants and interpret incidents. Tests sample behavior.</td>
+</tr>
+<tr class="even">
+<td>Mathematics</td>
+<td>Proof → kernel and axiom audit</td>
+<td>Usually inexpensive deterministic replay. Search can consume days.</td>
+<td>Mathematicians check intended meaning, novelty and significance.</td>
+</tr>
+<tr class="odd">
+<td>Semiconductors</td>
+<td>Circuit rewrite → equivalence checker, simulation, timing models</td>
+<td>Digital checks range from short runs to costly sign-off. Fabrication is slower still.</td>
+<td>Designers choose constraints. Logical equivalence leaves physical performance open.</td>
+</tr>
+<tr class="even">
+<td>Chemistry and materials</td>
+<td>Composition or process → simulation, robotic fabrication, measured performance</td>
+<td>Compute screens precede experimental batches. Aging can take weeks.</td>
+<td>Chemists interpret drift, scale effects and transfer between instruments.</td>
+</tr>
+<tr class="odd">
+<td>Biology and medicine</td>
+<td>Molecular design → structure prediction, automated assay, independent biological study</td>
+<td>Inference is relatively cheap. Assays consume samples and time. Clinical outcomes take longer.</td>
+<td>Scientists select controls and endpoints. An assay hit has limited reach into human physiology.</td>
+</tr>
+<tr class="even">
+<td>Physics and engineering</td>
+<td>Control policy → numerical simulator, constrained apparatus trial</td>
+<td>Simulations parallelize. Instrument access limits experimental validation.</td>
+<td>Physicists define operating limits and assess model discrepancy.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three experiments locate that boundary more precisely. DeepMind’s AlphaEvolve proposed removing unnecessary bits in a TPU arithmetic circuit. Designers validated the rewrite. The paper names the downstream synthesis toolchain that independently caught the same optimization. Earlier discovery at the design-description stage was real. An incremental gain in manufactured silicon cannot be inferred. <a href="https://arxiv.org/abs/2506.13131">AlphaEvolve technical report</a></p>
+<p>In perovskite photovoltaics, a team coupled molecular selection to automated device fabrication and measurement. Its April 2026 paper reports certified maximum-power-point efficiency of 27.18% for a small cell, and a separate 1,200-hour stability measurement. A robot can improve consistency across samples. It still takes 1,200 hours to observe what happens over 1,200 hours under that protocol. In plasma physics, researchers tested simulation-trained magnetic controllers on the TCV tokamak. That final experiment answered whether a policy transferred to a particular machine. Symbolic constraints and numerical simulation can eliminate candidates before anyone spends a discharge on them. <a href="https://pubmed.ncbi.nlm.nih.gov/41981326/">Solar-cell experiment</a> · <a href="https://deepmind.google/research/publications/30578/">TCV experiments</a></p>
+<p>Biology also challenges the thesis. AlphaFold 3 improved prediction of molecular complexes using accumulated experimental structures, although obtaining a fresh structure remains costly. Historical observations can amortize the price of validation across future predictions. Conversely, automated cell-culture measurements can close a loop around a narrow growth endpoint while leaving a proposed mechanism untested. Prediction, optimization and causal explanation have different evidentiary prices. <a href="https://www.nature.com/articles/s41586-024-07487-w">AlphaFold 3</a> · <a href="https://www.ebi.ac.uk/training/online/courses/alphafold/alphafold-3-and-alphafold-server/introducing-alphafold-3/what-alphafold-3-struggles-with/">Documented limitations</a> · <a href="https://doi.org/10.1038/s41598-025-89069-y">Automated laboratory study</a></p>
+<h2 id="v.-the-changing-role-of-experts">V. The changing role of experts</h2>
+<p>Imagine giving a mathematician another hundred agents. The scarce hour may now be the one spent deciding whether to strengthen a conjecture, split off a lemma or abandon a technically correct result already implicit in the literature. Give a device physicist another hundred candidate materials and the corresponding decision is which ten deserve instrument time, including the control that might invalidate the apparent winner.</p>
+<p>That is a plausible occupation for a research harness engineer. The work includes representing the question, distributing genuinely different searches, preserving failed attempts, exposing instruments to software and arranging independent acceptance tests. It also includes knowing when to interrupt the machinery. A scientist who notices every successful candidate exploits the same calibration artifact has made a more valuable contribution than another week of unattended search.</p>
+<h2 id="vi.-five-tests-for-2027">VI. Five tests for 2027</h2>
+<p>These forecasts concern new public evidence dated January–December 2027. Each misses if its threshold is absent by year-end.</p>
+<ol type="1">
+<li><strong>Mathematics, by June — high.</strong> Two independent teams will each publish a multi-agent proof of a previously open question with a replayable Lean artifact and outside confirmation of the statement’s meaning. Shared libraries make entry cheaper. Two wrappers around the same proof count once.</li>
+<li><strong>Software, by September — medium.</strong> Two maintained open-source projects will each merge at least three agent-authored changes under a required, machine-checked formal property. Narrow specifications make adoption economical. Optional demonstrations or tests over examples alone miss.</li>
+<li><strong>Scientific platforms, by September — medium.</strong> One public shared evaluation platform outside mathematics and software will publish independent reruns by two outside teams, each using identifiable versions of the candidates, inputs and scoring rules. Reusing instrumentation should lower setup costs. Internal reruns alone miss.</li>
+<li><strong>Laboratories, by December — medium.</strong> Two independent sites will prospectively run one shared automated experiment-selection protocol and publicly report every attempted batch against a baseline declared before the run. Transfer is the economic prize. Retrospective simulations or winner-only reports miss.</li>
+<li><strong>Expert work, by December — low.</strong> Three independent scientific employers will advertise roles explicitly combining agent search, evaluator ownership and domain validation. Split accountability creates demand for that combination. Generic AI-scientist vacancies miss.</li>
+</ol>
+<h2 id="vii.-what-could-prevent-this-revolution">VII. What could prevent this revolution?</h2>
+<p>Goodhart’s law becomes operational when an agent can spend all night finding the easiest way to satisfy a metric. Hidden tests, independent instruments, held-out samples and replication can reduce that vulnerability. They cost money, and a hidden test eventually becomes another training signal if queried often enough. Logging discarded hypotheses and publishing denominators help distinguish productive exploration from selection of a lucky result.</p>
+<p>Other obstacles are fundamental to the claim being made. Logical consistency cannot establish clinical benefit. Repeated measurements on one instrument cannot establish reproducibility elsewhere. A fast proof checker offers no lower bound on the chance that the next search finds a useful idea. As the easy cases disappear, correlated agents can burn increasing compute on increasingly similar failures. Better decomposition may rescue a particular search. No architecture promises a supply of fruitful decompositions.</p>
+<h2 id="the-next-infrastructure-for-intelligence">The next infrastructure for intelligence</h2>
+<p>Which disciplines can build machines capable of evaluating AI-generated work at scale? Look first within each profession, at the narrow claims for which someone can already specify a decisive observation. Then ask what happens to the <em>next</em> investigation after that observation comes in. A rejected candidate can expose a new constraint. A proved lemma can eliminate a whole family of searches. A measured material can calibrate the next experiment.</p>
+<p>That second use is where cumulative scientific progress becomes plausible. It offers no warrant for an exponential forecast. My bet for 2027 is more concrete: the most consequential instrument in some research groups will be the one that tells a hundred agents they are all making the same mistake.</p>
+<h2 id="practical-takeaways">Practical Takeaways</h2>
+<ul>
+<li>State the claim precisely enough to say which observation would settle it.</li>
+<li>Keep failed attempts and their diagnostics so the next search can rule out a route that already failed.</li>
+<li>Reserve instrument time for controls as well as promising candidates.</li>
+<li>Record how many candidates were tried so readers can judge what a successful result means.</li>
+</ul>
+<h2 id="positioning">Positioning</h2>
+<p>This personal-lab hypothesis asks where automated verification changes the work of domain experts. It is for researchers and engineers deciding which parts of an investigation to automate. It offers neither a benchmark nor a productivity estimate or a survey.</p>
+<h2 id="status-scope">Status &amp; Scope</h2>
+<p>This exploratory note uses evidence available through December 9, 2026. The five 2027 forecasts are pre-registered predictions to be scored in the companion scorecard. Citations were checked at source on December 9, 2026, and those checks will age as the sources change.</p>
+<aside class="companions" aria-labelledby="companions">
+<h2 id="companions">Companions</h2>
+<ul>
+<li><a href="/notes/the-verification-frontier/references/">Research references</a> — source dates, limitations and the Collatz appendix.</li>
+<li><a href="/notes/the-verification-frontier/scorecard/">2027 prediction scorecard</a> — thresholds, deadlines and rules for scoring the five forecasts.</li>
+<li><a href="/notes/the-verification-frontier/diagram-briefs/">Diagram briefs</a>: three specifications for figures not yet produced.</li>
+</ul>
+</aside>
+        </article>
+      </main>
+      <footer class="rmax-footer">
+        <div class="agent-quote"><span id="agent-thought">I can check a proof once someone states the claim.</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+    <script>
+      window.footerThoughts = [
+        "I can check a proof once someone states the claim.",
+        "I learn more from a failure when it rules out my next guess.",
+        "I need a different instrument to test a different claim."
+];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
