@@ -1,0 +1,48 @@
+%% ---- figure 1 ---- When a verified result changes the next search
+flowchart TD
+    subgraph g_attempt["Attempts"]
+        direction LR
+        g_gen["Generate"] --> g_eval["Evaluate"] --> g_out{"Verdict"}
+        g_out -->|"accepted"| g_ok(["Validated"])
+        g_out -.->|"diagnostic"| g_diag["counterexample"]
+        g_out -.->|"dead end"| g_false["false"]
+        g_false -.-> g_log[("log")]
+        g_diag -.-> g_gen
+    end
+    subgraph g_reuse["Reuse"]
+        direction LR
+        g_lib[("Library")] -.->|"if retrievable"| g_next["Next search"] -.-> g_example["Erdos 728 reuses Mathlib"]
+    end
+    g_ok ~~~ g_lib
+    g_log ~~~ g_lib
+    linkStyle 4 stroke:#ef4444,stroke-dasharray:6 3
+    class g_gen,g_eval,g_false,g_log neutral
+    class g_out,g_ok evaluation
+    class g_diag diagnostic
+    class g_lib,g_next,g_example positive
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef evaluation fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef diagnostic fill:#7f1d1d,stroke:#ef4444,color:#e6eef8
+    classDef positive fill:#14532d,stroke:#22c55e,color:#e6eef8
+
+%% ---- figure 3 ---- Where expert time goes in an agent-supervised research group
+flowchart TD
+    subgraph e_base["Baseline"]
+        direction LR
+        e_problem["Formulate"] --> e_route["Explore"] --> e_sample(["Evaluate"]) --> e_revise["Interpret"]
+    end
+    subgraph e_agents["Agent-supervised"]
+        direction LR
+        e_objective["Formulate"] --> e_assign["Explore"] --> e_eval(["Evaluate"]) --> e_review(["Review"]) --> e_decide{"Interpret"}
+        e_eval -.->|"cluster"| e_objective
+        e_review -.->|"disagreement"| e_objective
+    end
+    e_revise ~~~ e_objective
+    class e_problem,e_route,e_sample,e_revise neutral
+    class e_objective,e_assign search
+    class e_eval,e_review evaluation
+    class e_decide expert
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef search fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
+    classDef evaluation fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef expert fill:#7f1d1d,stroke:#ef4444,color:#e6eef8

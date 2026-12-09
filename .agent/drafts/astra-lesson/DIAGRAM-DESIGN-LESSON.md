@@ -36,6 +36,40 @@ Colour is never the ONLY signal (some readers are colour-blind, and the note app
 a colour with a distinct node shape or edge style. E.g. "diagnostic failure" is red AND a dashed
 edge; "uninformative rejection" is neutral AND a dotted edge.
 
+## 2b. MEASURED layout config — use exactly this, it took several rounds to find
+
+The house init block quoted in `MERMAID-PAGE-RUNTIME.md` is incomplete in two ways that cost real
+rounds on this note. Add these four keys:
+
+```js
+flowchart: { htmlLabels: true, useMaxWidth: true, wrappingWidth: 340,
+             nodeSpacing: 40, rankSpacing: 45, padding: 10 },
+themeVariables: { background: 'transparent', clusterBkg: 'transparent',
+                  clusterBorder: '#334155', /* …the rest of the house block… */ }
+```
+
+Measured effects on Figure 1 (same diagram source):
+
+| config | desktop h | mobile h | defect |
+|---|---|---|---|
+| house block as written | 1038 px | 623 px | white cluster boxes; edge labels overflowing their pills; subgraph title colliding with a node |
+| + `nodeSpacing/rankSpacing/padding` + `clusterBkg:'transparent'` | 920 px | 627 px | clean |
+
+- **`clusterBkg:'transparent'` is mandatory for subgraphs on this site.** Without it Mermaid paints
+  subgraph clusters in the theme's `mainBkg` white/near-white and the figure looks like a bright
+  rectangle punched into the dark page.
+- **`rankSpacing` and `nodeSpacing` are the height levers.** Defaults produce 100+ px gaps between
+  ranks on a TD chart. 40/45 is the point where labels still clear their neighbours.
+- **`direction LR` inside a TD subgraph does NOT do what you want** — Dagre dominated the layout and
+  still produced a single tall column. Do not use it as a width/height fix. Shape the graph instead.
+- **Edge labels are pills sized to their text.** A 4+ word label overflows its pill and collides with
+  neighbouring nodes. Keep edge labels to ONE OR TWO WORDS (`diagnostic`, `dead end`, `if reusable`,
+  `accepted`, `cluster`, `disagreement`) and put the explanation in the caption.
+- **Do not put HTML entities in labels.** `&lt;br/&gt;` renders literally as the text "&lt;br/&gt;".
+  In an HTML `<pre class="mermaid">` block, `<br/>` is eaten by the parser; in Markdown it may work.
+  The only safe multi-line technique that survives BOTH is to keep labels single-line and short.
+- **`flowchart { direction LR }` at the top level** is fine for a wide figure, but verify at 390 px.
+
 ## 3. Which Mermaid type to use (and when NOT to use Mermaid)
 
 - **Flows, feedback loops, pipelines, swimlanes, state changes** → `flowchart TD`. This covers briefs
@@ -50,22 +84,39 @@ edge; "uninformative rejection" is neutral AND a dotted edge.
 
 ## 4. Render-QA loop (run it; do not eyeball the source)
 
-Chromium under the gateway cgroup OOMs. Run every render/preview OUTSIDE it:
+**`mmdc` does not work on this box. Do not try it, and do not spend time fixing it.** Measured
+2026-12-09:
+- The current `@mermaid-js/mermaid-cli` no longer accepts `-w`/`-H` — it takes `--size`. The `SKILL.md`
+  option table in the global mermaid skill is out of date on this point.
+- Even with correct flags it dies at `ChromeLauncher.launch`: puppeteer-core has no usable Chromium
+  here, and its auto-download hangs (a `npx` run exceeded 300 s and had to be killed).
+- It also needs Node ≥ 22.12 for puppeteer-core 25; this box has Node 20.19.2.
+
+The authoritative renderer is **playwright-chromium against the real note page**, because that is the
+only environment that exercises `pre.mermaid` + the page's own `mermaid.initialize()`. Use the tested
+script in this directory:
 
 ```bash
-# ASCII preview first — instant, no browser. Only facts: does it parse, is it LR/TD sane.
-systemd-run --user --collect --unit=vf-mmd-preview --wait --pipe \
-  bash -lc 'cd /home/rmax-10/src/wt/vf-illus && npx mermaid2term < file.mmd'
-
-# Real render (PNG) via mermaid-cli; needs no sandbox flags on this host.
-systemd-run --user --collect --unit=vf-mmd-render --wait --pipe \
-  bash -lc 'cd /home/rmax-10/src/wt/vf-illus && npx -p @mermaid-js/mermaid-cli mmdc -i file.mmd -o file.png -t dark -b "#071028" -w 900 -s 2'
+systemd-run --user --collect --unit=vf-qa --wait --pipe bash -lc \
+ 'cd /home/rmax-10/src/wt/vf-illus && TMPDIR=/tmp PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright \
+  ~/.hermes/.venv/bin/python3 .agent/drafts/astra-lesson/scripts/qa_render.py'
 ```
 
-`mmdc` fetches packages + a browser on first run; it can be slow. If `npx mmdc` fails on this box,
-fall back to rendering through playwright-chromium against the *note page itself* (section 6) —
-that is the authoritative check anyway, because it proves the diagram renders inside the real
-`<pre class="mermaid">` + page init, not in mermaid-cli's separate environment.
+It starts its own HTTP server, renders `notes/the-verification-frontier/` at 1280 px and 390 px,
+prints a JSON report (svg count, unrendered count, per-svg widths, horizontal overflow, JS errors),
+saves per-figure and full-page screenshots to `.agent/drafts/astra-lesson/shots/`, and exits 0/1.
+Paste its JSON into `RENDER-REPORT.md`. Do not hand-collect the numbers.
+
+For a cheap syntax check before you commit to a browser run, ASCII-preview:
+
+```bash
+systemd-run --user --collect --unit=vf-mmd-preview --wait --pipe \
+  bash -lc 'cd /home/rmax-10/src/wt/vf-illus && npx mermaid2term < file.mmd'
+```
+
+`npx mermaid2term` may also need a first-run download; if it does not resolve in ~60 s, skip it and go
+straight to `qa_render.py` — a parse error there appears as `unrendered: 1`, which is the same
+information.
 
 ## 5. Width discipline (the real gate)
 
@@ -83,18 +134,24 @@ Every value must be ≤ 389 at a 390px viewport. Anything wider is a redesign, n
 
 ## 6. Verification you must perform and report
 
-Write the acceptance evidence into `.agent/drafts/astra-lesson/RENDER-REPORT.md`:
+Run `qa_render.py` (section 4). It is the whole gate; do not re-derive the numbers by hand. Write its
+complete JSON output into `.agent/drafts/astra-lesson/RENDER-REPORT.md` under a `## qa_render output`
+heading, then add a short human summary answering:
 
-1. `grep -c '^```mermaid' index.md` and `grep -c '<pre class="mermaid">' index.html` — the two counts
-   must match the number of Mermaid figures you added.
-2. `grep -c '<svg' index.html` after render equals the number of Mermaid figures (each renders one svg);
-   the brief-2 inline SVG is a source svg and counts separately — state both numbers explicitly.
-3. Zero Mermaid parse errors in the browser console
-   (`page.on('console')` / `page.on('pageerror')`, filter for `mermaid`).
-4. SVG widths at 390px viewport (paste the array).
-5. A PNG screenshot of each figure and one full-page screenshot, saved under `.agent/drafts/astra-lesson/shots/`.
+1. How many Mermaid figures were added, and does `grep -c '^```mermaid' index.md` equal
+   `grep -c '<pre class="mermaid">' index.html`?
+2. If Figure 2 is inline SVG: state that explicitly and note it is counted separately (it is a source
+   `<svg>`, not a rendered one).
+3. The mobile `widths` array, verbatim, and the maximum value.
+4. Zero `unrendered` blocks at both viewports.
+5. The list of screenshot paths produced.
 
-If a figure fails a gate, fix the shape and re-run. Do not report success on an unmeasured claim.
+If a gate fails, fix the figure's SHAPE and re-run. Never edit the measurement. If you cannot make a
+figure pass after two shape iterations, say which gate fails and what you tried.
+
+**Note on the harness:** `qa_render.py` lives in `scripts/` and is read-only from your side. If it
+itself errors (exit 2, or a traceback), copy the traceback into `RENDER-REPORT.md` and continue with
+the remaining figures — do not spend the round debugging another agent's harness.
 
 ## 7. Content fidelity
 

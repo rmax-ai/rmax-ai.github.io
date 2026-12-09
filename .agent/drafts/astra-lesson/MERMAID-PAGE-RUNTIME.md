@@ -18,6 +18,9 @@ Insertion point: the end of `<body>`, immediately BEFORE the `<script>` block th
           htmlLabels: true,
           useMaxWidth: true,
           wrappingWidth: 340,
+          nodeSpacing: 40,
+          rankSpacing: 45,
+          padding: 10,
         },
         themeVariables: {
           background: 'transparent',
