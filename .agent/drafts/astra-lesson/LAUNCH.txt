@@ -1,10 +1,73 @@
-You are the figure engineer for one rmax.ai note. Read these files now, in this order, before doing anything else:
+# Brief: three figures for "The Verification Frontier" — ROUND 2 (corrected)
 
-1. .agent/drafts/astra-lesson/BRIEF.md
-2. .agent/drafts/astra-lesson/NOTE-EDIT-TASK.md
-3. .agent/drafts/astra-lesson/DIAGRAM-DESIGN-LESSON.md
-4. .agent/drafts/astra-lesson/MERMAID-PAGE-RUNTIME.md
-5. .agent/drafts/astra-lesson/BRIEF-2-SVG-CHECKLIST.md
-6. .agent/drafts/astra-lesson/IMAGE-GENERATION-LESSON.md
+You are working in `/home/rmax-10/src/wt/vf-illus` on branch `editorial/vf-illustrations`.
 
-Then execute the task they describe. Work in this worktree. Do not commit, do not push, do not touch frontmatter dates, sitemap.xml, CHANGELOG.md, notes/index.md or root index files. Report at the end: what you inserted, the measured gate numbers from RENDER-REPORT.md, and anything you could not verify.
+Round 1 died on a tool and an environment problem, not on the task. This brief supersedes it. Read it
+fully; it tells you what is already done so you do not redo it.
+
+## What round 1 established (do not re-derive, do not re-test)
+
+- **`mmdc` does not work on this box.** Wrong flag set (`--size`, not `-w`), no usable Chromium for
+  puppeteer-core, and Node 20 vs the required 22.12. It hung and had to be killed. **Do not invoke
+  `mmdc` at all.**
+- **`systemd-run` is available to you** and is how you escape the memory limits. Use it for browser work.
+- **The render gate is `.agent/drafts/astra-lesson/scripts/qa_render.py`** (playwright + the cached
+  chromium). It has already been proven to run against this exact page.
+- **The Mermaid layout config is solved.** `MERMAID-PAGE-RUNTIME.md` now carries the corrected init
+  (`nodeSpacing: 40, rankSpacing: 45, padding: 10`, `clusterBkg: 'transparent'`). Without those,
+  subgraphs render as white boxes with overflowing edge-label pills. Do not change them.
+- **Figures 1 and 3 are designed and measured.** Their approved sources are in `DIAGRAMS.mmd`, and
+  rendered proofs are in `shots/fig1-approved.png` and `shots/fig3-approved.png`. They render at
+  920 px and 945 px tall on desktop, 627/904 px on mobile, zero errors, no overflow.
+
+## Your job, in order
+
+**Task A — insert Figures 1 and 3.** Take the two flowchart sources verbatim from
+`.agent/drafts/astra-lesson/DIAGRAMS.mmd` (they are the `%% ---- figure 1 ----` and
+`%% ---- figure 3 ----` sections, WITHOUT the fence lines). Insert them at the anchors in
+`NOTE-EDIT-TASK.md`, into BOTH `index.md` (as ```mermaid fenced blocks) and `index.html` (as
+`<pre class="mermaid">`, flush-left at column 0, content indented 4 spaces). Add the corrected
+runtime `<script type="module">` from `MERMAID-PAGE-RUNTIME.md` immediately before the
+`window.footerThoughts` script. Do not redesign these two figures.
+
+**Task B — author Figure 2 as inline SVG.** This is the real work of this round. Follow
+`BRIEF-2-SVG-CHECKLIST.md` exactly: qualitative two-axis map, three horizontal bands, six claim
+pairs joined by fine lines, marker shape encodes check class, no numeric axis ticks, the solar-cell
+stability point marked as a slow-but-precise observation. It must sit in the dashboards' dark palette,
+use `viewBox` + `width="100%"`, and carry `<title>`/`<desc>` for accessibility. Insert it after the
+Part IV table, with caption
+`A profession occupies several positions. Changing the claim changes the price of evidence.`
+
+**Task C — captions.** Each figure gets, in both files, a blank line then `*Figure N — <caption>.*`
+with N = 1,2,3 in article order and the caption text verbatim from `NOTE-EDIT-TASK.md`.
+
+**Task D — flip one companion line** in `index.md` and `index.html`:
+`Diagram briefs: three specifications for figures not yet produced.` →
+`Diagram briefs: the specifications these three figures were built from.`
+
+**Task E — measure and report.** Run:
+
+```
+systemd-run --user --collect --unit=vf-qa --wait --pipe bash -lc \
+ 'cd /home/rmax-10/src/wt/vf-illus && TMPDIR=/tmp PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright \
+  ~/.hermes/.venv/bin/python3 .agent/drafts/astra-lesson/scripts/qa_render.py'
+```
+
+Write its full JSON into `RENDER-REPORT.md`, then add the short summary listed in
+`DIAGRAM-DESIGN-LESSON.md` §6. Non-negotiable gates: `unrendered: 0` at both viewports; every mobile
+width ≤ 389; no horizontal overflow; no mermaid JS errors. If Figure 2's SVG text overlaps at 390 px,
+fix the SVG geometry until it does not.
+
+## Hard rules
+
+- **Prose is frozen.** Insert figures and captions, flip one companion line. Change no sentence.
+- Do not touch frontmatter `date`/`updated`, `sitemap.xml`, `CHANGELOG.md`, `notes/index.md`, or root
+  `index.*`.
+- Diagram text must be byte-identical between `index.md` and `index.html`.
+- Do not commit, do not push.
+- No invented numbers, counts, or claims. Labels come from the prose or the brief.
+
+## Stop rule
+
+Write `BLOCKED.md` only if an anchor paragraph is not found verbatim, or `qa_render.py` itself
+crashes twice. A figure that fails a width gate is a redesign task, not a blocker.
