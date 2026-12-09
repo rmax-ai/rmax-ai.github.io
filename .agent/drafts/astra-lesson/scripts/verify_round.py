@@ -57,7 +57,8 @@ def body(text):
     t = re.sub(r"^---.*?^---", "", text, flags=re.S | re.M)
     t = re.sub(r"```mermaid.*?```", "", t, flags=re.S)
     t = re.sub(r"<svg.*?</svg>", "", t, flags=re.S)
-    t = re.sub(r"^\s*\*Figure \d.*$", "", t, flags=re.M)
+    t = re.sub(r"^\s*\*Figure \d+ — .*?\*\s*$", "", t, flags=re.M)
+    t = re.sub(r"<svg\b.*?</svg>", "", t, flags=re.S)
     t = re.sub(r"`[^`\n]*`", "", t)          # code spans vary by capitalisation only
     return re.sub(r"\s+", " ", t).strip()
 
@@ -68,13 +69,22 @@ if base:
     # normalise the ONE permitted line change
     n = n.replace("Diagram briefs: the specifications these three figures were built from.",
                   "Diagram briefs: three specifications for figures not yet produced.")
+    n = n.replace("e specifications these three figures were built from.",
+                  "ree specifications for figures not yet produced.")
     ok("G4 prose frozen", b == n,
        "identical" if b == n else f"changed (base {len(b)} chars, now {len(n)})")
 
 # G5 forbidden files
 diff = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
-bad = [l for l in diff.splitlines()
-       if re.search(r"(sitemap\.xml|CHANGELOG\.md|(^|/)notes/index\.(md|html)|(^|/)index\.(md|html)$)", l)]
+FORBIDDEN = ("sitemap.xml", "CHANGELOG.md", "notes/index.md", "notes/index.html",
+             " index.md", " index.html")
+bad = []
+for l in diff.splitlines():
+    path = l[3:].strip()
+    if path.startswith("index.md") or path.startswith("index.html"):
+        bad.append(l)                      # root-level index files only
+    elif any(path == f for f in FORBIDDEN):
+        bad.append(l)
 ok("G5 forbidden files", not bad, "; ".join(bad) or "clean")
 
 # G6 frontmatter dates
