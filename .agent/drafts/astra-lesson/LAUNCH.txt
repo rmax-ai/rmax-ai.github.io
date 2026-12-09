@@ -1,0 +1,10 @@
+You are the figure engineer for one rmax.ai note. Read these files now, in this order, before doing anything else:
+
+1. .agent/drafts/astra-lesson/BRIEF.md
+2. .agent/drafts/astra-lesson/NOTE-EDIT-TASK.md
+3. .agent/drafts/astra-lesson/DIAGRAM-DESIGN-LESSON.md
+4. .agent/drafts/astra-lesson/MERMAID-PAGE-RUNTIME.md
+5. .agent/drafts/astra-lesson/BRIEF-2-SVG-CHECKLIST.md
+6. .agent/drafts/astra-lesson/IMAGE-GENERATION-LESSON.md
+
+Then execute the task they describe. Work in this worktree. Do not commit, do not push, do not touch frontmatter dates, sitemap.xml, CHANGELOG.md, notes/index.md or root index files. Report at the end: what you inserted, the measured gate numbers from RENDER-REPORT.md, and anything you could not verify.
