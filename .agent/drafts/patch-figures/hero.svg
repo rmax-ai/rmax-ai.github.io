@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1200 420" role="img" aria-labelledby="patch-hero-title patch-hero-desc">
+  <title id="patch-hero-title">The patch chosen for review</title>
+  <desc id="patch-hero-desc">A shallow review tray holds a narrow patch with one open slot. Below it, a larger violet sheet has both slots cut through and shows two bookings meeting at one edge.</desc>
+  <rect width="1200" height="420" fill="#0f1724"/>
+  <g id="tray" stroke="#788595" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M437 70H651V91H437Z" fill="#465260"/>
+    <path d="M437 91H651L677 137H411Z" fill="#293340"/>
+    <path d="M437 70V91L411 137V122Z" fill="#3c4653"/>
+    <path d="M651 70L677 122V137L651 91Z" fill="#53606c"/>
+    <path d="M411 122H677V137H411Z" fill="#424e5b"/>
+  </g>
+  <g id="patch">
+    <path d="M498 94H599L605 118H492Z M534 107H563V111H534Z" fill="#949fa9" fill-rule="evenodd"/>
+    <rect x="534" y="99" width="29" height="4" fill="#d2d7dc"/>
+  </g>
+  <path id="sheet" d="M477 161H785V348H477Z M602 187H660V198H602Z M602 209H660V220H602Z" fill="#7c3aed" fill-rule="evenodd"/>
+  <g id="bookings">
+    <rect id="booking-left" x="499" y="263" width="96" height="58" fill="#d6c6fc"/>
+    <rect id="booking-right" x="595" y="263" width="168" height="58" fill="#ac88f6"/>
+    <path d="M595 263V321" stroke="#7c3aed" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 382" role="img" aria-labelledby="patch-fig3-title patch-fig3-desc" font-family="Inter, system-ui, sans-serif" fill="#e6eef8">
+  <title id="patch-fig3-title">Audit outcomes from two to four attempts</title>
+  <desc id="patch-fig3-desc">Columns show the outcome at two attempts. Rows show the outcome at four attempts for the same 256 sequences. Of the 80 initial audit passes, 45 are retained and 35 displaced. Of the 176 initial non-passes, 20 are rescued and 156 pass at neither budget. At four attempts, 65 pass and 191 do not.</desc>
+  <rect width="360" height="382" fill="#0f1724"/>
+  <text x="200" y="23" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#e6eef8">Two attempts</text>
+  <path d="M110 32v-4h180v4" fill="none" stroke="#64748b"/>
+  <text x="154" y="48" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">audit pass</text>
+  <text x="246" y="48" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">no audit pass</text>
+  <text x="328" y="48" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Total</text>
+  <text transform="translate(16 122) rotate(-90)" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#e6eef8">Four attempts</text>
+  <text x="104" y="105" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">audit pass</text>
+  <text x="328" y="105" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">65</text>
+  <text x="104" y="170" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">no audit pass</text>
+  <text x="328" y="170" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">191</text>
+  <rect x="109" y="58" width="90" height="63" fill="#22c55e" fill-opacity=".22"/>
+  <path d="M109 59h90" fill="none" stroke="#22c55e" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <text x="154" y="90" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#e6eef8">45</text>
+  <text x="154" y="110" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">retained</text>
+  <rect x="201" y="58" width="90" height="63" fill="#3b82f6" fill-opacity=".22"/>
+  <path d="M201 59h90" fill="none" stroke="#3b82f6" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <text x="246" y="90" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#e6eef8">20</text>
+  <text x="246" y="110" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">rescued</text>
+  <rect x="109" y="123" width="90" height="63" fill="#7c3aed" fill-opacity=".22"/>
+  <path d="M109 124h90" fill="none" stroke="#7c3aed" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <text x="154" y="155" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#e6eef8">35</text>
+  <text x="154" y="175" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">displaced</text>
+  <rect x="201" y="123" width="90" height="63" fill="#334155"/>
+  <path d="M201 124h90" fill="none" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <text x="246" y="155" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#94a3b8">156</text>
+  <text x="246" y="175" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">neither</text>
+  <path d="M7 195H350" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="7" y="216" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">Total</text>
+  <text x="154" y="216" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">80</text>
+  <text x="246" y="216" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">176</text>
+  <text x="328" y="216" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">256</text>
+  <rect x="0" y="231" width="360" height="151" fill="#111c2e"/>
+  <text x="12" y="252" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">Two → four attempts</text>
+  <text x="12" y="275" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e6eef8">retained</text>
+  <text x="106" y="275" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">audit pass → audit pass</text>
+  <text x="12" y="298" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e6eef8">displaced</text>
+  <text x="106" y="298" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">audit pass → no audit pass</text>
+  <text x="12" y="321" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e6eef8">rescued</text>
+  <text x="106" y="321" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">no audit pass → audit pass</text>
+  <text x="12" y="344" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e6eef8">neither</text>
+  <text x="106" y="344" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">no audit pass → no audit pass</text>
+  <text x="12" y="371" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">No audit pass includes abstentions.</text>
+</svg>

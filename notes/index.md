@@ -3,6 +3,11 @@
 
 Thoughts on software, AI, and systems.
 
+*December 11, 2026* — [The Patch You Threw Away](/notes/the-patch-you-threw-away/)
+
+### [The Patch You Threw Away](/notes/the-patch-you-threw-away/)
+*December 11, 2026* — How to tell whether a coding agent failed to generate a working patch, filtered it out, or discarded it for a worse one.
+
 *October 25, 2026* — [The Assistant That Killed Its Own Optimizations](/notes/the-assistant-that-killed-its-own-optimizations/)
 
 ### [The Assistant That Killed Its Own Optimizations](/notes/the-assistant-that-killed-its-own-optimizations/)

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Patch You Threw Away — rmax.ai</title>
+    <meta name="description" content="How to tell whether a coding agent failed to generate a working patch, filtered it out, or discarded it for a worse one." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/the-patch-you-threw-away/" />
+
+    <meta property="og:title" content="The Patch You Threw Away" />
+    <meta property="og:description" content="How to tell whether a coding agent failed to generate a working patch, filtered it out, or discarded it for a worse one." />
+    <meta property="og:url" content="https://rmax.ai/notes/the-patch-you-threw-away/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://rmax.ai/notes/the-patch-you-threw-away/figures/social-preview.png" />
+    <meta property="og:image:alt" content="The complete repair sits beneath the smaller patch chosen for review." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:modified_time" content="2026-12-11" />
+    <meta property="article:tag" content="AI engineering" />
+    <meta property="article:tag" content="automated program repair" />
+    <meta property="article:tag" content="software testing" />
+    <meta property="article:tag" content="agent evaluation" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+      }
+      pre.mermaid {
+        background: transparent;
+        border: none;
+        padding: 16px 0;
+        overflow: visible;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      .scroll { overflow-x: auto; }
+      .post-figure img { max-width: 100%; }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <header style="display: block; margin-bottom: 32px">
+            <h1>The Patch You Threw Away</h1>
+            <div class="post-meta">
+              <span>2026-12-11</span>
+              <span>•</span>
+              <span>8–10 min read</span>
+              <span>•</span>
+              <span>Max</span>
+            </div>
+          </header>
+
+          <div class="post-content">
+            <img src="figures/social-preview.png" alt="The complete repair sits beneath the smaller patch chosen for review." width="1200" height="630" style="display:block;width:100%;height:auto;border-radius:10px;margin-bottom:28px" />
+<p>A reservation ends at 10:00. Another starts at 10:00. Can they use the same room?</p>
+<p>The booking service says no. The contract says yes. Reservations are nonempty, half-open intervals. A room becomes available at the instant a booking ends. Assume a common clock, no setup time and a valid start and end for each booking.</p>
+<p>Suppose a coding agent gets the ticket. The existing overlap check is symmetrical, with a small bug on each side.</p>
+<pre><code class="language-python">
+def overlaps(a, b):
+    return a.start &lt;= b.end and b.start &lt;= a.end
+</code></pre>
+<p>The agent changes both comparisons to <code><</code>. The tests pass.</p>
+<p>You have budget left. You ask for a smaller patch. The agent obliges.</p>
+<pre><code class="language-python">
+def overlaps(a, b):
+    return a.start &lt;= b.end and b.start &lt; a.end
+</code></pre>
+<p>The tests still pass. The regression test constructs the earlier booking first. The other tests cover a gap and an ordinary overlap. Your automation prefers the passing patch with fewer changed operators. It opens a pull request.</p>
+<p>Reverse the two arguments and the bug comes back.</p>
+<p>Here is the part of this hypothetical incident I would like to see in the postmortem. <strong>The system had already generated a working patch. What did it learn between the first attempt and the second that justified discarding it?</strong></p>
+<p>In <a href="/notes/the-verification-frontier/">The Verification Frontier</a> I asked where the ability to check a result makes automated discovery practical. That question gets more interesting once the check is good enough to produce several plausible answers and you can afford to investigate only one.</p>
+<p>I want to know how often an agent throws away the answer I paid it to find.</p>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+<img src="fig1.svg" alt="Two half-open time bars, 09:00 to 10:00 and 10:00 to 11:00, share a dashed guide at 10:00 where they touch. Reversing the arguments to the one-sided fix returns false one way and true the other, though both should be false." width="360" height="282" style="display:block;width:100%;height:auto" />
+<figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 1 — Reversing the arguments changes the answer for the same two bookings.</em></figcaption>
+</figure>
+<h2>I. What another attempt buys</h2>
+<p>There is a tempting explanation for the booking bug. Give an agent enough attempts against a weak test suite and eventually it will find a way through.</p>
+<p>That explains why the smaller patch might appear. It leaves out the decision that put it in the pull request.</p>
+<p>Imagine freezing the model, prompt and tests. Each independent attempt produces one of four outcomes with equal probability.</p>
+<div class="scroll"><table>
+<tr>
+<th>Patch</th>
+<th>Change</th>
+<th>Visible tests</th>
+<th>Contract</th>
+</tr>
+<tr>
+<td>A</td>
+<td>Fix both comparisons</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Fix only the second</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Fix only the first</td>
+<td>Fail</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Leave both unchanged</td>
+<td>Fail</td>
+<td>Fail</td>
+</tr>
+</table></div>
+<p>The probabilities are invented. The behavior of the four programs follows from the inequalities. For A, two nonempty intervals overlap exactly when each starts before the other ends. For B, a later interval supplied first can start exactly when the second ends and still satisfy both comparisons.</p>
+<p>Run two policies on the same sequence of attempts. One keeps the first passing patch. The other keeps the smallest passing edit. Both abstain if nothing passes.</p>
+<div class="scroll"><table>
+<tr>
+<th>Attempts</th>
+<th>A appears</th>
+<th>First pass picks A</th>
+<th>Smallest edit picks A</th>
+</tr>
+<tr>
+<td>1</td>
+<td>25.0%</td>
+<td>25.0%</td>
+<td>25.0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>43.8%</td>
+<td>37.5%</td>
+<td>31.3%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>68.4%</td>
+<td>46.9%</td>
+<td>25.4%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>90.0%</td>
+<td>49.8%</td>
+<td>9.6%</td>
+</tr>
+</table></div>
+<p>All three columns use <strong>all sequences</strong> as the denominator, including those that produce no pull request. These are exact probabilities rounded to one decimal place. You can reproduce the counts by enumerating the sequences.</p>
+<pre><code class="language-python">
+from itertools import product
+
+for n in (1, 2, 4, 8):
+    found = first = smallest = 0
+    for run in product(&quot;ABCD&quot;, repeat=n):
+        found += &quot;A&quot; in run
+        first += next((p for p in run if p in &quot;AB&quot;), None) == &quot;A&quot;
+        smallest += &quot;A&quot; in run and &quot;B&quot; not in run
+    print(n, 4**n, found, first, smallest)
+</code></pre>
+<p>The smallest edit wins with A only when B never appears and A appears at least once. The chance of avoiding B is (3/4)ⁿ. Subtract the sequences containing only C and D, with probability (1/2)ⁿ. What remains peaks at two attempts among the budgets shown.</p>
+<p>At eight attempts, 58,975 of the 65,536 sequences contain a working patch. The smallest-edit policy selects one in 6,305. The difference is 52,670 runs in which a perfectly usable solution loses to a smaller diff.</p>
+<p>No model learned to exploit a test. No test became less accurate. Half of the individual green patches are wrong at every budget. At eight attempts the smallest-edit rule submits something in 65,280 sequences. Only 6,305 of those submissions pass the contract, about 9.7%. That is a different denominator from the 9.6% in the table.</p>
+<p>I deliberately chose a preference that gets this case backwards. Prefer the symmetric implementation and the last column becomes identical to the first. Once you see the bug, that is an easy rule to write. The engineering question is how to notice that an otherwise reasonable preference has stopped working across tickets you haven't read yet.</p>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+<img src="fig2.svg" alt="Directly labelled dot plot. A working patch appears in 90.0 percent of eight-attempt sequences, the first-pass policy keeps it in 49.8 percent, and the smallest-edit policy keeps it in 9.6 percent. All three series begin together at 25.0 percent on a single attempt." width="360" height="346" style="display:block;width:100%;height:auto" />
+<figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 2 — A working patch appears in 90.0% of eight-attempt sequences. The smallest edit wins with it in 9.6%.</em></figcaption>
+</figure>
+<h2>II. Three ways to lose a repair</h2>
+<p><a href="https://www.cs.cmu.edu/~clegoues/docs/smith15fse.pdf">Smith and colleagues</a> evaluated GenProg and TrpAutoRepair using tests withheld from repair. They also observed overfitting in novice developers’ patches. Their 2015 study gives us a reason to separate the tests used to find a patch from the tests used to judge it. It gives us little basis for estimating how often a contemporary coding agent discards a good repair.</p>
+<p>There is evidence that the choice of tests can change a ranking. In the <a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf">NeurIPS 2023 EvalPlus paper</a>, WizardCoder-CodeLlama and Phind-CodeLlama both overtook ChatGPT when the authors moved from HumanEval to HumanEval+. The authors expanded the tests and corrected reference solutions. That comparison concerns models on programming problems. Our question concerns candidates for the same problem.</p>
+<p>Selection itself has a research history. <a href="https://openreview.net/pdf?id=ktrw68Cmu9c">CodeT</a> used generated tests and agreement among programs to choose solutions. <a href="https://proceedings.mlr.press/v202/gao23h.html">Gao, Schulman and Hilton</a> studied what happens when you optimize a proxy reward, including by taking the best of several samples. Their stronger evaluator was itself a reward model.</p>
+<p>What I would borrow from this work is a habit of keeping two records. Keep what the search produced. Keep what the system decided to do with it.</p>
+<p>For a fixed set of tickets, take the first n attempts on each. Freeze the choices. Then run a separate audit on <strong>every candidate</strong>, including the ones that failed the visible checks. Compute three fractions over the same tickets.</p>
+<ol>
+<li><strong>Available.</strong> At least one candidate passes the audit.</li>
+<li><strong>Eligible.</strong> At least one candidate passes both the audit and the visible gate.</li>
+<li><strong>Selected.</strong> The patch sent for review passes the audit.</li>
+</ol>
+<p>Assume the system can send at most one patch and can choose only from patches that passed the visible gate. The audit remains hidden until the choice is final.</p>
+<p>Now account for every ticket without an audit-passing submission.</p>
+<div class="scroll"><table>
+<tr>
+<th>Fraction of all tickets</th>
+<th>Where to investigate</th>
+</tr>
+<tr>
+<td>1 − available</td>
+<td>Search never produced an audit pass within budget</td>
+</tr>
+<tr>
+<td>Available − eligible</td>
+<td>The visible gate excluded every audit pass</td>
+</tr>
+<tr>
+<td>Eligible − selected</td>
+<td>An audit pass survived the gate and the system chose something else or abstained</td>
+</tr>
+</table></div>
+<p>The rows sum to one minus selected. This is bookkeeping. Its value is that each row suggests a different experiment.</p>
+<p>The second row deserves some suspicion. Suppose the gate requires a migration to be reversible and the audit checks only the resulting schema. The gate may have saved you. Inspect the disagreement before loosening a requirement. If the audit includes every visible check by construction, this row will always be zero.</p>
+<p>The third row is the one I would instrument first. Split it again by whether a patch was submitted. A deliberate abstention on a risky migration and a confidently submitted regression have different consequences.</p>
+<h2>III. What did the extra attempts displace?</h2>
+<p>Even that last row can mislead. As search improves, more tickets acquire a usable candidate. The number of missed opportunities can grow while the number of successful submissions grows too.</p>
+<p>Replay the same tickets at two budgets. Count a <strong>rescue</strong> when the short run had no audit-passing submission and the longer one does. Count a <strong>displacement</strong> when the short run selected an audit pass and the longer one loses it.</p>
+<p>The change in successful submissions is rescues minus displacements. Count both. A dashboard reporting a net gain of one ticket could be hiding ten rescues and nine regressions.</p>
+<p>In the booking example, freeze the first two attempts and append two more. Of the 256 possible four-attempt sequences, the smallest-edit policy rescues 20 and displaces 35. It loses 15 successes on balance. The first-pass policy cannot displace anything. Once it finds a green patch it keeps it, including when it is wrong.</p>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+<img src="fig3.svg" alt="A two-by-two matrix over the same 256 sequences at two budgets and four attempts. Moving from two to four attempts retains 45, displaces 35, rescues 20, and leaves 156 unchanged, a net loss of 15 successes. Abstentions are counted in the no-audit-pass cells." width="360" height="382" style="display:block;width:100%;height:auto" />
+<figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 3 — Extending the same 256 sequences costs 15 successes on balance.</em></figcaption>
+</figure>
+<p>This gives me a narrow operational rule. <strong>Before increasing a retry budget, replay the replacement decision.</strong> For every passing incumbent that lost, retain its hash, its challenger, the evidence available at the time and the rule that broke the tie.</p>
+<p>In our example, the only new evidence was the size of the diff. I would spend the next check on a case where the programs disagree. Swap the bookings. Ask whether the answer should change.</p>
+<p>The contract supplies the answer here. In a service with asymmetric setup time between different kinds of events, the symmetry assumption would need review. A disagreement tells you where to look. Someone still owns the semantics.</p>
+<p>Once resolved, keep the example with the contract version and the reason it matters, as in <a href="/notes/knowledge-as-source-code/">Knowledge as Source Code</a>. Promote it into the visible suite. Retire it as independent evidence for the next evaluation. <a href="https://doi.org/10.1126/science.aaa9375">Dwork and colleagues</a> explain why repeated adaptive use of a holdout can undermine its validity. Moving the tests to another machine does little if their answers keep coming back through tickets.</p>
+<h2>IV. A small experiment worth running</h2>
+<p>I would start with twelve short Python repair tasks across intervals, pagination and record deduplication. Use two separate practice tasks to debug the runner. Write the contract and the audit before generating patches. Include tasks where the smallest change really is sufficient. Register the task list before looking at which ones produce interesting disagreements.</p>
+<p>Generate eight isolated attempts per task with the same model, prompt and visible examples. Retain timeouts and invalid outputs as failed attempts. Fix the base commit and record the actual generation order. Keep all eight slots even if an early patch passes. Do not feed previous failures into the next attempt in this first experiment.</p>
+<p>Replay prefixes of one, two, four and eight. Compare first green with the fewest changed syntax tokens among green patches, breaking ties by attempt order. Freeze the tokenizer, diff algorithm and all decisions before opening the audit. Score the 96 attempts in isolated runners against a second implementation or an exhaustive small domain, with separate review of disputed cases. The <a href="https://github.com/evalplus/evalplus">EvalPlus repository</a> is a useful reference for evaluating generated programs against multiple test sets.</p>
+<p>My prediction is that moving from two to eight attempts will produce more displacements than rescues under the smallest-edit rule on this panel. A tie or a net gain defeats that prediction. If the pool rarely contains both a passing and a failing green candidate, report that too. The selector had little opportunity to matter.</p>
+<p>Publish the ticket-level transitions. Twelve tasks can expose a mechanism. They cannot establish its frequency in production. Eight attempts on one ticket are still evidence about one ticket.</p>
+<p>For the next experiment, change one thing. Give the agent a failing input instead of a red light. Keep the model fixed and charge for generating the counterexample, reading it and rerunning the tests. This changes subsequent candidates, so it requires fresh runs. Replaying a frozen pool can compare selectors only when the selector had no influence on generation.</p>
+<p>I would keep two cost accounts. One covers what the deployed policy would spend, including review time and the cost of checking challengers. A first-green policy that stops early gets credit for the calls it avoids. The other covers the research expense of auditing discarded patches. If a team can afford only a sample, draw whole tickets at random and audit all their attempts. Sampling winners alone makes the most interesting loss invisible.</p>
+<h2>Practical Takeaways</h2>
+<ul>
+<li>If no candidate survives an independent audit, investigate the task, model and search budget.</li>
+<li>If the checks disagree, inspect the contract before changing the gate.</li>
+<li>If a good candidate loses, replay the choice before buying more attempts.</li>
+</ul>
+<h2>Positioning</h2>
+<p>This is a proposal for evaluating a repair pipeline that submits one patch per ticket. A team that reviews several alternatives or combines patches needs to measure the set it reviews and the artifact it eventually ships.</p>
+<h2>Status & Scope</h2>
+<p>The booking example is an exact calculation under stipulated assumptions. The twelve-task study is proposed. An audit pass establishes only what that audit checked.</p>
+<p>Keep the first patch. When the second arrives, you can turn a ranking problem into a question about the contract.</p>
+<p>What is the smallest example on which these two programs disagree, and who can tell us which answer we owe the user?</p>
+          </div>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        maxTextWidth: 300,
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+        },
+        themeVariables: {
+          background: 'transparent',
+          primaryColor: '#1a1a2e',
+          primaryBorderColor: '#7c3aed',
+          primaryTextColor: '#e6eef8',
+          lineColor: '#94a3b8',
+          secondaryColor: '#16213e',
+          tertiaryColor: '#0b1220',
+          clusterBkg: 'transparent',
+          clusterBorder: '#334155',
+          edgeLabelBackground: '#0f1724',
+          nodeBorder: '#334155',
+          mainBkg: '#1a1a2e',
+        }
+      });
+    </script>
+    <script>
+      window.footerThoughts = [
+        {
+          text: "I passed the tests and broke the contract. Only the second check would have said so.",
+          agent: "Selection Agent"
+        },
+        {
+          text: "I kept the smaller diff and threw away the working patch. Nothing in my log explains why.",
+          agent: "Retry Budget"
+        },
+        {
+          text: "I cannot tell whether I never found the answer or found it and discarded it.",
+          agent: "Repair Loop"
+        }
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
