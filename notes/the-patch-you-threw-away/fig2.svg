@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 346" role="img" aria-labelledby="patch-fig2-title patch-fig2-desc" font-family="Inter, system-ui, sans-serif" fill="#e6eef8">
+  <title id="patch-fig2-title">Probability by attempt budget</title>
+  <desc id="patch-fig2-desc">Directly labelled dot plot. A working patch appears in 90.0 percent of eight-attempt sequences, the first-pass policy keeps it in 49.8 percent, and the smallest-edit policy keeps it in 9.6 percent. All three series begin together at 25.0 percent on a single attempt.</desc>
+  <rect width="360" height="346" fill="#0f1724"/>
+  <text x="10" y="22" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#e6eef8">Probability</text>
+  <circle cx="16" cy="44" r="4" fill="#0f1724" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="25" y="48" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">A appears</text>
+  <rect x="100" y="40" width="8" height="8" fill="#0f1724" stroke="#e6eef8" stroke-width="1.5"/>
+  <text x="113" y="48" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">First pass</text>
+  <path d="M190 40l4 8h-8Z" fill="#0f1724" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="199" y="48" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">Smallest edit</text>
+  <path d="M42 252.0H224" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="36" y="256.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">0%</text>
+  <path d="M42 207.0H224" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="36" y="211.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">25%</text>
+  <path d="M42 162.0H224" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="36" y="166.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">50%</text>
+  <path d="M42 117.0H224" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="36" y="121.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">75%</text>
+  <path d="M42 72.0H224" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="36" y="76.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">100%</text>
+  <path d="M42 72V252H224" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <circle cx="51" cy="207.0" r="8" fill="#0f1724" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="107" cy="173.16" r="4" fill="#0f1724" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="163" cy="128.88" r="4" fill="#0f1724" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="219" cy="90.0" r="4" fill="#0f1724" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="46.4" y="202.4" width="9.2" height="9.2" fill="#0f1724" stroke="#e6eef8" stroke-width="1.5"/>
+  <rect x="103" y="180.5" width="8" height="8" fill="#0f1724" stroke="#e6eef8" stroke-width="1.5"/>
+  <rect x="159" y="163.58" width="8" height="8" fill="#0f1724" stroke="#e6eef8" stroke-width="1.5"/>
+  <rect x="215" y="158.36" width="8" height="8" fill="#0f1724" stroke="#e6eef8" stroke-width="1.5"/>
+  <path d="M51 204.6l2.4 4.8h-4.8Z" fill="#0f1724" stroke="#7c3aed" stroke-width="1.5"/>
+  <path d="M107 191.66l4 8h-8Z" fill="#0f1724" stroke="#7c3aed" stroke-width="1.5"/>
+  <path d="M163 202.28l4 8h-8Z" fill="#0f1724" stroke="#7c3aed" stroke-width="1.5"/>
+  <path d="M219 230.72l4 8h-8Z" fill="#0f1724" stroke="#7c3aed" stroke-width="1.5"/>
+  <path d="M52 197V147H59" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="61" y="150" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">25.0% · all three</text>
+  <text x="234" y="89.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">90.0%</text>
+  <text x="234" y="104.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">A appears</text>
+  <text x="234" y="161.36" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">49.8%</text>
+  <text x="234" y="176.36" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">First pass</text>
+  <text x="234" y="233.72" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">9.6%</text>
+  <text x="234" y="248.72" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Smallest edit</text>
+  <path d="M51 252v4" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="51" y="274" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">1</text>
+  <path d="M107 252v4" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="107" y="274" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">2</text>
+  <path d="M163 252v4" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="163" y="274" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">4</text>
+  <path d="M219 252v4" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="219" y="274" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">8</text>
+  <text x="135" y="298" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#e6eef8">Attempts</text>
+  <rect x="0" y="311" width="360" height="35" fill="#111c2e"/>
+  <text x="12" y="333" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">constructed probabilities; all sequences.</text>
+</svg>

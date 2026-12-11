@@ -49,6 +49,9 @@ Reference harness for running coding agents as bounded, verifiable search over r
 
 [View all →](/notes/)
 
+### [The Patch You Threw Away](/notes/the-patch-you-threw-away/)
+*December 11, 2026* — How to tell whether a coding agent failed to generate a working patch, filtered it out, or discarded it for a worse one.
+
 ### [The Verification Frontier](/notes/the-verification-frontier/)
 What a failed Collatz campaign, a working C compiler and a perovskite solar cell tell us about where AI can accelerate discovery.
 

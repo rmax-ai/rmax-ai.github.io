@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 282" role="img" aria-labelledby="patch-fig1-title patch-fig1-desc" font-family="Inter, system-ui, sans-serif" fill="#e6eef8">
+  <title id="patch-fig1-title">Touching bookings and patch B</title>
+  <desc id="patch-fig1-desc">Two half-open time bars, 09:00 to 10:00 and 10:00 to 11:00, share a dashed guide at 10:00 where they touch. Reversing the arguments to the one-sided fix returns false one way and true the other, though both should be false.</desc>
+  <rect width="360" height="282" fill="#0f1724"/>
+  <text x="16" y="23" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">Bookings</text>
+  <path d="M30 56H330 M30 102H330" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <path d="M180 31V127" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="6 3"/>
+  <rect x="30" y="48" width="144" height="16" fill="#3b82f6" fill-opacity=".30"/>
+  <rect x="28.5" y="46" width="3" height="20" fill="#e6eef8"/>
+  <path d="M173 47Q180 47 180 56T173 65" fill="none" stroke="#e6eef8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <text x="42" y="60" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">Earlier</text>
+  <rect x="180" y="94" width="144" height="16" fill="#7c3aed" fill-opacity=".30"/>
+  <rect x="178.5" y="92" width="3" height="20" fill="#e6eef8"/>
+  <path d="M323 93Q330 93 330 102T323 111" fill="none" stroke="#e6eef8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <text x="192" y="106" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">Later</text>
+  <path d="M30 126H330 M30 123V130 M180 123V130 M330 123V130" fill="none" stroke="#94a3b8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="30" y="146" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">09:00</text>
+  <text x="180" y="146" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">10:00</text>
+  <text x="330" y="146" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">11:00</text>
+  <rect x="8" y="162" width="344" height="112" fill="#111c2e"/>
+  <text x="20" y="183" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e6eef8">B — the one-sided fix</text>
+  <text x="20" y="207" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">B(earlier, later)</text>
+  <text x="174" y="207" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">→</text>
+  <text x="203" y="207" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e6eef8">false</text>
+  <text x="20" y="231" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#e6eef8">B(later, earlier)</text>
+  <text x="174" y="231" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">→</text>
+  <text x="203" y="231" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#ef4444">true</text>
+  <path d="M20 241H340" fill="none" stroke="#334155" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <text x="20" y="261" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#22c55e">expected false both ways</text>
+</svg>
