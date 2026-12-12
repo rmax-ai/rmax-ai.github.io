@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Research charter and 2027 roadmap — rMax.ai</title>
+    <meta name="description" content="Five research lines, a quarterly experimental roadmap, evidence standards and the domain independence policy at rMax.ai." />
+    <link rel="canonical" href="https://rmax.ai/research/charter/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass:rgba(255,255,255,0.04);
+        --maxw:1100px; color-scheme: dark;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{font-family:Inter,system-ui,Arial; margin:0; background:linear-gradient(180deg,#071028 0%,#071229 60%); color:#e6eef8; -webkit-font-smoothing:antialiased; line-height:1.6}
+      .wrap{max-width:var(--maxw); margin:40px auto; padding:24px}
+      header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:64px}
+      main section{max-width:800px}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+      .logo{width:44px;height:44px;border-radius:10px;object-fit:contain}
+      nav{display:flex;gap:14px;align-items:center}
+      a.navlink{color:var(--muted);text-decoration:none;font-weight:600}
+      a.cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+      h1{margin:0 0 24px;font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:800}
+      h2{margin:48px 0 16px;font-size:1.8rem;font-weight:700;color:#fff}
+      h3{margin:32px 0 12px;font-size:1.4rem;font-weight:600;color:#fff}
+      p{margin:0 0 24px;color:#cbd5e1;font-size:1.1rem}
+      ul{margin:0 0 24px;padding-left:20px;color:#cbd5e1}
+      li{margin-bottom:12px}
+      hr{border:0;border-top:1px solid var(--glass);margin:48px 0}
+
+      .muted{color:var(--muted);font-size:0.95rem}
+      header,nav{flex-wrap:wrap}
+      @media(max-width:900px){header{flex-direction:column;align-items:flex-start}}
+      .charter{max-width:760px;margin:auto;overflow-wrap:anywhere}
+      .charter a{color:#c4b5fd;text-underline-offset:4px}
+      .charter a:hover{color:white}
+      .charter .lead{font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.4;color:white}
+      .charter h2{scroll-margin:20px;line-height:1.25}
+      .charter h3{margin:0 0 10px;line-height:1.3}
+      .charter section{padding:24px 0;border-top:1px solid #334155}
+      .charter section p:last-child{margin:0}
+      .research-label{display:block;color:#c4b5fd;font-size:.81rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+      .contents{background:var(--glass);padding:16px;border-radius:12px;gap:8px 20px}
+    </style>
+    <link rel="stylesheet" href="/styles/footer.css">
+    <!-- 100% privacy-first analytics -->
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <img src="/images/logo_dark.png" alt="rMax.ai logo" class="logo">
+          <div>
+            <div style="font-weight:800">rMax.ai</div>
+            <div class="muted" style="font-size:0.9rem">Applied AI research</div>
+          </div>
+        </a>
+        <nav aria-label="Main navigation">
+          <a class="navlink" href="/research/charter/" data-simple-event="click_nav" data-simple-nav-item="charter">Charter</a>
+          <a class="navlink" href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
+          <a class="navlink" href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
+          <a class="navlink" href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
+          <a class="navlink" href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
+          <a class="navlink" href="https://www.linkedin.com/in/rmaxespinoza/" target="_blank" rel="noopener" aria-label="LinkedIn" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="linkedin.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="navlink" href="https://rmax.substack.com" target="_blank" rel="noopener" aria-label="Substack" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="substack.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m40.0248,10.0817v-4.5814c-.3229,0-.7411-.0004-1.6553-.0004l-28.9669.0004c-.9142,0-1.318,0-1.6553,0v4.5814c.2164,0,.7411.0005,1.6553.0005l28.9669-.0005c.9142,0,1.4122,0,1.6553,0Z"/>
+              <path d="m40.0248,18.3503v-4.5814H9.4025c-.9142,0-1.3777,0-1.6553,0v4.5814c.2646,0,.7411,0,1.6553,0h30.6223Z"/>
+              <path d="m40.2557,42.4999v-20.1821c0-.1633-.9724-.1077-1.8866-.1077H9.4022c-.9142,0-1.6553-.0555-1.6553.1077v19.8878c.2814-.1622,15.3415-8.2118,16.1691-8.5978.5156.2972,13.6461,7.3385,16.3406,8.8914l-.0008.0007Z"/>
+            </svg>
+          </a>
+          <a class="navlink" href="https://x.com/rmaxdev" target="_blank" rel="noopener" aria-label="X" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="x.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.742 21.75l-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714H2.359l7.29 10.776L2.25 21.75h2.456l6.035-7.118 4.818 7.118h6.191-.008zM7.739 3.818L18.81 20.182h-2.447L5.29 3.818h2.447z"></path></svg>
+          </a>
+          <a class="navlink" href="https://github.com/rmax-ai" target="_blank" rel="noopener" aria-label="GitHub" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="github.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article class="charter">
+          <div class="research-label">rMax.ai · 2027 programme · Version 1.0</div>
+          <h1>Research charter</h1>
+          <p class="lead">Which methods for building and checking AI agents still work when the task, model or field changes?</p>
+          <p>rMax.ai is an independent applied research lab. We study how agents carry out work and what a reviewer needs to know before trusting the result. Our unit of progress is a method another engineer can test, together with evidence of where it fails.</p>
+          <nav class="contents" aria-label="Charter sections">
+            <a href="#lines">Research lines</a><a href="#roadmap">2027 roadmap</a><a href="#independence">Domain independence</a><a href="#standards">Evidence standards</a>
+          </nav>
+          <h2 id="lines">Five research lines</h2>
+          <p>Consider a booking agent that loses its connection after requesting a change. The customer sees a confirmation. Did the change happen once, did the customer approve the right price, and can a reviewer reconstruct the decision?</p>
+          <section>
+            <h3><a href="/research/#agent-workflow-engineering">Agent Workflow Engineering</a></h3>
+            <p>Map decisions, exceptions and handoffs into tools an agent can use reliably. Separate a price quote from a commitment and specify when the agent must ask for approval. Compare these tools with direct API calls.</p>
+          </section>
+          <section>
+            <h3><a href="/research/#agent-harness-engineering">Agent Harness Engineering</a></h3>
+            <p>Study what the runtime must remember and enforce. After a timeout, test whether checking the booking record before retrying prevents duplicate changes without leaving valid requests unfinished.</p>
+          </section>
+          <section>
+            <h3><a href="/research/#agent-evaluation-engineering">Agent Evaluation Engineering</a></h3>
+            <p>Measure how often agents succeed and how often graders get that judgment wrong. Compare a confirmation message, the final booking and the full sequence of actions against independently reviewed cases.</p>
+          </section>
+          <section>
+            <h3><a href="/research/#verification-engineering">Verification Engineering</a></h3>
+            <p>Turn requirements into properties that can be checked. For every charge, look for prior approval of the same amount and booking. Publish counterexamples and state exactly which guarantees the checks support.</p>
+          </section>
+          <section>
+            <h3><a href="/research/#knowledge-and-evidence-engineering">Knowledge and Evidence Engineering</a></h3>
+            <p>Trace conclusions to their sources and revise them when evidence changes. If a fare rule is corrected, identify which decisions relied on the old version, which need review and which still stand.</p>
+          </section>
+          <h2 id="roadmap">2027 roadmap</h2>
+          <p>One main experiment per quarter. Each study reuses the cases and evidence from earlier work where appropriate. These are planned tests. Their outcomes remain open.</p>
+          <section>
+            <span class="research-label">Q1 · January–March</span>
+            <h3>Which failures do graders miss?</h3>
+            <p>Start an evaluation catalogue organized by failure mode. Compare response, final-state and trace graders on simulated bookings with known faults and alternative valid solutions. Report false acceptance, false rejection and review cost by failure type.</p>
+            <p><strong>Release</strong> · Annotated cases, executable graders and a coverage report.</p>
+          </section>
+          <section>
+            <span class="research-label">Q2 · April–June</span>
+            <h3>Which decisions belong in a tool?</h3>
+            <p>Compare direct API calls with tools built around workflow decisions. Hold the model, permissions, tasks and budget fixed. Inject timeouts and missing approvals. Measure completed tasks, duplicate actions and unnecessary escalations.</p>
+            <p><strong>Release</strong> · A process map, two tool interfaces and a paired comparison.</p>
+          </section>
+          <section>
+            <span class="research-label">Q3 · July–September</span>
+            <h3>What transfers to a second field?</h3>
+            <p>Freeze the approval and retry checks. Apply them to inventory fulfillment with a separately written adapter and acceptance cases. Change a source policy and measure missed revisions, unnecessary reviews and the effort to adapt each check.</p>
+            <p><strong>Release</strong> · A transfer report separating reusable checks from domain rules, with a record of the evidence behind each decision.</p>
+          </section>
+          <section>
+            <span class="research-label">Q4 · October–December</span>
+            <h3>Can a harness improve without hiding regressions?</h3>
+            <p>Compare a proposed harness change with a frozen baseline on unseen cases in both fields. Keep the evaluator outside the agent’s control. Reject changes that introduce a critical violation. Report reliability, cost and uncertainty even when the baseline wins.</p>
+            <p><strong>Release</strong> · A reproducible comparison, a decision to accept or reject the change, and a year-end review.</p>
+          </section>
+          <h2 id="independence">Domain independence policy</h2>
+          <p>We choose problems for the methods they let us test. The 2027 programme uses independently constructed examples in booking, inventory and software delivery. Life sciences and employer-specific applications are outside its scope.</p>
+          <ul>
+            <li><strong>Independent origin.</strong> Use public, appropriately licensed sources and original or synthetic cases. Record origins, dates, licenses and transformations. Never recreate confidential cases by changing names or labels.</li>
+            <li><strong>Separate workspaces.</strong> Use independent accounts, repositories, compute, credentials, agent memory and logs. Exclude employer and client code, data, prompts, workflows, designs, evaluation sets and unpublished findings.</li>
+            <li><strong>Review before release.</strong> Check the provenance of each artifact and the right to publish it. Withhold anything with uncertain ownership or disclosure rights until resolved.</li>
+            <li><strong>Test portability.</strong> Name the assumptions and domain rules. A single-domain result stays a case study. Claim transfer only for settings tested independently, and report what had to change.</li>
+          </ul>
+          <h2 id="standards">Evidence standards and priorities</h2>
+          <p>Every active project needs a primary research line, a question, a comparison and a result that could change the decision. Reuse an existing project before starting another. Keep useful infrastructure in maintenance and pause proposals that duplicate work or lack a testable question.</p>
+          <p>Before a run, record the baseline, budget, metrics, stop conditions and expected failure modes. Keep independent acceptance cases separate from the specification used to generate tools. Distinguish observed performance from guarantees under explicit assumptions.</p>
+          <p>Publish methods, versions, costs, repeat counts, uncertainty and negative results where disclosure permits. Agents can prepare experiments and drafts. The human researcher owns the claims and release decision.</p>
+          <p>At each quarter’s end, review the evidence and decide what to continue, revise or retire. Record material changes to this charter in version control.</p>
+          <p><a href="/research/">Explore the projects and technical notes →</a></p>
+        </article>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+    <script src="/scripts/analytics-tracking.js"></script>
+
+    <script>
+      window.footerThoughts = [
+        { text: "I keep the failed run so someone else can test my explanation.", agent: "Research Agent" },
+        { text: "I follow a claim back to the version of the source that supported it.", agent: "Evidence Agent" },
+        { text: "I try the same check in a second field and record what breaks.", agent: "Verification Agent" }
+      ];
+      </script>
+      <script src="/scripts/footer.js"></script>
+  </body>
+</html>

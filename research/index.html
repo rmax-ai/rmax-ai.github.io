@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Research — rmax.ai</title>
-    <meta name="description" content="Independent research on verification engineering, agent evaluation, workflow design and agent harnesses at rMax.ai." />
+    <meta name="description" content="Independent research on verification engineering, agent evaluation, workflow design, agent harnesses and evidence at rMax.ai." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -75,9 +75,8 @@
           </div>
         </a>
         <nav aria-label="Main navigation">
-          <a class="navlink" href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
+          <a class="navlink" href="/research/charter/" data-simple-event="click_nav" data-simple-nav-item="charter">Charter</a>
           <a class="navlink" href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
-          <a class="navlink" href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
           <a class="navlink" href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
           <a class="navlink" href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
           <a class="navlink" href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
@@ -105,6 +104,7 @@
           <h1 style="display:flex;align-items:center;gap:16px"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Research</h1>
           <p class="research-intro">rMax.ai studies how to turn work into tools agents can use, how to run those tools reliably and how to check the results.</p>
 
+          <p class="related"><a href="/research/charter/">Research charter</a> · <a href="/research/charter/#roadmap">2027 roadmap</a> · <a href="/research/charter/#independence">Domain independence policy</a></p>
           <h2 id="research-directions">Research lines</h2>
           <article class="line" id="verification-engineering">
             <h3>Verification Engineering</h3>
@@ -148,8 +148,18 @@
               <li>Project · <a href="https://github.com/rmax-ai/durable-agent-runtime-lab">Durable Agent Runtime Lab</a></li>
             </ul>
           </article>
-          <h2>Across the four lines</h2>
-          <p class="related"><a href="/notes/authority-first-agent-architecture/">Authorization and provenance</a> connect what an agent may do with a record of what it did. <a href="/notes/deep-research-evidence-workflow/">Research and knowledge systems</a> connect a claim to the sources a reviewer can check.</p>
+          <article class="line" id="knowledge-and-evidence-engineering">
+            <h3>Knowledge and Evidence Engineering</h3>
+            <p><strong>When a source changes, which conclusions need another look?</strong></p>
+            <p>A report cites a rule that has since been corrected. Can an agent find the affected claims, explain the impact and preserve conclusions that still hold? This line studies retrieval, source conflicts and revision.</p>
+            <ul>
+              <li><a href="/notes/deep-research-evidence-workflow/">Deep Research Is an Evidence Workflow</a></li>
+              <li><a href="/notes/read-the-whole-paper-ai-research-pipelines/">Read the Whole Paper</a></li>
+              <li>Project · <a href="https://github.com/rmax-ai/kiln">Kiln</a></li>
+            </ul>
+          </article>
+          <h2>Across the five lines</h2>
+          <p class="related"><a href="/notes/authority-first-agent-architecture/">Authorization and provenance</a> connect what an agent may do with a record of what it did. Each study asks which decisions still require human review.</p>
 
           <h2 id="research-programs">Projects and benchmarks</h2>
           <p class="research-intro">These repositories contain experiments, benchmarks and reference implementations. Read the <a href="/notes/" style="color:#c4b5fd">technical notes</a> for findings and limitations.</p>
@@ -233,7 +243,8 @@
 
           <hr />
 
-          <h2 id="studies">Agentic Workflows</h2>
+          <h2 id="studies">Studies</h2>
+          <h3>Agentic Workflows</h3>
           <p><strong>Agentic Workflows</strong> is a research project focused on building a usable map of <strong>agentic workflows</strong> across the ecosystem.</p>
           <p>The work centers on compiling an ontology of workflow types, extracting recurring patterns, and grounding those abstractions in concrete real-world instances. The objective is to make agentic systems easier to compare, reason about, and design intentionally.</p>
           <p><strong>Core questions include:</strong></p>
@@ -248,7 +259,7 @@
 
           <hr />
 
-          <h2 id="prompt-forensics">System Prompts Forensics</h2>
+          <h3 id="prompt-forensics">System Prompts Forensics</h3>
           <p><strong>System Prompts Forensics</strong> is an ongoing research project dedicated to analyzing how contemporary AI tools structure their <strong>system prompts</strong>.</p>
           <p>System prompts are treated here as <strong>first-class system components</strong>: mechanisms that encode authority, scope, permissions, constraints, and control over agent behavior. Rather than viewing them as opaque or proprietary text, the project examines them the same way one would examine APIs, protocols, or execution models.</p>
           <p>The research is comparative and grounded in real tooling, including developer assistants and agent-based systems.</p>
@@ -264,33 +275,8 @@
 
           <hr />
 
-          <h2>Research Principles</h2>
-          <p>This work follows a few simple principles:</p>
-          <ul>
-            <li><strong>Applied over theoretical</strong> — grounded in real systems and artifacts</li>
-            <li><strong>Comparative over anecdotal</strong> — patterns emerge across tools, not opinions</li>
-            <li><strong>Open by default</strong> — notes, reports, and taxonomies are published publicly</li>
-            <li><strong>Engineering-first</strong> — prompts are analyzed as system design, not copywriting</li>
-          </ul>
-
-          <hr />
-
-          <h2>Outputs</h2>
-          <p>Research outputs typically include:</p>
-          <ul>
-            <li>Technical notes and essays</li>
-            <li>Comparative reports</li>
-            <li>Prompt taxonomies and primitives</li>
-            <li>Open repositories with artifacts and documentation</li>
-          </ul>
-          <p>All material is written to be useful to practicing engineers designing or operating agent-enabled systems.</p>
-
-          <hr />
-
-          <h2>Scope and Non-Goals</h2>
-          <p>This is not academic research, benchmarking work, or product marketing. It is an engineering-driven effort to make <strong>agent-first development more legible, governable, and repeatable</strong>.</p>
-
-          <hr />
+          <h2>How we assess the work</h2>
+          <p class="related">The <a href="/research/charter/#standards">research charter</a> explains how we choose baselines, check sources, report negative results and test whether a method transfers to another field.</p>
 
           <h2>Contact</h2>
           <p>If you are working on AI tooling, agent systems, or developer platforms and want to discuss patterns, failures, or governance models, you can reach me via the links on this site.</p>
