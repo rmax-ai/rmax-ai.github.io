@@ -21,7 +21,7 @@ license: "CC BY 4.0"
 
 # What Is a Failed Experiment Worth?
 
-A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. Over eight possible implementations, observing B C on the failing page removes two bits. The final bit, which separates a lone stride repair from one that also changes the width, needs the first page, and only once B C is known; on its own, a first page returning A B leaves four of the eight rules standing. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.
+A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. Over eight possible implementations, observing B C on page two rules out six of them. A first-page request can resolve the remaining bit. On its own, a first page returning A B leaves four possibilities. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.
 
 ## I. The record that came back
 
@@ -36,7 +36,7 @@ Only the second request ran. An engineer reading the failure might picture a per
 
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig1.svg">
+    <source media="(max-width: 700px)" srcset="fig1.svg">
     <img src="fig1-desk.svg" alt="The width 2 window covers B C. The width 3 window starts at the same B and extends past C. Both widths return B C because the collection ends at C." width="720" height="132" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 1 — Both widths return B C because the collection ends at C.</em></figcaption>
@@ -65,7 +65,7 @@ The table gives every prediction for the second page of A B C.
 
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig2.svg">
+    <source media="(max-width: 700px)" srcset="fig2.svg">
     <img src="fig2-desk.svg" alt="Both width columns read B C, C, Empty, Empty down the four stride rows. Failure leaves six rules. The observed B C leaves two." width="720" height="312" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 2 — Failure leaves six rules. The observed B C leaves two.</em></figcaption>
@@ -101,7 +101,7 @@ Adding a single record to the original collection has a different effect.
 
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig3.svg">
+    <source media="(max-width: 700px)" srcset="fig3.svg">
     <img src="fig3-desk.svg" alt="The single record reproduces the failure because both rules return A when Empty is expected. Page one distinguishes the widths by predicting A B for short stride alone and A B C for short stride with excess width." width="720" height="156" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 3 — The single record reproduces the failure. Page one distinguishes the widths.</em></figcaption>
@@ -115,7 +115,7 @@ Adding a single record to the original collection has a different effect.
 
 The last request needs no new data. It also removes stride from the calculation. Every first page starts at position zero.
 
-Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. This last bit is conditional: it separates the two explanations only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B still leaves four of the eight rules, and so removes a single bit rather than the final one.
+Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. The longer request above resolves the same bit, so the first page is one way to settle the question rather than the only one. Either request separates the two survivors only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B leaves four of the eight rules and removes a single bit.
 
 ### A runnable check
 
@@ -173,7 +173,7 @@ With a one-half chance of needing the second cycle, the expected avoidable cost 
 
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig4.svg">
+    <source media="(max-width: 700px)" srcset="fig4.svg">
     <img src="fig4-desk.svg" alt="At a 50% chance of €20 rework, a €10 check breaks even. Against the narrow stride fix, a €1 check saves €9 and a €12 check costs €2 extra in expectation." width="720" height="336" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 4 — At a 50% chance of €20 rework, a €10 check breaks even.</em></figcaption>

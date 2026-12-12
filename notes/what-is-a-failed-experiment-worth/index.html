@@ -218,6 +218,13 @@
         figure { max-width: 330px; }
         figure svg, figure img { max-width: 330px; }
       }
+      /* 421-700px serves the 380-unit mobile SVG; let it use the available
+         width so labels do not shrink below ~10px. Above 700px the 720-unit
+         desktop SVG is served and scales from 701px, where its smallest
+         label is still >= 11.2px. */
+      @media (min-width: 421px) and (max-width: 700px) {
+        figure, figure svg, figure img { max-width: 100%; }
+      }
       @media (max-width: 600px) {
         pre { font-size: 0.72rem; padding: 14px 12px; }
       }
@@ -251,7 +258,7 @@
         <article>
 <h1 id="what-is-a-failed-experiment-worth">What Is a Failed Experiment Worth?</h1>
 <p class="post-meta">December 12, 2026 • 7–9 min read • Max</p>
-<p>A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. Over eight possible implementations, observing B C on the failing page removes two bits. The final bit, which separates a lone stride repair from one that also changes the width, needs the first page, and only once B C is known; on its own, a first page returning A B leaves four of the eight rules standing. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.</p>
+<p>A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. Over eight possible implementations, observing B C on page two rules out six of them. A first-page request can resolve the remaining bit. On its own, a first page returning A B leaves four possibilities. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.</p>
 <h2 id="i.-the-record-that-came-back">I. The record that came back</h2>
 <p>A service has three records in a fixed order, A, B and C. A client requests two records per page.</p>
 <div class="table-wrap" style="overflow-x:auto;margin:22px 0">
@@ -266,7 +273,7 @@
 <p>Only the second request ran. An engineer reading the failure might picture a perfectly ordinary first page followed by a second page that starts one record too early. The test established the second half of that story. It said nothing about the first.</p>
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig1.svg">
+    <source media="(max-width: 700px)" srcset="fig1.svg">
     <img src="fig1-desk.svg" alt="The width 2 window covers B C. The width 3 window starts at the same B and extends past C. Both widths return B C because the collection ends at C." width="720" height="132" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 1 — Both widths return B C because the collection ends at C.</em></figcaption>
@@ -291,7 +298,7 @@
 </div>
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig2.svg">
+    <source media="(max-width: 700px)" srcset="fig2.svg">
     <img src="fig2-desk.svg" alt="Both width columns read B C, C, Empty, Empty down the four stride rows. Failure leaves six rules. The observed B C leaves two." width="720" height="312" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 2 — Failure leaves six rules. The observed B C leaves two.</em></figcaption>
@@ -319,7 +326,7 @@
 <p>Adding a single record to the original collection has a different effect.</p>
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig3.svg">
+    <source media="(max-width: 700px)" srcset="fig3.svg">
     <img src="fig3-desk.svg" alt="The single record reproduces the failure because both rules return A when Empty is expected. Page one distinguishes the widths by predicting A B for short stride alone and A B C for short stride with excess width." width="720" height="156" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 3 — The single record reproduces the failure. Page one distinguishes the widths.</em></figcaption>
@@ -335,7 +342,7 @@
 </table>
 </div>
 <p>The last request needs no new data. It also removes stride from the calculation. Every first page starts at position zero.</p>
-<p>Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. This last bit is conditional: it separates the two explanations only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B still leaves four of the eight rules, and so removes a single bit rather than the final one.</p>
+<p>Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. The longer request above resolves the same bit, so the first page is one way to settle the question rather than the only one. Either request separates the two survivors only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B leaves four of the eight rules and removes a single bit.</p>
 <h3 id="a-runnable-check">A runnable check</h3>
 <p>The following Python program represents records as characters. Each pair adjusts the requested size to obtain the stride and width. The pair <code>(-1, 0)</code> advances one position too few and reads the correct number of records. The two follow-up requests are alternatives, each starting from the same two surviving explanations.</p>
 <pre><code class="language-python">from itertools import product
@@ -377,7 +384,7 @@ for pool in (failed, overlap, small, longer):
 <p>With a one-half chance of needing the second cycle, the expected avoidable cost is €10. The check saves €9 in expectation. If the check costs €12 in total, including fixture setup, its expected net cost is €2. It breaks even at €10.</p>
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
-    <source media="(max-width: 420px)" srcset="fig4.svg">
+    <source media="(max-width: 700px)" srcset="fig4.svg">
     <img src="fig4-desk.svg" alt="At a 50% chance of €20 rework, a €10 check breaks even. Against the narrow stride fix, a €1 check saves €9 and a €12 check costs €2 extra in expectation." width="720" height="336" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 4 — At a 50% chance of €20 rework, a €10 check breaks even.</em></figcaption>
