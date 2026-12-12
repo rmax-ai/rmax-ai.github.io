@@ -28,38 +28,12 @@ How do we turn a business process into tools an agent can use reliably?
 ### [Agent Harness Engineering](/research/#agent-harness-engineering)
 How should an agent resume interrupted work without repeating an action?
 
-[Start here](/start-here/)
+### [Knowledge and Evidence Engineering](/research/#knowledge-and-evidence-engineering)
+When a source changes, which conclusions need another look?
 
-## Studies
-[View all →](/research/)
+[Research charter and 2027 roadmap](/research/charter/)
 
-### [System Prompts Forensics](/research/)
-Analyzing how contemporary AI tools structure authority and constraints in system prompts.
-
----
-
-## Projects
-[View all →](/projects/)
-
-### [YT Insights Explorer](https://yt-insights-explorer.rmax.ai/)
-Deterministic, backend-free static explorer over a personal YouTube knowledge corpus — searchable concepts, claims, trends, and ideas with provenance back to each source video.
-
-### [ADK Loop Lab](https://github.com/rmax-ai/adk-loop-lab)
-Reference implementation for loop engineering with durable state, bounded execution, verification, and deterministic stopping.
-
-### [MCP Conformance](https://mcp-conformance.rmax.tech/)
-Scenario-driven MCP conformance runner with declarative auth, protocol, and error-path tests.
-
-### [Adaptive Harness Foundry](https://github.com/rmax-ai/adaptive-harness-foundry)
-Harness evolution proof of concept that improves typed ADK harness configs through deterministic patches, not codegen.
-
-### [Deep Research Assistant](https://github.com/rmax-ai/deep-research-assistant)
-Governed research runtime that turns open-ended questions into traceable evidence, claims, contradictions, and reports.
-
-### [Constrained Agent Harness](https://github.com/rmax-ai/constrained-agent-harness)
-Reference harness for running coding agents as bounded, verifiable search over repository states.
-
----
+[All research](/research/) · [Projects](/projects/) · [Studies](/research/#studies) · [Apps](/apps/)
 
 ## Notes
 

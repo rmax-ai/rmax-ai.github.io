@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>rmax.ai — Applied AI research</title>
-    <meta name="description" content="Independent research on verification engineering, agent evaluation, workflow design and agent harnesses at rMax.ai." />
+    <meta name="description" content="Independent research on verification engineering, agent evaluation, workflow design, agent harnesses and evidence at rMax.ai." />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,6 @@
       .muted{color:var(--muted);font-size:0.95rem}
 
       section{margin-top:44px}
-      .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
       footer{margin-top:48px;color:var(--muted);font-size:0.95rem;padding:28px 0;text-align:center}
 
       header,nav{flex-wrap:wrap}
@@ -61,26 +60,9 @@
       .logo:hover{transform:translateY(-3px)}
       .card:hover{transform:translateY(-6px)}
 
-      /* Carousel */
-      .carousel{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px;margin:0 -24px;padding-left:24px;padding-right:24px}
-      .carousel::-webkit-scrollbar{height:4px}
-      .carousel::-webkit-scrollbar-track{background:transparent}
-      .carousel::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
-      /* Generic carousel item layout */
-      .carousel > * {flex:0 0 280px;scroll-snap-align:start}
-      /* App card specific */
-      .carousel .app-card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);transition:transform .18s ease}
-      .carousel .app-card:hover{transform:translateY(-4px)}
-      .carousel .app-card img{width:100%;height:280px;object-fit:cover;object-position:top}
-      .carousel .app-card .content{padding:14px}
-      .carousel .app-card h3{margin:0 0 6px 0;font-size:1rem;font-weight:700}
-      .carousel .app-card p{margin:0;font-size:0.85rem;color:var(--muted);line-height:1.4}
-      
-      /* Project card in carousel overrides */
-      .carousel .card {height:100%; display:flex; flex-direction:column}
-      
       .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
       .lines a{display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none;padding:22px;border:1px solid #47366f;background:linear-gradient(145deg,#211b44,#101a33);border-radius:16px}
+      .lines .charter-card{background:#292154;border-color:#9678ee}
       .lines a:hover,.lines a:focus-visible{border-color:#c4b5fd}
       .lines h3{margin:0;font-size:1.28rem;line-height:1.2;text-wrap:balance}
       .lines p{margin:0;color:#cbd5e1;line-height:1.55}
@@ -122,9 +104,8 @@
           </div>
         </a>
         <nav aria-label="Main navigation">
-          <a class="navlink" href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
+          <a class="navlink" href="/research/charter/" data-simple-event="click_nav" data-simple-nav-item="charter">Charter</a>
           <a class="navlink" href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
-          <a class="navlink" href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
           <a class="navlink" href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
           <a class="navlink" href="#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
           <a class="navlink" href="#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
@@ -153,6 +134,7 @@
           <img src="/images/logo_hero.png" alt="rMax.ai logo" class="hero-logo">
           <div class="hero-inner">
             <h1>How can we tell when an AI agent has done its job?</h1>
+            <p class="lead">Independent research on methods for building and checking AI agents across fields.</p>
           </div>
         </section>
 
@@ -179,170 +161,24 @@
               <p>How should an agent resume interrupted work without repeating an action?</p>
               <span>Explore the work →</span>
             </a>
+            <a href="/research/#knowledge-and-evidence-engineering" data-simple-event="click_cta" data-simple-cta-id="knowledge-and-evidence-engineering">
+              <h3>Knowledge and Evidence Engineering</h3>
+              <p>When a source changes, which conclusions need another look?</p>
+              <span>Explore the work →</span>
+            </a>
+            <a href="/research/charter/" class="charter-card" data-simple-event="click_cta" data-simple-cta-id="research_charter">
+              <h3>Research charter</h3>
+              <p>Five research lines, four planned experiments and a policy for independent work across fields.</p>
+              <span>Read the 2027 roadmap →</span>
+            </a>
           </div>
           <div class="entry">
             <a href="/research/" data-simple-event="click_cta" data-simple-cta-id="research_view_all">All research →</a>
-            <a href="/start-here/" data-simple-event="click_cta" data-simple-cta-id="start_here">New to agent-first engineering? Start here →</a>
+            <a id="projects" href="/projects/">Projects</a>
+            <a id="studies" href="/research/#studies">Studies</a>
+            <a id="apps" href="/apps/">Apps</a>
           </div>
         </section>
-
-        <section id="apps">
-          <!-- APPS -->
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
-            <h2 style="margin:0;display:flex;align-items:center;gap:10px">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-              Apps
-            </h2>
-            <a href="/apps/" class="muted" style="text-decoration:none" data-simple-event="click_cta" data-simple-cta-id="apps_view_all">View all →</a>
-          </div>
-          <div class="carousel">
-            <!-- Zelf -->
-            <a href="/apps/" class="app-card" style="text-decoration:none;color:inherit" data-simple-event="click_app" data-simple-app-id="zelf">
-              <img src="/apps/zelf-preview-opt.png" alt="Zelf Reflection" loading="lazy">
-              <div class="content">
-                <h3>Zelf Reflection <span class="pill" style="font-size:0.6em;vertical-align:middle;padding:2px 6px">Preview</span></h3>
-                <p>Reflective companion emphasizing calm, memory, and guided presence.</p>
-              </div>
-            </a>
-            <!-- IdeaPad -->
-            <a href="/apps/" class="app-card" style="text-decoration:none;color:inherit" data-simple-event="click_app" data-simple-app-id="ideapad">
-              <img src="/apps/ideapad-preview-opt.png" alt="IdeaPad" loading="lazy">
-              <div class="content">
-                <h3>IdeaPad <span class="pill" style="font-size:0.6em;vertical-align:middle;padding:2px 6px">Preview</span></h3>
-                <p>Creative partner that captures idea sessions with persona controls and a notepad.</p>
-              </div>
-            </a>
-            <!-- Gemini Multiturn -->
-            <a href="https://multiturn-demo.rmax.app" target="_blank" class="app-card" style="text-decoration:none;color:inherit" data-simple-event="click_app" data-simple-app-id="multiturn">
-              <img src="/apps/multiturn-demo-opt.png" alt="Gemini Multiturn TTS" loading="lazy">
-              <div class="content">
-                <h3>Gemini Multiturn TTS</h3>
-                <p>Script-driven interface for multi-speaker dialogues using Gemini voices.</p>
-              </div>
-            </a>
-            <!-- Maxi-Tutor -->
-            <a href="/apps/" class="app-card" style="text-decoration:none;color:inherit" data-simple-event="click_app" data-simple-app-id="maxitutor">
-              <img src="/apps/maxi-tutor-preview-opt.png" alt="Maxi-Tutor" loading="lazy">
-              <div class="content">
-                <h3>Maxi-Tutor <span class="pill" style="font-size:0.6em;vertical-align:middle;padding:2px 6px">Preview</span></h3>
-                <p>Spanish coach (Rioplatense accent) that guides you through conversations and lessons.</p>
-              </div>
-            </a>
-            <!-- Agent Font Compare -->
-            <a href="https://agent-font-compare.rmax.app" target="_blank" class="app-card" style="text-decoration:none;color:inherit" data-simple-event="click_app" data-simple-app-id="fontcompare">
-              <img src="/apps/agent-font-compare-opt.png" alt="Agent Font Compare" loading="lazy">
-              <div class="content">
-                <h3>Agent Font Compare</h3>
-                <p>Compare UI/monospace fonts for AI interfaces with real sample text.</p>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <!-- Combined Projects & Research Section -->
-        <div style="display:flex;gap:32px;margin-top:44px;flex-wrap:wrap">
-          <section id="projects" style="flex:1;min-width:min(300px,100%);margin-top:0">
-            <!-- PROJECTS -->
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
-              <h2 style="margin:0;display:flex;align-items:center;gap:10px">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                Projects
-              </h2>
-              <a href="/projects/" class="muted" style="text-decoration:none" data-simple-event="click_cta" data-simple-cta-id="projects_view_all">View all →</a>
-            </div>
-            <div class="carousel">
-              <a href="https://yt-insights-explorer.rmax.ai/" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="yt-insights-explorer">
-                <div style="font-weight:700">YT Insights Explorer</div>
-                <div class="muted" style="margin-top:8px">Deterministic, backend-free static explorer over a personal YouTube knowledge corpus — searchable concepts, claims, trends, and ideas with provenance to every source video.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/mcph" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="mcph">
-                <div style="font-weight:700">MCP-Hurl</div>
-                <div class="muted" style="margin-top:8px">Declarative conformance testing DSL for MCP servers — Hurl-inspired syntax with CI-native JUnit/JSON output.</div>
-              </a>
-              <a href="http://relocation-scout.rmax.tech/" target="_blank" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="relocation-scout">
-                <div style="font-weight:700">Relocation Scout</div>
-                <div class="muted" style="margin-top:8px">Production-oriented agentic systems PoC — governed AI workflow with code, agents, and human authority layers.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/adk-agentic-patterns" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="adk-agentic-patterns">
-                <div style="font-weight:700">ADK Agentic Patterns</div>
-                <div class="muted" style="margin-top:8px">Executable catalogue of 23 agentic design patterns — planning, reflection, tool-use, multi-agent, and governance — using Google ADK.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/deep-research-assistant" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="deep-research-assistant">
-                <div style="font-weight:700">Deep Research Assistant</div>
-                <div class="muted" style="margin-top:8px">Governed research runtime that turns open-ended questions into traceable evidence, claims, contradictions, and reports.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/adk-loop-lab" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="adk-loop-lab">
-                <div style="font-weight:700">ADK Loop Lab</div>
-                <div class="muted" style="margin-top:8px">Reference implementation for loop engineering with durable state, bounded execution, verification, and deterministic stopping.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/adaptive-harness-foundry" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="adaptive-harness-foundry">
-                <div style="font-weight:700">Adaptive Harness Foundry</div>
-                <div class="muted" style="margin-top:8px">Harness evolution proof of concept that improves typed ADK harness configs through deterministic patches, not codegen.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/constrained-agent-harness" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="constrained-agent-harness">
-                <div style="font-weight:700">Constrained Agent Harness</div>
-                <div class="muted" style="margin-top:8px">Reference harness for running coding agents as bounded, verifiable search over repository states.</div>
-              </a>
-              <a href="https://mcp-conformance.rmax.tech" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="mcp-conformance">
-                <div style="font-weight:700">MCP Conformance</div>
-                <div class="muted" style="margin-top:8px">Scenario-driven MCP conformance runner with declarative auth, protocol, and error-path tests.</div>
-              </a>
-              <a href="https://mcp-auth-test-server.rmax.tech" target="_blank" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="mcp-auth-test-server">
-                <div style="font-weight:700">MCP Auth Test Server</div>
-                <div class="muted" style="margin-top:8px">Spec-focused auth surfaces and a generic client CLI for end-to-end MCP OAuth and bearer-token testing.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/operational-semantics-lab" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="operational-semantics-lab">
-                <div style="font-weight:700">Operational Semantics Lab</div>
-                <div class="muted" style="margin-top:8px">Governed knowledge layer for enterprise agents — ontology, policy, approval, and hash-chained provenance.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/shardlake" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="shardlake">
-                <div style="font-weight:700">Shardlake</div>
-                <div class="muted" style="margin-top:8px">Rust vector search prototype with offline shard builds, immutable index artifacts, and lazy shard loading at query time.</div>
-              </a>
-              <a href="https://ai-first-software-engineering-book.rmax.tech" target="_blank" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="ai-first-se-book">
-                <div style="font-weight:700">AI-First Software Engineering (Book)</div>
-                <div class="muted" style="margin-top:8px">Technical book + research artifact on harness-first, governed AI software engineering.</div>
-              </a>
-              <a href="https://github.com/rmax-ai/rx?tab=readme-ov-file#rx" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="rx">
-                <div style="font-weight:700">RX</div>
-                <div class="muted" style="margin-top:8px">Minimal autonomous systems agent with a microkernel architecture. Kernel owns the loop; tools own side effects.</div>
-              </a>
-              <a href="https://ratelord.rmax.tech" target="_blank" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="ratelord">
-                <div style="font-weight:700">Ratelord</div>
-                <div class="muted" style="margin-top:8px">Budget-literate autonomy for agentic systems. Forecast, govern, and negotiate resource constraints.</div>
-              </a>
-              <a href="https://rlinks.rmax.tech" target="_blank" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="rlinks">
-                <div style="font-weight:700">RLinks</div>
-                <div class="muted" style="margin-top:8px">Authority control plane and global edge runtime for the rmax.to redirect fabric.</div>
-              </a>
-              <a href="https://dotslash-files.rmax.tech" target="_blank" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project" data-simple-project-id="dotslash-files">
-                <div style="font-weight:700">Dotslash Files</div>
-                <div class="muted" style="margin-top:8px">Smart pointers for hermetic binary management. Secure, cross-platform tool distribution.</div>
-              </a>
-            </div>
-          </section>
-
-          <section id="studies" style="flex:1;min-width:min(300px,100%);margin-top:0">
-            <!-- RESEARCH -->
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
-              <h2 style="margin:0;display:flex;align-items:center;gap:10px">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                Studies
-              </h2>
-              <a href="/research/#studies" class="muted" style="text-decoration:none" data-simple-event="click_cta" data-simple-cta-id="studies_view_all">View all →</a>
-            </div>
-            <div class="carousel">
-              <a href="http://agentic-workflows.rmax.ai" target="_blank" rel="noopener" class="card" style="text-decoration:none;color:inherit;display:block" data-simple-event="click_project_external" data-simple-project-id="agentic-workflows">
-                <div style="font-weight:700">Agentic Workflows</div>
-                <div class="muted" style="margin-top:8px">Ontology, patterns, and concrete instances for understanding how agentic workflows are structured in practice.</div>
-              </a>
-              <a href="/research/#prompt-forensics" class="card" style="text-decoration:none;color:inherit;display:block">
-                <div style="font-weight:700">System Prompts Forensics</div>
-                <div class="muted" style="margin-top:8px">Analyzing how contemporary AI tools structure authority and constraints in system prompts.</div>
-              </a>
-            </div>
-          </section>
-        </div>
 
         <section id="notes">
           <!-- NOTES -->
