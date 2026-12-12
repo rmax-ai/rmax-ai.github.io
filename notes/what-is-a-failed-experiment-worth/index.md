@@ -115,7 +115,7 @@ Adding a single record to the original collection has a different effect.
 
 The last request needs no new data. It also removes stride from the calculation. Every first page starts at position zero.
 
-Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. The longer request above resolves the same bit, so the first page is one way to settle the question rather than the only one. Either request separates the two survivors only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B leaves four of the eight rules and removes a single bit.
+Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. The longer request above resolves the same bit, so the first page is one way to settle the question rather than the only one. After the failing page returns B C, either follow-up resolves the remaining bit. The longer request can also identify either faulty rule on its own. Asked in isolation, before anything is known about page two, a first page that returns A B leaves four of the eight rules and removes a single bit.
 
 ### A runnable check
 
