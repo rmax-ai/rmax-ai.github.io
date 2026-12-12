@@ -9,6 +9,10 @@ The format is based on "Keep a Changelog" and this project adheres to Semantic V
 
 ## [Unreleased]
 
+### Changed
+
+- 2026-12-12: Revised [When Coding Agents Discard Working Patches](notes/the-patch-you-threw-away/index.md) in third person, added an abstract and six references, and reconciled publication status.
+
 ### Added
 
 - 2026-12-11: Published technical note: [the-patch-you-threw-away](notes/the-patch-you-threw-away/index.md). An essay on telling apart three ways a coding agent loses a repair — never generating a working patch, generating one that the visible tests filter out, or generating one and then discarding it for a smaller diff — with an exact four-outcome model over interval-overlap patches, a three-fraction decomposition (*available*, *eligible*, *selected*) over the same tickets, a rescue-versus-displacement replay across retry budgets, and a proposed twelve-task study. Ships a hero mark and three inline SVG figures (time-bar argument reversal, probability-by-attempt-budget dot plot, and a two-to-four-attempt transition matrix), an OG social card, and article-specific footer thoughts.

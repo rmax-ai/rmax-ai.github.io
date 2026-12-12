@@ -1,14 +1,14 @@
 ---
-title: "The Patch You Threw Away"
+title: "When Coding Agents Discard Working Patches"
 slug: the-patch-you-threw-away
 description: "How to tell whether a coding agent failed to generate a working patch, filtered it out, or discarded it for a worse one."
 author: Max
 site: rmax.ai
 section: notes
 type: essay
-status: draft
+status: published
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 tags:
   - AI engineering
   - automated program repair
@@ -19,13 +19,17 @@ canonical_url: "https://rmax.ai/notes/the-patch-you-threw-away/"
 license: "CC BY 4.0"
 ---
 
-# The Patch You Threw Away
+# When Coding Agents Discard Working Patches
 
-A reservation ends at 10:00. Another starts at 10:00. Can they use the same room?
+A coding agent can generate a working patch and still submit a regression. When a pipeline ranks passing patches by edit size, extra attempts can make a correct repair easier to find and less likely to reach review. A paired audit of accepted and discarded candidates shows where the repair was lost.
 
-The booking service says no. The contract says yes. Reservations are nonempty, half-open intervals. A room becomes available at the instant a booking ends. Assume a common clock, no setup time and a valid start and end for each booking.
+## A booking conflict
 
-Suppose a coding agent gets the ticket. The existing overlap check is symmetrical, with a small bug on each side.
+In a hypothetical booking service, a reservation ends at 10:00. Another starts at 10:00. Can they use the same room?
+
+The booking service says no. The contract says yes. Reservations are nonempty, half-open intervals. A room becomes available at the instant a booking ends. The example assumes a common clock, no setup time and a valid start and end for each booking.
+
+A coding agent receives the ticket. Both comparisons in the overlap check include equality.
 
 ```python
 def overlaps(a, b):
@@ -34,30 +38,30 @@ def overlaps(a, b):
 
 The agent changes both comparisons to `<`. The tests pass.
 
-You have budget left. You ask for a smaller patch. The agent obliges.
+The pipeline has budget for another attempt. It requests a smaller edit.
 
 ```python
 def overlaps(a, b):
     return a.start <= b.end and b.start < a.end
 ```
 
-The tests still pass. The regression test constructs the earlier booking first. The other tests cover a gap and an ordinary overlap. Your automation prefers the passing patch with fewer changed operators. It opens a pull request.
+The tests still pass. The regression test constructs the earlier booking first. The other tests cover a gap and an ordinary overlap. The selector prefers the passing patch with fewer changed operators. It opens a pull request.
 
-Reverse the two arguments and the bug comes back.
+Reversing the arguments brings the bug back.
 
-Here is the part of this hypothetical incident I would like to see in the postmortem. **The system had already generated a working patch. What did it learn between the first attempt and the second that justified discarding it?**
+**The agent had already generated a working patch. What evidence justified replacing it?**
 
-In [The Verification Frontier](/notes/the-verification-frontier/) I asked where the ability to check a result makes automated discovery practical. That question gets more interesting once the check is good enough to produce several plausible answers and you can afford to investigate only one.
+[The Verification Frontier](/notes/the-verification-frontier/) examines when automated checks make discovery practical. A repair pipeline faces a further constraint. Several candidates can pass the same checks while the reviewer has time for only one.
 
-I want to know how often an agent throws away the answer I paid it to find.
+The relevant question is how often a working repair disappears between generation and review.
 
 ## I. What another attempt buys
 
-There is a tempting explanation for the booking bug. Give an agent enough attempts against a weak test suite and eventually it will find a way through.
+Repeated attempts against weak tests give an agent more chances to produce a superficially plausible patch.
 
 That explains why the smaller patch might appear. It leaves out the decision that put it in the pull request.
 
-Imagine freezing the model, prompt and tests. Each independent attempt produces one of four outcomes with equal probability.
+In this model, the prompt, generator and tests stay fixed. Each independent attempt produces one of four equally likely outcomes.
 
 | Patch | Change | Visible tests | Contract |
 | --- | --- | --- | --- |
@@ -68,7 +72,7 @@ Imagine freezing the model, prompt and tests. Each independent attempt produces 
 
 The probabilities are invented. The behavior of the four programs follows from the inequalities. For A, two nonempty intervals overlap exactly when each starts before the other ends. For B, a later interval supplied first can start exactly when the second ends and still satisfy both comparisons.
 
-Run two policies on the same sequence of attempts. One keeps the first passing patch. The other keeps the smallest passing edit. Both abstain if nothing passes.
+Two policies operate on the same sequence of attempts. One keeps the first passing patch. The other keeps the smallest passing edit. Both abstain if nothing passes.
 
 | Attempts | A appears | First pass picks A | Smallest edit picks A |
 | ---: | ---: | ---: | ---: |
@@ -77,7 +81,7 @@ Run two policies on the same sequence of attempts. One keeps the first passing p
 | 4 | 68.4% | 46.9% | 25.4% |
 | 8 | 90.0% | 49.8% | 9.6% |
 
-All three columns use **all sequences** as the denominator, including those that produce no pull request. These are exact probabilities rounded to one decimal place. You can reproduce the counts by enumerating the sequences.
+All three columns use **all sequences** as the denominator, including those that produce no pull request. These are exact probabilities rounded to one decimal place. The following program enumerates every sequence.
 
 ```python
 from itertools import product
@@ -91,33 +95,33 @@ for n in (1, 2, 4, 8):
     print(n, 4**n, found, first, smallest)
 ```
 
-The smallest edit wins with A only when B never appears and A appears at least once. The chance of avoiding B is (3/4)ⁿ. Subtract the sequences containing only C and D, with probability (1/2)ⁿ. What remains peaks at two attempts among the budgets shown.
+The smallest edit wins with A only when B never appears and A appears at least once. The chance of avoiding B is (3/4)ⁿ. Sequences containing only C and D have probability (1/2)ⁿ. The difference, (3/4)ⁿ − (1/2)ⁿ, peaks at two attempts among the budgets shown.
 
 At eight attempts, 58,975 of the 65,536 sequences contain a working patch. The smallest-edit policy selects one in 6,305. The difference is 52,670 runs in which a perfectly usable solution loses to a smaller diff.
 
 No model learned to exploit a test. No test became less accurate. Half of the individual green patches are wrong at every budget. At eight attempts the smallest-edit rule submits something in 65,280 sequences. Only 6,305 of those submissions pass the contract, about 9.7%. That is a different denominator from the 9.6% in the table.
 
-I deliberately chose a preference that gets this case backwards. Prefer the symmetric implementation and the last column becomes identical to the first. Once you see the bug, that is an easy rule to write. The engineering question is how to notice that an otherwise reasonable preference has stopped working across tickets you haven't read yet.
+The result depends on the ranking rule. Among passing patches, a preference for symmetry would select A whenever it appeared. The challenge for a team is to detect when a usually reasonable preference fails on unfamiliar tickets.
 
 ## II. Three ways to lose a repair
 
-[Smith and colleagues](https://www.cs.cmu.edu/~clegoues/docs/smith15fse.pdf) evaluated GenProg and TrpAutoRepair using tests withheld from repair. They also observed overfitting in novice developers’ patches. Their 2015 study gives us a reason to separate the tests used to find a patch from the tests used to judge it. It gives us little basis for estimating how often a contemporary coding agent discards a good repair.
+[Smith and colleagues](https://www.cs.cmu.edu/~clegoues/docs/smith15fse.pdf) evaluated GenProg and TrpAutoRepair using tests withheld from repair. They also observed overfitting in novice developers’ patches. The study supports separating search tests from evaluation tests. It cannot establish how often modern agents discard good repairs.
 
-There is evidence that the choice of tests can change a ranking. In the [NeurIPS 2023 EvalPlus paper](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf), WizardCoder-CodeLlama and Phind-CodeLlama both overtook ChatGPT when the authors moved from HumanEval to HumanEval+. The authors expanded the tests and corrected reference solutions. That comparison concerns models on programming problems. Our question concerns candidates for the same problem.
+There is evidence that the choice of tests can change a ranking. In the [NeurIPS 2023 EvalPlus paper](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf), WizardCoder-CodeLlama and Phind-CodeLlama both overtook ChatGPT when the authors moved from HumanEval to HumanEval+. The authors expanded the tests and corrected reference solutions. That comparison concerns models on programming problems. The booking example concerns candidates for the same problem.
 
-Selection itself has a research history. [CodeT](https://openreview.net/pdf?id=ktrw68Cmu9c) used generated tests and agreement among programs to choose solutions. [Gao, Schulman and Hilton](https://proceedings.mlr.press/v202/gao23h.html) studied what happens when you optimize a proxy reward, including by taking the best of several samples. Their stronger evaluator was itself a reward model.
+Selection itself has a research history. [CodeT](https://openreview.net/pdf?id=ktrw68Cmu9c) used generated tests and agreement among programs to choose solutions. [Gao, Schulman and Hilton](https://proceedings.mlr.press/v202/gao23h.html) studied what happens when a system optimizes a proxy reward, including by taking the best of several samples. Their stronger evaluator was itself a reward model.
 
-What I would borrow from this work is a habit of keeping two records. Keep what the search produced. Keep what the system decided to do with it.
+A repair audit needs two records. One captures the candidates the search produced. The other records which candidate the pipeline chose and why.
 
-For a fixed set of tickets, take the first n attempts on each. Freeze the choices. Then run a separate audit on **every candidate**, including the ones that failed the visible checks. Compute three fractions over the same tickets.
+For each ticket, the evaluator takes the first n attempts and freezes the selector’s decision. A separate audit then checks **every candidate**, including those rejected by visible tests. Three fractions share the same denominator of all tickets.
 
 1. **Available.** At least one candidate passes the audit.
 2. **Eligible.** At least one candidate passes both the audit and the visible gate.
 3. **Selected.** The patch sent for review passes the audit.
 
-Assume the system can send at most one patch and can choose only from patches that passed the visible gate. The audit remains hidden until the choice is final.
+The pipeline submits at most one patch per ticket. Only patches that pass the visible gate can reach review. The audit remains hidden until selection ends.
 
-Now account for every ticket without an audit-passing submission.
+Three mutually exclusive outcomes account for every ticket without an audit-passing submission.
 
 | Fraction of all tickets | Where to investigate |
 | --- | --- |
@@ -127,58 +131,69 @@ Now account for every ticket without an audit-passing submission.
 
 The rows sum to one minus selected. This is bookkeeping. Its value is that each row suggests a different experiment.
 
-The second row deserves some suspicion. Suppose the gate requires a migration to be reversible and the audit checks only the resulting schema. The gate may have saved you. Inspect the disagreement before loosening a requirement. If the audit includes every visible check by construction, this row will always be zero.
+The second row can expose a weak audit. A migration gate might require reversibility while the audit checks only the resulting schema. Here the gate protects the deployment. If the audit includes every visible check by construction, this row will always be zero.
 
-The third row is the one I would instrument first. Split it again by whether a patch was submitted. A deliberate abstention on a risky migration and a confidently submitted regression have different consequences.
+The third row merits a separate count of abstentions. A deliberate abstention on a risky migration and a submitted regression have different consequences.
 
 ## III. What did the extra attempts displace?
 
 Even that last row can mislead. As search improves, more tickets acquire a usable candidate. The number of missed opportunities can grow while the number of successful submissions grows too.
 
-Replay the same tickets at two budgets. Count a **rescue** when the short run had no audit-passing submission and the longer one does. Count a **displacement** when the short run selected an audit pass and the longer one loses it.
+A replay compares the same tickets at two budgets. A **rescue** occurs when only the longer run submits an audit pass. A **displacement** occurs when only the shorter run does.
 
-The change in successful submissions is rescues minus displacements. Count both. A dashboard reporting a net gain of one ticket could be hiding ten rescues and nine regressions.
+The change in successful submissions is rescues minus displacements. Both counts matter. A dashboard reporting a net gain of one ticket could be hiding ten rescues and nine regressions.
 
-In the booking example, freeze the first two attempts and append two more. Of the 256 possible four-attempt sequences, the smallest-edit policy rescues 20 and displaces 35. It loses 15 successes on balance. The first-pass policy cannot displace anything. Once it finds a green patch it keeps it, including when it is wrong.
+In the booking example, each two-attempt sequence gains two more attempts. Of the 256 possible four-attempt sequences, the smallest-edit policy rescues 20 and displaces 35. It loses 15 successes on balance. The first-pass policy cannot displace anything. Once it finds a green patch it keeps it, including when it is wrong.
 
-This gives me a narrow operational rule. **Before increasing a retry budget, replay the replacement decision.** For every passing incumbent that lost, retain its hash, its challenger, the evidence available at the time and the rule that broke the tie.
+A replay can expose the cost of a larger retry budget before rollout. For each replaced patch, the decision log records its hash, its challenger, the evidence available at selection time and the rule that broke the tie.
 
-In our example, the only new evidence was the size of the diff. I would spend the next check on a case where the programs disagree. Swap the bookings. Ask whether the answer should change.
+In the booking case the only new evidence was the size of the diff. Reversing the bookings would have distinguished the programs with a single check.
 
-The contract supplies the answer here. In a service with asymmetric setup time between different kinds of events, the symmetry assumption would need review. A disagreement tells you where to look. Someone still owns the semantics.
+The contract supplies the answer here. In a service with asymmetric setup time between different kinds of events, the symmetry assumption would need review. A disagreement identifies a case for the domain owner to resolve.
 
-Once resolved, keep the example with the contract version and the reason it matters, as in [Knowledge as Source Code](/notes/knowledge-as-source-code/). Promote it into the visible suite. Retire it as independent evidence for the next evaluation. [Dwork and colleagues](https://doi.org/10.1126/science.aaa9375) explain why repeated adaptive use of a holdout can undermine its validity. Moving the tests to another machine does little if their answers keep coming back through tickets.
+Once resolved, the example belongs in the visible suite alongside the contract version and rationale, as in [Knowledge as Source Code](/notes/knowledge-as-source-code/). It loses its independence for future evaluations. [Dwork and colleagues](https://doi.org/10.1126/science.aaa9375) explain why repeated adaptive use of a holdout can undermine its validity. Moving the tests to another machine does little if their answers keep coming back through tickets.
 
-## IV. A small experiment worth running
+## IV. A proposed repair experiment
 
-I would start with twelve short Python repair tasks across intervals, pagination and record deduplication. Use two separate practice tasks to debug the runner. Write the contract and the audit before generating patches. Include tasks where the smallest change really is sufficient. Register the task list before looking at which ones produce interesting disagreements.
+The proposed pilot covers twelve short Python tasks across intervals, pagination and record deduplication. Two separate practice tasks exercise the runner. The team fixes the task list, contracts and audits before generation and includes cases where a minimal edit suffices.
 
-Generate eight isolated attempts per task with the same model, prompt and visible examples. Retain timeouts and invalid outputs as failed attempts. Fix the base commit and record the actual generation order. Keep all eight slots even if an early patch passes. Do not feed previous failures into the next attempt in this first experiment.
+Each task receives eight isolated attempts with the same model, prompt, base commit and visible examples. The runner records generation order and counts timeouts and invalid outputs as failures. No attempt receives feedback from earlier runs.
 
-Replay prefixes of one, two, four and eight. Compare first green with the fewest changed syntax tokens among green patches, breaking ties by attempt order. Freeze the tokenizer, diff algorithm and all decisions before opening the audit. Score the 96 attempts in isolated runners against a second implementation or an exhaustive small domain, with separate review of disputed cases. The [EvalPlus repository](https://github.com/evalplus/evalplus) is a useful reference for evaluating generated programs against multiple test sets.
+The evaluator replays prefixes of one, two, four and eight attempts. One policy selects the first green patch. The other selects the green patch with the fewest changed syntax tokens, breaking ties by generation order. The tokenizer, diff algorithm and choices are fixed before the audit. Isolated runners score all 96 attempts against a second implementation or an exhaustive small domain. Disputed cases receive separate review. The [EvalPlus repository](https://github.com/evalplus/evalplus) is a useful reference for evaluating generated programs against multiple test sets.
 
-My prediction is that moving from two to eight attempts will produce more displacements than rescues under the smallest-edit rule on this panel. A tie or a net gain defeats that prediction. If the pool rarely contains both a passing and a failing green candidate, report that too. The selector had little opportunity to matter.
+The hypothesis predicts more displacements than rescues between two and eight attempts under the smallest-edit rule. A tie or a net gain refutes it for this panel. The report also counts tickets with both successful and unsuccessful green patches. Without that mix, selection has little opportunity to matter.
 
-Publish the ticket-level transitions. Twelve tasks can expose a mechanism. They cannot establish its frequency in production. Eight attempts on one ticket are still evidence about one ticket.
+The unit of analysis is the ticket. Eight attempts on one ticket still describe one ticket. Twelve tickets can expose a mechanism but cannot establish its frequency in production.
 
-For the next experiment, change one thing. Give the agent a failing input instead of a red light. Keep the model fixed and charge for generating the counterexample, reading it and rerunning the tests. This changes subsequent candidates, so it requires fresh runs. Replaying a frozen pool can compare selectors only when the selector had no influence on generation.
+## Trade-offs and failure modes
 
-I would keep two cost accounts. One covers what the deployed policy would spend, including review time and the cost of checking challengers. A first-green policy that stops early gets credit for the calls it avoids. The other covers the research expense of auditing discarded patches. If a team can afford only a sample, draw whole tickets at random and audit all their attempts. Sampling winners alone makes the most interesting loss invisible.
+A diagnostic feedback experiment requires fresh runs. Returning a failing input instead of a red light changes subsequent candidates and adds costs for generating and processing the example. A frozen pool supports comparisons only when the selector had no influence on generation.
+
+The pilot separates two costs. One covers what the deployed policy would spend, including review time and the cost of checking challengers. A first-green policy that stops early gets credit for the calls it avoids. The other covers the research expense of auditing discarded patches. If a team can afford only a sample, it can sample whole tickets at random and audit all their attempts. Sampling winners alone makes the most interesting loss invisible.
 
 ## Practical Takeaways
 
-- If no candidate survives an independent audit, investigate the task, model and search budget.
-- If the checks disagree, inspect the contract before changing the gate.
-- If a good candidate loses, replay the choice before buying more attempts.
+- When every candidate fails the audit, the team can investigate the task, model and search budget.
+- When the checks disagree, the domain owner can resolve the contract before the team changes the gate.
+- When a working patch loses, a replay can identify the evidence that favored its replacement.
 
 ## Positioning
 
-This is a proposal for evaluating a repair pipeline that submits one patch per ticket. A team that reviews several alternatives or combines patches needs to measure the set it reviews and the artifact it eventually ships.
+This applied note proposes a diagnostic for pipelines that submit one patch per ticket. It makes no claim about vendor performance. Pipelines that combine patches need to evaluate the resulting artifact separately.
 
 ## Status & Scope
 
-The booking example is an exact calculation under stipulated assumptions. The twelve-task study is proposed. An audit pass establishes only what that audit checked.
+This exploratory work from the rmax.ai personal research lab offers a testable hypothesis rather than an operating standard. The booking calculation is exact under its assumptions. The pilot has yet to run. An audit pass establishes only what the audit checked.
 
-Keep the first patch. When the second arrives, you can turn a ranking problem into a question about the contract.
+For the booking service, preserving the discarded patch turns a ranking dispute into a question about the contract.
 
-What is the smallest example on which these two programs disagree, and who can tell us which answer we owe the user?
+What is the smallest input on which the two programs disagree, and who can establish which answer the service owes its users?
+
+## References
+
+- [Smith et al. (2015). Is the Cure Worse Than the Disease? Overfitting in Automated Program Repair](https://www.cs.cmu.edu/~clegoues/docs/smith15fse.pdf)
+- [Liu et al. (NeurIPS 2023). Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf)
+- [CodeT (ICLR 2023). Code Generation with Generated Tests](https://openreview.net/pdf?id=ktrw68Cmu9c)
+- [Gao, Schulman and Hilton (ICML 2023). Scaling Laws for Reward Model Overoptimization](https://proceedings.mlr.press/v202/gao23h.html)
+- [Dwork et al. (Science, 2015). The Reusable Holdout — Preserving Validity in Adaptive Data Analysis](https://doi.org/10.1126/science.aaa9375)
+- [EvalPlus. Evaluation tools and datasets on GitHub](https://github.com/evalplus/evalplus)
