@@ -21,7 +21,7 @@ license: "CC BY 4.0"
 
 # What Is a Failed Experiment Worth?
 
-A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. In a search over eight possible implementations, the difference is exactly one bit. For an engineer repairing only faulty settings, that bit determines whether to change the width too. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.
+A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. Over eight possible implementations, observing B C on the failing page removes two bits. The final bit, which separates a lone stride repair from one that also changes the width, needs the first page, and only once B C is known; on its own, a first page returning A B leaves four of the eight rules standing. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.
 
 ## I. The record that came back
 
@@ -115,7 +115,7 @@ Adding a single record to the original collection has a different effect.
 
 The last request needs no new data. It also removes stride from the calculation. Every first page starts at position zero.
 
-Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices.
+Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. This last bit is conditional: it separates the two explanations only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B still leaves four of the eight rules, and so removes a single bit rather than the final one.
 
 ### A runnable check
 
@@ -181,7 +181,9 @@ With a one-half chance of needing the second cycle, the expected avoidable cost 
 
 There is a third option. If a safe replacement fixes both rules at the cost of the narrow fix, the team can submit it without the check. Both outcomes lead to the same patch. The diagnostic still delivers one bit. Its value for choosing that patch falls to zero.
 
-That last case is a useful objection to any dashboard that rewards an agent for maximizing information per euro. An agent could spend its entire budget resolving genuine uncertainties that have no bearing on the work.
+That is the decision the arithmetic governs. The same bit is worth €9 when the first page decides between a one-line stride fix and a two-change repair, and worth nothing when both outcomes end in the same patch. What a failed experiment is worth is not a property of the information. It is a property of the decision the information is meant to change.
+
+That last case is also a useful objection to any dashboard that rewards an agent for maximizing information per euro. An agent could spend its entire budget resolving genuine uncertainties that have no bearing on the work.
 
 ## V. Can a coding agent use the evidence?
 

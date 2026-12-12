@@ -128,11 +128,14 @@
         margin: 0 0 24px;
         padding: 18px 20px;
         overflow: auto;
+        max-width: 100%;
+        white-space: pre;
         background: rgba(15, 23, 36, 0.9);
         border: 1px solid var(--glass);
         border-radius: 12px;
         color: #dbeafe;
         font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
       }
       code {
         color: #e2e8f0;
@@ -142,6 +145,8 @@
         font-size: 0.95em;
       }
       pre code {
+        display: block;
+        min-width: 0;
         background: transparent;
         padding: 0;
         border-radius: 0;
@@ -213,6 +218,9 @@
         figure { max-width: 330px; }
         figure svg, figure img { max-width: 330px; }
       }
+      @media (max-width: 600px) {
+        pre { font-size: 0.72rem; padding: 14px 12px; }
+      }
     </style>
     <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
     <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
@@ -243,7 +251,7 @@
         <article>
 <h1 id="what-is-a-failed-experiment-worth">What Is a Failed Experiment Worth?</h1>
 <p class="post-meta">December 12, 2026 • 7–9 min read • Max</p>
-<p>A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. In a search over eight possible implementations, the difference is exactly one bit. For an engineer repairing only faulty settings, that bit determines whether to change the width too. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.</p>
+<p>A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. Over eight possible implementations, observing B C on the failing page removes two bits. The final bit, which separates a lone stride repair from one that also changes the width, needs the first page, and only once B C is known; on its own, a first page returning A B leaves four of the eight rules standing. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.</p>
 <h2 id="i.-the-record-that-came-back">I. The record that came back</h2>
 <p>A service has three records in a fixed order, A, B and C. A client requests two records per page.</p>
 <div class="table-wrap" style="overflow-x:auto;margin:22px 0">
@@ -259,7 +267,7 @@
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
     <source media="(max-width: 420px)" srcset="fig1.svg">
-    <img src="fig1-desk.svg" alt="The width 2 window covers B C. The width 3 window starts at the same B and extends past C. Both widths return B C because the collection ends at C." width="720" height="132" style="display:block;width:100%;height:auto" />
+    <img src="fig1-desk.svg" alt="The width 2 window covers B C. The width 3 window starts at the same B and extends past C. Both widths return B C because the collection ends at C." width="720" height="132" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 1 — Both widths return B C because the collection ends at C.</em></figcaption>
 </figure>
@@ -284,7 +292,7 @@
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
     <source media="(max-width: 420px)" srcset="fig2.svg">
-    <img src="fig2-desk.svg" alt="Both width columns read B C, C, Empty, Empty down the four stride rows. Failure leaves six rules. The observed B C leaves two." width="720" height="312" style="display:block;width:100%;height:auto" />
+    <img src="fig2-desk.svg" alt="Both width columns read B C, C, Empty, Empty down the four stride rows. Failure leaves six rules. The observed B C leaves two." width="720" height="312" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 2 — Failure leaves six rules. The observed B C leaves two.</em></figcaption>
 </figure>
@@ -312,7 +320,7 @@
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
     <source media="(max-width: 420px)" srcset="fig3.svg">
-    <img src="fig3-desk.svg" alt="The single record reproduces the failure because both rules return A when Empty is expected. Page one distinguishes the widths by predicting A B for short stride alone and A B C for short stride with excess width." width="720" height="156" style="display:block;width:100%;height:auto" />
+    <img src="fig3-desk.svg" alt="The single record reproduces the failure because both rules return A when Empty is expected. Page one distinguishes the widths by predicting A B for short stride alone and A B C for short stride with excess width." width="720" height="156" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 3 — The single record reproduces the failure. Page one distinguishes the widths.</em></figcaption>
 </figure>
@@ -327,39 +335,40 @@
 </table>
 </div>
 <p>The last request needs no new data. It also removes stride from the calculation. Every first page starts at position zero.</p>
-<p>Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices.</p>
-<p>### A runnable check</p>
+<p>Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices. This last bit is conditional: it separates the two explanations only after the failing page has already returned B C. Asked in isolation, before anything is known about page two, a first page that returns A B still leaves four of the eight rules, and so removes a single bit rather than the final one.</p>
+<h3 id="a-runnable-check">A runnable check</h3>
 <p>The following Python program represents records as characters. Each pair adjusts the requested size to obtain the stride and width. The pair <code>(-1, 0)</code> advances one position too few and reads the correct number of records. The two follow-up requests are alternatives, each starting from the same two surviving explanations.</p>
-<p>```python</p>
-<p>from itertools import product</p>
-<p>from math import log2</p>
-<p># Each pair gives the adjustment to stride and width.</p>
-<p>models = list(product((-1, 0, 1, 2), (0, 1)))</p>
-<p>def page(model, rows, number, size):</p>
-<p>stride, width = model</p>
-<p>start = (number - 1) * (size + stride)</p>
-<p>return rows[start:start + size + width]</p>
-<p>def matches(pool, case, observed):</p>
-<p>return [m for m in pool if page(m, *case) == observed]</p>
-<p>case = ("ABC", 2, 2)</p>
-<p>failed = [m for m in models if page(m, *case) != "C"]</p>
-<p>overlap = matches(failed, case, "BC")</p>
-<p>small = matches(overlap, ("A", 2, 1), "A")</p>
-<p>longer = matches(overlap, ("ABCD", 2, 2), "BC")</p>
-<p>first = matches(overlap, ("ABC", 1, 2), "AB")</p>
-<p>assert len(failed) == 6</p>
-<p>assert small == overlap == [(-1, 0), (-1, 1)]</p>
-<p>assert first == longer == [(-1, 0)]</p>
-<p>for pool in (failed, overlap, small, longer):</p>
-<p>print(len(pool), round(log2(len(models) / len(pool)), 3))</p>
-<p>```</p>
+<pre><code class="language-python">from itertools import product
+from math import log2
+
+# Each pair gives the adjustment to stride and width.
+models = list(product((-1, 0, 1, 2), (0, 1)))
+
+def page(model, rows, number, size):
+    stride, width = model
+    start = (number - 1) * (size + stride)
+    return rows[start:start + size + width]
+
+def matches(pool, case, observed):
+    return [m for m in pool if page(m, *case) == observed]
+
+case = (&quot;ABC&quot;, 2, 2)
+failed = [m for m in models if page(m, *case) != &quot;C&quot;]
+overlap = matches(failed, case, &quot;BC&quot;)
+small = matches(overlap, (&quot;A&quot;, 2, 1), &quot;A&quot;)
+longer = matches(overlap, (&quot;ABCD&quot;, 2, 2), &quot;BC&quot;)
+first = matches(overlap, (&quot;ABC&quot;, 1, 2), &quot;AB&quot;)
+
+assert len(failed) == 6
+assert small == overlap == [(-1, 0), (-1, 1)]
+assert first == longer == [(-1, 0)]
+for pool in (failed, overlap, small, longer):
+    print(len(pool), round(log2(len(models) / len(pool)), 3))</code></pre>
 <p>The program prints the number of surviving rules and the cumulative reduction in bits.</p>
-<p>```text</p>
-<p>6 0.415</p>
-<p>2 2.0</p>
-<p>2 2.0</p>
-<p>1 3.0</p>
-<p>```</p>
+<pre><code class="language-text">6 0.415
+2 2.0
+2 2.0
+1 3.0</code></pre>
 <p>The assertions also check that the longer input and the first-page request identify the same rule for the stipulated observations. Neither check establishes that a deployed service belongs to this family.</p>
 <h2 id="iv.-what-that-last-bit-buys">IV. What that last bit buys</h2>
 <p>Before a test runs, its outcome is unknown. <a href="https://doi.org/10.1214/aoms/1177728069">Lindley’s measure of experimental information</a> gives a way to compare proposed experiments. The expected information gain is the current uncertainty minus the average uncertainty remaining after the possible outcomes, weighted by their probabilities.</p>
@@ -369,12 +378,13 @@
 <figure class="post-figure" style="margin:36px 0;padding:0">
   <picture>
     <source media="(max-width: 420px)" srcset="fig4.svg">
-    <img src="fig4-desk.svg" alt="At a 50% chance of €20 rework, a €10 check breaks even. Against the narrow stride fix, a €1 check saves €9 and a €12 check costs €2 extra in expectation." width="720" height="336" style="display:block;width:100%;height:auto" />
+    <img src="fig4-desk.svg" alt="At a 50% chance of €20 rework, a €10 check breaks even. Against the narrow stride fix, a €1 check saves €9 and a €12 check costs €2 extra in expectation." width="720" height="336" loading="lazy" style="display:block;width:100%;height:auto" />
   </picture>
   <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 4 — At a 50% chance of €20 rework, a €10 check breaks even.</em></figcaption>
 </figure>
 <p>There is a third option. If a safe replacement fixes both rules at the cost of the narrow fix, the team can submit it without the check. Both outcomes lead to the same patch. The diagnostic still delivers one bit. Its value for choosing that patch falls to zero.</p>
-<p>That last case is a useful objection to any dashboard that rewards an agent for maximizing information per euro. An agent could spend its entire budget resolving genuine uncertainties that have no bearing on the work.</p>
+<p>That is the decision the arithmetic governs. The same bit is worth €9 when the first page decides between a one-line stride fix and a two-change repair, and worth nothing when both outcomes end in the same patch. What a failed experiment is worth is not a property of the information. It is a property of the decision the information is meant to change.</p>
+<p>That last case is also a useful objection to any dashboard that rewards an agent for maximizing information per euro. An agent could spend its entire budget resolving genuine uncertainties that have no bearing on the work.</p>
 <h2 id="v.-can-a-coding-agent-use-the-evidence">V. Can a coding agent use the evidence?</h2>
 <p>The Python example assumes an investigator who updates the set of explanations exactly. A language model can read B C, blame the width, and change the wrong line. It can also infer the stride bug from the source before the runner says anything.</p>
 <p><a href="https://arxiv.org/html/2304.05128v2">Chen and colleagues</a> compared feedback formats in self-debugging. Their results generally favored richer feedback, especially when it included execution information. On Spider, simple feedback alone offered little improvement. On TransCoder and MBPP, the evaluator ran the code and the model received the verdict. The phrase "simple feedback" hides an important experimental detail about what the model already knows.</p>
