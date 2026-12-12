@@ -2,19 +2,35 @@
 <link rel="stylesheet" href="/styles/footer.css">
 # rMax.ai
 
-## AI-first engineering
+## Applied AI research
 
 [Notes](/notes/) | [Research](/research/) | [About](#about) | [Contact](#contact) | [LinkedIn](https://www.linkedin.com/in/rmaxespinoza/) | [X](https://x.com/rmaxdev)
 
 ---
 
 <!-- HERO -->
-# Agent-first software engineering, orchestration, and failure-aware systems.
+# How can we tell when an AI agent has done its job?
 
 ---
 
 <!-- RESEARCH -->
-## Research
+## Research lines
+
+### [Verification Engineering](/research/#verification-engineering)
+What evidence would justify accepting a change made by an agent?
+
+### [Agent Evaluation Engineering](/research/#agent-evaluation-engineering)
+Which failures do agent evaluations miss, and how often?
+
+### [Agent Workflow Engineering](/research/#agent-workflow-engineering)
+How do we turn a business process into tools an agent can use reliably?
+
+### [Agent Harness Engineering](/research/#agent-harness-engineering)
+How should an agent resume interrupted work without repeating an action?
+
+[Start here](/start-here/)
+
+## Studies
 [View all →](/research/)
 
 ### [System Prompts Forensics](/research/)

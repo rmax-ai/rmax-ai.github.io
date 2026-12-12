@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Research — rmax.ai</title>
-    <meta name="description" content="Independent, applied research at the intersection of AI systems, software engineering, and agent governance." />
+    <meta name="description" content="Independent research on verification engineering, agent evaluation, workflow design and agent harnesses at rMax.ai." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -49,6 +49,15 @@
         header{flex-direction:column;align-items:flex-start}
         .wrap{margin:20px auto}
       }
+      header,nav{flex-wrap:wrap}
+      nav{row-gap:10px}
+      @media(max-width:900px){header{flex-direction:column;align-items:flex-start}}
+      .line{scroll-margin-top:24px;padding:24px 0;border-top:1px solid #334155}
+      .line:target h3,.line a,.related a{color:#c4b5fd}
+      .line h3{margin:0 0 8px}
+      .line p{margin:0 0 12px}
+      .line ul{margin-bottom:0}
+      .line li{margin-bottom:4px}
     </style>
     <link rel="stylesheet" href="/styles/footer.css">
     <!-- 100% privacy-first analytics -->
@@ -62,7 +71,7 @@
           <img src="/images/logo_dark.png" alt="rMax.ai logo" class="logo">
           <div>
             <div style="font-weight:800">rMax.ai</div>
-            <div class="muted" style="font-size:0.9rem">Enterprise AI Engineering</div>
+            <div class="muted" style="font-size:0.9rem">Applied AI research</div>
           </div>
         </a>
         <nav aria-label="Main navigation">
@@ -94,40 +103,56 @@
       <main>
         <section>
           <h1 style="display:flex;align-items:center;gap:16px"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Research</h1>
-          <p class="research-intro">I conduct independent, applied research at the intersection of <strong>AI systems, software engineering, and agent governance</strong>. My work focuses on understanding how modern AI-enabled tools actually behave in production—not in demos, benchmarks, or abstractions.</p>
-          <p>The emphasis is practical: studying real systems, extracting reusable patterns, and publishing findings as open technical notes and artifacts.</p>
+          <p class="research-intro">rMax.ai studies how to turn work into tools agents can use, how to run those tools reliably and how to check the results.</p>
 
-          <h2 id="research-directions">Research directions</h2>
-          <p class="research-intro">The program studies how to make agentic systems more governable, verifiable, inspectable, and useful in real workflows.</p>
-          <div class="research-grid" aria-labelledby="research-directions">
-            <article class="research-card">
-              <h3>Governed agent control planes</h3>
-              <p>Move authority out of model outputs and into deterministic policy, typed state, checkpoints, evidence, recovery, and explicit stopping rules.</p>
-            </article>
-            <article class="research-card">
-              <h3>Computation authorization and provenance</h3>
-              <p>Study how identity, delegated capability, information flow, and execution history constrain whole agent trajectories—not just individual tool calls.</p>
-            </article>
-            <article class="research-card">
-              <h3>Evidence-first software delivery</h3>
-              <p>Measure whether durable specifications, hidden verification, operational checks, and evidence bundles improve generated software reliability.</p>
-            </article>
-            <article class="research-card">
-              <h3>Research and knowledge compilers</h3>
-              <p>Treat sources as untrusted input, claims as canonical units, and graphs, search indexes, and reports as rebuildable projections.</p>
-            </article>
-            <article class="research-card">
-              <h3>FDE and organizational readiness</h3>
-              <p>Understand which repository, workflow, and team conditions make autonomous delegation safe, useful, and sustainable.</p>
-            </article>
-            <article class="research-card">
-              <h3>Protocols, runtimes, and model fit</h3>
-              <p>Explore MCP interoperability, durable execution, harness adaptation, prompt-stack promotion, and the quality–cost–latency frontier.</p>
-            </article>
-          </div>
+          <h2 id="research-directions">Research lines</h2>
+          <article class="line" id="verification-engineering">
+            <h3>Verification Engineering</h3>
+            <p><strong>What evidence would justify accepting a change made by an agent?</strong></p>
+            <p>A generated patch passes the tests. Which faults could still survive? This line studies how independent checks, counterexamples and smaller test cases expose gaps in a specification.</p>
+            <ul>
+              <li><a href="/notes/the-verification-frontier/">The Verification Frontier</a></li>
+              <li><a href="/notes/what-is-a-failed-experiment-worth/">What Is a Failed Experiment Worth?</a></li>
+              <li>Project · <a href="https://github.com/rmax-ai/regenerable-software-lab">Regenerable Software Lab</a></li>
+            </ul>
+          </article>
+          <article class="line" id="agent-evaluation-engineering">
+            <h3>Agent Evaluation Engineering</h3>
+            <p><strong>Which failures do agent evaluations miss, and how often?</strong></p>
+            <p>An agent completes a task but skips a required approval. A grader that checks only the outcome may give it full marks. This line compares how graders use outcomes, traces and human judgments.</p>
+            <p><strong>Proposed study.</strong> Build a catalogue of evaluation methods. Introduce known faults into recorded runs, then measure which graders catch them and how often they reject valid alternatives.</p>
+            <ul>
+              <li><a href="/notes/stop-evaluating-ai-one-response-at-a-time/">Stop Evaluating AI One Response at a Time</a></li>
+              <li><a href="/notes/the-patch-you-threw-away/">The Patch You Threw Away</a></li>
+              <li>Project · <a href="https://github.com/rmax-ai/harness-fit">HarnessFit</a></li>
+            </ul>
+          </article>
+          <article class="line" id="agent-workflow-engineering">
+            <h3>Agent Workflow Engineering</h3>
+            <p><strong>How do we turn a business process into tools an agent can use reliably?</strong></p>
+            <p>Start with the decisions, handoffs and exceptions in a real process. For each action, specify the inputs, required permissions, observable result and safe response to failure. A refund workflow might let an agent check eligibility and request approval, while the payment service enforces approval and prevents duplicate refunds.</p>
+            <p><strong>Proposed study.</strong> Give agents the same refund cases using either individual API operations or tools organized around workflow decisions. Compare completion rates, duplicate payments and unnecessary escalations under timeouts and missing approvals.</p>
+            <ul>
+              <li><a href="/notes/ai-native-workflow-redesign/">From Task Automation to AI-Native Workflows</a></li>
+              <li><a href="/notes/mcp-design-best-practices-for-agents/">MCP Design Best Practices for Agents</a></li>
+              <li>Project · <a href="https://github.com/rmax-ai/operational-semantics-lab">Operational Semantics Lab</a></li>
+            </ul>
+          </article>
+          <article class="line" id="agent-harness-engineering">
+            <h3>Agent Harness Engineering</h3>
+            <p><strong>How should an agent resume interrupted work without repeating an action?</strong></p>
+            <p>A tool finishes a job just before the agent loses its connection. Should it retry, inspect the result or ask for help? This line studies how runtime state, permissions and recovery rules shape those decisions.</p>
+            <ul>
+              <li><a href="/notes/the-harness-is-becoming-the-runtime/">The Harness Is Becoming the Runtime</a></li>
+              <li><a href="/notes/harness-gap/">The Harness Gap</a></li>
+              <li>Project · <a href="https://github.com/rmax-ai/durable-agent-runtime-lab">Durable Agent Runtime Lab</a></li>
+            </ul>
+          </article>
+          <h2>Across the four lines</h2>
+          <p class="related"><a href="/notes/authority-first-agent-architecture/">Authorization and provenance</a> connect what an agent may do with a record of what it did. <a href="/notes/deep-research-evidence-workflow/">Research and knowledge systems</a> connect a claim to the sources a reviewer can check.</p>
 
-          <h2 id="research-programs">Active research programs</h2>
-          <p class="research-intro">These public repositories are research instruments: experiments, benchmarks, and reference systems. Findings are published as evidence becomes available.</p>
+          <h2 id="research-programs">Projects and benchmarks</h2>
+          <p class="research-intro">These repositories contain experiments, benchmarks and reference implementations. Read the <a href="/notes/" style="color:#c4b5fd">technical notes</a> for findings and limitations.</p>
           <div class="research-grid" aria-labelledby="research-programs">
             <article class="research-card">
               <span class="research-label">Benchmark</span>
@@ -170,7 +195,7 @@
               <p>Traceable deliberation through structured claims, evidence, challenge, and revision.</p>
             </article>
             <article class="research-card">
-              <span class="research-label">FDE research</span>
+              <span class="research-label">Case simulation</span>
               <h3><a href="https://github.com/rmax-ai/adaptive-fde-case-simulator" target="_blank" rel="noopener" data-simple-event="click_research_project" data-simple-research-project-id="adaptive-fde-case-simulator">Adaptive FDE Case Simulator</a></h3>
               <p>Evidence-linked training and evaluation for forward-deployed engineering.</p>
             </article>
@@ -208,7 +233,7 @@
 
           <hr />
 
-          <h2>Agentic Workflows</h2>
+          <h2 id="studies">Agentic Workflows</h2>
           <p><strong>Agentic Workflows</strong> is a research project focused on building a usable map of <strong>agentic workflows</strong> across the ecosystem.</p>
           <p>The work centers on compiling an ontology of workflow types, extracting recurring patterns, and grounding those abstractions in concrete real-world instances. The objective is to make agentic systems easier to compare, reason about, and design intentionally.</p>
           <p><strong>Core questions include:</strong></p>
@@ -223,7 +248,7 @@
 
           <hr />
 
-          <h2>System Prompts Forensics</h2>
+          <h2 id="prompt-forensics">System Prompts Forensics</h2>
           <p><strong>System Prompts Forensics</strong> is an ongoing research project dedicated to analyzing how contemporary AI tools structure their <strong>system prompts</strong>.</p>
           <p>System prompts are treated here as <strong>first-class system components</strong>: mechanisms that encode authority, scope, permissions, constraints, and control over agent behavior. Rather than viewing them as opaque or proprietary text, the project examines them the same way one would examine APIs, protocols, or execution models.</p>
           <p>The research is comparative and grounded in real tooling, including developer assistants and agent-based systems.</p>
