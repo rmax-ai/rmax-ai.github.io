@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What Is a Failed Experiment Worth? — rmax.ai</title>
+    <meta name="description" content="A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/what-is-a-failed-experiment-worth/" />
+
+    <meta property="og:title" content="What Is a Failed Experiment Worth?" />
+    <meta property="og:description" content="A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next." />
+    <meta property="og:url" content="https://rmax.ai/notes/what-is-a-failed-experiment-worth/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://rmax.ai/notes/what-is-a-failed-experiment-worth/figures/social-preview.png" />
+    <meta property="og:image:alt" content="Both widths return B C because the collection ends at C." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-12" />
+    <meta property="article:modified_time" content="2026-12-12" />
+    <meta property="article:tag" content="verification engineering" />
+    <meta property="article:tag" content="automated program repair" />
+    <meta property="article:tag" content="experimental design" />
+    <meta property="article:tag" content="agent evaluation" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      .scroll { overflow-x: auto; }
+      .post-figure img { max-width: 100%; }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 420px) {
+        figure { max-width: 330px; }
+        figure svg, figure img { max-width: 330px; }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+<h1 id="what-is-a-failed-experiment-worth">What Is a Failed Experiment Worth?</h1>
+<p class="post-meta">December 12, 2026 • 7–9 min read • Max</p>
+<p>A coding agent can reproduce a pagination bug with a single record. It takes a slightly larger example to tell whether the repair needs one change or two. In a search over eight possible implementations, the difference is exactly one bit. For an engineer repairing only faulty settings, that bit determines whether to change the width too. A repair system can use the same principle to decide which evidence to return after a failure and when another test earns its cost.</p>
+<h2 id="i.-the-record-that-came-back">I. The record that came back</h2>
+<p>A service has three records in a fixed order, A, B and C. A client requests two records per page.</p>
+<div class="table-wrap" style="overflow-x:auto;margin:22px 0">
+<table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+<thead><tr><th scope="col">Request</th><th scope="col">Expected</th><th scope="col">Returned</th></tr></thead>
+<tbody>
+<tr><td>Page 1</td><td>A B</td><td>Unknown</td></tr>
+<tr><td>Page 2</td><td>C</td><td>B C</td></tr>
+</tbody>
+</table>
+</div>
+<p>Only the second request ran. An engineer reading the failure might picture a perfectly ordinary first page followed by a second page that starts one record too early. The test established the second half of that story. It said nothing about the first.</p>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+  <picture>
+    <source media="(max-width: 420px)" srcset="fig1.svg">
+    <img src="fig1-desk.svg" alt="The width 2 window covers B C. The width 3 window starts at the same B and extends past C. Both widths return B C because the collection ends at C." width="720" height="132" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 1 — Both widths return B C because the collection ends at C.</em></figcaption>
+</figure>
+<p>The contract is simple. Page numbers start at one. The page size is a positive integer. Each request returns the next block of that size, in order, or whatever remains. A request past the end returns an empty list. The data stays fixed between requests.</p>
+<p>Two defects could be present. The service might advance too few positions between pages. It might also ask for too many records each time. The end of the list hides that second defect. A slice starting at B returns B C whether the service asks for two records or three.</p>
+<p><a href="https://rmax.ai/notes/the-patch-you-threw-away/">The Patch You Threw Away</a> asked how a repair pipeline can lose a working patch. One step earlier, the pipeline has a different decision. Should it spend the next attempt generating a patch, or should it ask what the first page contains?</p>
+<h2 id="ii.-what-a-red-light-rules-out">II. What a red light rules out</h2>
+<p>Suppose the service is a black box. The investigating agent knows the contract and the failing request. It cannot inspect the implementation. For this exercise, the service uses one of eight possible rules.</p>
+<p>Each rule has two settings. The <strong>stride</strong> is the number of positions the start moves between pages. The <strong>width</strong> is the number of records the service asks for at that position. At page size two, the possible strides are one through four and the possible widths are two and three.</p>
+<p>The table gives every prediction for the second page of A B C.</p>
+<div class="table-wrap" style="overflow-x:auto;margin:22px 0">
+<table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+<thead><tr><th scope="col">Stride</th><th scope="col">Width 2</th><th scope="col">Width 3</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B C</td><td>B C</td></tr>
+<tr><td>2</td><td>C</td><td>C</td></tr>
+<tr><td>3</td><td>Empty</td><td>Empty</td></tr>
+<tr><td>4</td><td>Empty</td><td>Empty</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+  <picture>
+    <source media="(max-width: 420px)" srcset="fig2.svg">
+    <img src="fig2-desk.svg" alt="Both width columns read B C, C, Empty, Empty down the four stride rows. Failure leaves six rules. The observed B C leaves two." width="720" height="312" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 2 — Failure leaves six rules. The observed B C leaves two.</em></figcaption>
+</figure>
+<p>A test runner that returns only <code>FAIL</code> rules out both cells containing C. Six explanations survive. A runner that includes the actual result, B C, leaves two.</p>
+<p>The two cells that passed deserve a closer look. One of them asks for three records. That implementation violates the contract, yet the test accepts it. The same boundary that conceals a defect from the investigator also conceals it from the test.</p>
+<p>With eight equally likely rules and deterministic observations, uncertainty starts at log₂(8) = 3 bits. If an observation leaves <em>k</em> equally likely rules, the reduction is log₂(8/<em>k</em>).</p>
+<div class="table-wrap" style="overflow-x:auto;margin:22px 0">
+<table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+<thead><tr><th scope="col">Evidence available</th><th scope="col" style="text-align:right">Rules left</th><th scope="col" style="text-align:right">Total reduction</th></tr></thead>
+<tbody>
+<tr><td>Request alone</td><td style="text-align:right">8</td><td style="text-align:right">0 bits</td></tr>
+<tr><td>The request failed</td><td style="text-align:right">6</td><td style="text-align:right">0.415 bits</td></tr>
+<tr><td>The result was B C</td><td style="text-align:right">2</td><td style="text-align:right">2 bits</td></tr>
+</tbody>
+</table>
+</div>
+<p>Returning B C adds about 1.585 bits beyond the failure verdict. Counting the verdict again would overstate what the runner supplied.</p>
+<p>The calculation concerns uncertainty about <strong>which program is running</strong>. The contract already specifies which behavior is correct. If the agent can read the two lines that calculate the slice, those observations may add very little. If the service can also reorder records or serve a stale cache, all eight explanations could be wrong.</p>
+<h2 id="iii.-the-smallest-failure-leaves-a-question-open">III. The smallest failure leaves a question open</h2>
+<p>One record reproduces the failure. With one record, A, a page size of one and a request for page two, the correct answer is empty. The faulty service returns A.</p>
+<p>The example is minimal by record count. An empty collection cannot expose this particular error. The one-record case also tests whether pagination advances. A service that fails to advance at page size one can keep handing a client the same record.</p>
+<p>Both surviving rules predict A. Each advances by one less than the requested size, which now means zero. Either width exhausts the collection. After the original observation, this smaller failure contributes zero additional bits about the two rules. Here the smaller failure preserves the same two explanations and leaves the width unresolved.</p>
+<p><a href="https://www.st.cs.uni-saarland.de/publications/files/zeller-tse-2002.pdf">Zeller and Hildebrandt’s work on delta debugging</a> describes how to simplify an input while preserving a failure. The choice of what to preserve matters here. A reducer that keeps only the failing input can keep the failure while losing evidence about which rule produced it.</p>
+<p>Adding a single record to the original collection has a different effect.</p>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+  <picture>
+    <source media="(max-width: 420px)" srcset="fig3.svg">
+    <img src="fig3-desk.svg" alt="The single record reproduces the failure because both rules return A when Empty is expected. Page one distinguishes the widths by predicting A B for short stride alone and A B C for short stride with excess width." width="720" height="156" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 3 — The single record reproduces the failure. Page one distinguishes the widths.</em></figcaption>
+</figure>
+<div class="table-wrap" style="overflow-x:auto;margin:22px 0">
+<table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+<thead><tr><th scope="col">Next request</th><th scope="col">Short stride only</th><th scope="col">Short stride and excess width</th></tr></thead>
+<tbody>
+<tr><td>Page 2 of A, size 1</td><td>A</td><td>A</td></tr>
+<tr><td>Page 2 of A B C D, size 2</td><td>B C</td><td>B C D</td></tr>
+<tr><td>Page 1 of A B C, size 2</td><td>A B</td><td>A B C</td></tr>
+</tbody>
+</table>
+</div>
+<p>The last request needs no new data. It also removes stride from the calculation. Every first page starts at position zero.</p>
+<p>Suppose the first page returns A B. The engineer can repair the stride alone. If it returns A B C, the engineer also has to repair the width. A passing first-page test confirms that the stride fix suffices.</p>
+<p>### A runnable check</p>
+<p>The following Python program represents records as characters. Each pair adjusts the requested size to obtain the stride and width. The pair <code>(-1, 0)</code> advances one position too few and reads the correct number of records. The two follow-up requests are alternatives, each starting from the same two surviving explanations.</p>
+<p>```python</p>
+<p>from itertools import product</p>
+<p>from math import log2</p>
+<p># Each pair gives the adjustment to stride and width.</p>
+<p>models = list(product((-1, 0, 1, 2), (0, 1)))</p>
+<p>def page(model, rows, number, size):</p>
+<p>stride, width = model</p>
+<p>start = (number - 1) * (size + stride)</p>
+<p>return rows[start:start + size + width]</p>
+<p>def matches(pool, case, observed):</p>
+<p>return [m for m in pool if page(m, *case) == observed]</p>
+<p>case = ("ABC", 2, 2)</p>
+<p>failed = [m for m in models if page(m, *case) != "C"]</p>
+<p>overlap = matches(failed, case, "BC")</p>
+<p>small = matches(overlap, ("A", 2, 1), "A")</p>
+<p>longer = matches(overlap, ("ABCD", 2, 2), "BC")</p>
+<p>first = matches(overlap, ("ABC", 1, 2), "AB")</p>
+<p>assert len(failed) == 6</p>
+<p>assert small == overlap == [(-1, 0), (-1, 1)]</p>
+<p>assert first == longer == [(-1, 0)]</p>
+<p>for pool in (failed, overlap, small, longer):</p>
+<p>print(len(pool), round(log2(len(models) / len(pool)), 3))</p>
+<p>```</p>
+<p>The program prints the number of surviving rules and the cumulative reduction in bits.</p>
+<p>```text</p>
+<p>6 0.415</p>
+<p>2 2.0</p>
+<p>2 2.0</p>
+<p>1 3.0</p>
+<p>```</p>
+<p>The assertions also check that the longer input and the first-page request identify the same rule for the stipulated observations. Neither check establishes that a deployed service belongs to this family.</p>
+<h2 id="iv.-what-that-last-bit-buys">IV. What that last bit buys</h2>
+<p>Before a test runs, its outcome is unknown. <a href="https://doi.org/10.1214/aoms/1177728069">Lindley’s measure of experimental information</a> gives a way to compare proposed experiments. The expected information gain is the current uncertainty minus the average uncertainty remaining after the possible outcomes, weighted by their probabilities.</p>
+<p>For the two equally likely explanations above, the first-page request resolves the question either way. Its expected gain is one bit. Under determinism, repeating the tiny failure gains zero bits. Repeating it a thousand times changes nothing.</p>
+<p>A bit has no fixed price. Suppose a team can apply a narrow stride fix immediately. If the width is also wrong, a second repair cycle will cost €20. For this illustration, the first-page check costs €1, the engineer can include either change in the initial patch at the same cost, and the check always identifies the right scope.</p>
+<p>With a one-half chance of needing the second cycle, the expected avoidable cost is €10. The check saves €9 in expectation. If the check costs €12 in total, including fixture setup, its expected net cost is €2. It breaks even at €10.</p>
+<figure class="post-figure" style="margin:36px 0;padding:0">
+  <picture>
+    <source media="(max-width: 420px)" srcset="fig4.svg">
+    <img src="fig4-desk.svg" alt="At a 50% chance of €20 rework, a €10 check breaks even. Against the narrow stride fix, a €1 check saves €9 and a €12 check costs €2 extra in expectation." width="720" height="336" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption style="margin-top:10px;font-size:14px;color:#94a3b8"><em>Figure 4 — At a 50% chance of €20 rework, a €10 check breaks even.</em></figcaption>
+</figure>
+<p>There is a third option. If a safe replacement fixes both rules at the cost of the narrow fix, the team can submit it without the check. Both outcomes lead to the same patch. The diagnostic still delivers one bit. Its value for choosing that patch falls to zero.</p>
+<p>That last case is a useful objection to any dashboard that rewards an agent for maximizing information per euro. An agent could spend its entire budget resolving genuine uncertainties that have no bearing on the work.</p>
+<h2 id="v.-can-a-coding-agent-use-the-evidence">V. Can a coding agent use the evidence?</h2>
+<p>The Python example assumes an investigator who updates the set of explanations exactly. A language model can read B C, blame the width, and change the wrong line. It can also infer the stride bug from the source before the runner says anything.</p>
+<p><a href="https://arxiv.org/html/2304.05128v2">Chen and colleagues</a> compared feedback formats in self-debugging. Their results generally favored richer feedback, especially when it included execution information. On Spider, simple feedback alone offered little improvement. On TransCoder and MBPP, the evaluator ran the code and the model received the verdict. The phrase "simple feedback" hides an important experimental detail about what the model already knows.</p>
+<p>A repair team could test the narrower economic claim using the twelve Python tasks proposed in the previous article. The tasks cover intervals, pagination and record deduplication. Two separate practice tasks would let the team debug the runner before freezing the study.</p>
+<p>For each task and seed, the runner would generate one initial patch and fork the same state into four conditions. Each branch would have the same model, source access, public contract, tools and spending limit. The only difference would be the report returned by the controlled test runner.</p>
+<div class="table-wrap" style="overflow-x:auto;margin:22px 0">
+<table style="width:100%;border-collapse:collapse;font-size:0.95rem">
+<thead><tr><th scope="col">Condition</th><th scope="col">Report after failure</th></tr></thead>
+<tbody>
+<tr><td>Verdict</td><td>Pass or fail for the suite</td></tr>
+<tr><td>Assertion</td><td>Failing input, expected result and actual result</td></tr>
+<tr><td>Reduced example</td><td>A smaller reproducer and the violated property</td></tr>
+<tr><td>Full log</td><td>The public test run’s complete output</td></tr>
+</tbody>
+</table>
+</div>
+<p>The runner would keep its fixtures and raw logs outside the agent’s workspace. Agents could write their own probes in every condition. The budget would cover those probes, reduction runs, model calls and the initial generation charged equally to each branch. The study would record elapsed time separately.</p>
+<p>Each branch submits one final patch. A separate suite, frozen before the first run, evaluates that patch once. Its failures stay hidden throughout repair. The primary measure is the number of submitted patches passing the independent suite per euro spent. A paired breakdown by task would show whether a single unusually expensive bug drives the result.</p>
+<p>The reduced example bundles two changes, shrinking and a property label. If that condition wins, a follow-up would separate them. If a plain assertion buys as many independently accepted repairs per euro, the team has a reason to leave the reducer out of the default loop.</p>
+<h2 id="practical-takeaways">Practical Takeaways</h2>
+<ul>
+<li>A failure report earns its space when it separates explanations that call for different repairs.</li>
+<li>A runner can retain the original observation alongside a reduced reproducer. Each may answer a different question.</li>
+<li>A passing boundary case can settle the scope of a patch before another generation attempt.</li>
+<li>The cost of a diagnostic includes the work required to produce it and the work it displaces.</li>
+</ul>
+<h2 id="positioning">Positioning</h2>
+<p>This note sits between two neighbours. <a href="https://rmax.ai/notes/the-patch-you-threw-away/">When Coding Agents Discard Working Patches</a> follows a working patch that the repair pipeline can discard. <a href="https://rmax.ai/notes/the-verification-frontier/">The Verification Frontier</a> examines which claims a system can check affordably. This note looks inside a single repair attempt. Evidence that guides the repair becomes visible to the agent. How much independent assurance can that same evidence provide when the patch comes back for approval?</p>
+<h2 id="status-scope">Status &amp; Scope</h2>
+<p>This is a personal rmax.ai lab note. The eight-rule example is an executable calculation under stated assumptions. The euro amounts are illustrative. The twelve-task study is a proposal. No agent performance or production savings were measured.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>D. V. Lindley. <a href="https://doi.org/10.1214/aoms/1177728069">On a Measure of the Information Provided by an Experiment</a>. <em>The Annals of Mathematical Statistics</em>, 27(4), 986–1005, 1956.</li>
+<li>Andreas Zeller and Ralf Hildebrandt. <a href="https://www.st.cs.uni-saarland.de/publications/files/zeller-tse-2002.pdf">Simplifying and Isolating Failure-Inducing Input</a>. <em>IEEE Transactions on Software Engineering</em>, 28(2), 2002.</li>
+<li>Xinyun Chen, Maxwell Lin, Nathanael Schärli and Denny Zhou. <a href="https://arxiv.org/abs/2304.05128">Teaching Large Language Models to Self-Debug</a>. arXiv:2304.05128, version 2, 2023.</li>
+</ol>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">I ran one request, got B C, and called it a pass. The first page was never asked.</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script>
+      window.footerThoughts = [
+        "I ran one request, got B C, and called it a pass. The first page was never asked.",
+        "I can make the failure one record long. I cannot tell you which line to change.",
+        "I read the width into the result. The stride was in a request I did not run."
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
