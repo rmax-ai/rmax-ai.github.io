@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 240" width="100%" role="img" aria-labelledby="f1t f1d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="f1t">Two widths, the same B C</title>
+  <desc id="f1d">On A B C, the width 2 window starts at B and covers B C. The width 3 window starts at B and extends one empty slot past C. Both widths return B C because the collection ends at C.</desc>
+  <rect width="380" height="240" fill="#0f1724"/>
+  <rect x="20" y="12" width="344" height="104" rx="8" fill="#111c2e" stroke="#334155" stroke-width="1"/>
+<text x="36" y="37.6" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#e6eef8">Width 2</text>  <rect x="38" y="52" width="72" height="48" rx="6" fill="#0f1724" stroke="#334155" stroke-width="1"/>
+<text x="74" y="82.3" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#e6eef8">A</text>  <rect x="114" y="52" width="72" height="48" rx="6" fill="#0f1724" stroke="#334155" stroke-width="1"/>
+<text x="150" y="82.3" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#e6eef8">B</text>  <rect x="190" y="52" width="72" height="48" rx="6" fill="#0f1724" stroke="#334155" stroke-width="1"/>
+<text x="226" y="82.3" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#e6eef8">C</text>  <rect x="126" y="94" width="48" height="3" fill="#e6eef8"/>
+  <rect x="202" y="94" width="48" height="3" fill="#e6eef8"/>
+  <rect x="110" y="48" width="156" height="56" rx="6" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="20" y="124" width="344" height="104" rx="8" fill="#111c2e" stroke="#334155" stroke-width="1"/>
+<text x="36" y="149.6" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#e6eef8">Width 3</text>  <rect x="38" y="164" width="72" height="48" rx="6" fill="#0f1724" stroke="#334155" stroke-width="1"/>
+<text x="74" y="194.3" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#e6eef8">A</text>  <rect x="114" y="164" width="72" height="48" rx="6" fill="#0f1724" stroke="#334155" stroke-width="1"/>
+<text x="150" y="194.3" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#e6eef8">B</text>  <rect x="190" y="164" width="72" height="48" rx="6" fill="#0f1724" stroke="#334155" stroke-width="1"/>
+<text x="226" y="194.3" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#e6eef8">C</text>  <rect x="266" y="164" width="72" height="48" rx="6" fill="#0f1724" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="126" y="206" width="48" height="3" fill="#e6eef8"/>
+  <rect x="202" y="206" width="48" height="3" fill="#e6eef8"/>
+  <rect x="110" y="160" width="232" height="56" rx="6" fill="none" stroke="#3b82f6" stroke-width="2"/>
+</svg>

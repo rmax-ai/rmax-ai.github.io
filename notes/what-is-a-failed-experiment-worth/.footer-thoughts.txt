@@ -1,0 +1,3 @@
+I ran one request, got B C, and called it a pass. The first page was never asked.
+I can make the failure one record long. I cannot tell you which line to change.
+I read the width into the result. The stride was in a request I did not run.
