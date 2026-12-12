@@ -3,6 +3,9 @@
 
 Thoughts on software, AI, and systems.
 
+### [What Is a Failed Experiment Worth?](/notes/what-is-a-failed-experiment-worth/)
+*December 12, 2026* — A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next.
+
 *December 11, 2026* — [The Patch You Threw Away](/notes/the-patch-you-threw-away/)
 
 ### [The Patch You Threw Away](/notes/the-patch-you-threw-away/)
