@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">When did approval arrive?</title>
+<desc id="desc">Run 01 has approval before publication. In run 03 approval follows publication by 12 seconds. Both workers confirm after receiving a receipt. Both views show approved R7 in TEAM.</desc>
+<rect x="0" y="0" width="720" height="342" rx="0" fill="#0f192c"/>
+<text x="20" y="35" text-anchor="start" font-size="19" font-weight="600" fill="#69e6c1">Run 01</text>
+<path d="M132 60h214l-7 -6m7 6l-7 6" fill="none" stroke="#b8c8df" stroke-width="2"/>
+<circle cx="120" cy="60" r="10" fill="#69e6c1"/><text x="120" y="94" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">Approve R7</text>
+<path d="M372 60h214l-7 -6m7 6l-7 6" fill="none" stroke="#b8c8df" stroke-width="2"/>
+<rect x="351" y="51" width="18" height="18" rx="2" fill="#69e6c1"/>
+<text x="360" y="94" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">Publish R7 to TEAM</text>
+<text x="360" y="115" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">and issue receipt</text>
+<path d="M600 49l11 11 -11 11 -11 -11Z" fill="#69e6c1" stroke="none" stroke-width="1"/>
+<text x="600" y="94" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">Confirm</text>
+<text x="20" y="170" text-anchor="start" font-size="19" font-weight="600" fill="#ffc68b">Run 03</text>
+<path d="M132 195h214l-7 -6m7 6l-7 6" fill="none" stroke="#b8c8df" stroke-width="2"/>
+<rect x="111" y="186" width="18" height="18" rx="2" fill="#ffc68b"/>
+<text x="120" y="229" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">Publish R7 to TEAM</text>
+<text x="120" y="250" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">and issue receipt</text>
+<path d="M372 195h214l-7 -6m7 6l-7 6" fill="none" stroke="#b8c8df" stroke-width="2"/>
+<circle cx="360" cy="195" r="10" fill="#ffc68b"/><text x="360" y="229" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">Approve R7</text>
+<path d="M600 184l11 11 -11 11 -11 -11Z" fill="#ffc68b" stroke="none" stroke-width="1"/>
+<text x="600" y="229" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff">Confirm</text>
+<text x="240" y="183" text-anchor="middle" font-size="16" font-weight="600" fill="#ffc68b">12 seconds</text>
+<rect x="12" y="276" width="696" height="54" rx="8" fill="#20324b"/>
+<text x="360" y="298" text-anchor="middle" font-size="15" font-weight="600" fill="#b8c8df">Both final views</text>
+<text x="360" y="321" text-anchor="middle" font-size="18" font-weight="600" fill="#f2f6ff">R7 visible to TEAM · Approved</text>
+</svg>
