@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Research charter and 2027 roadmap — rMax.ai</title>
-    <meta name="description" content="Five research lines, a quarterly experimental roadmap, evidence standards and the domain independence policy at rMax.ai." />
+    <meta name="description" content="Three active research programs, one on-hold line, a proposed 2027 roadmap and evidence standards at rMax.ai." />
     <link rel="canonical" href="https://rmax.ai/research/charter/" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,75 +90,76 @@
 
       <main>
         <article class="charter">
-          <div class="research-label">rMax.ai · 2027 programme · Version 1.0</div>
+          <div class="research-label">rMax.ai · 2027 programme · Version 1.1 · 14 December 2026</div>
           <h1>Research charter</h1>
-          <p class="lead">Which methods for building and checking AI agents still work when the task, model or field changes?</p>
-          <p>rMax.ai is an independent applied research lab. We study how agents carry out work and what a reviewer needs to know before trusting the result. Our unit of progress is a method another engineer can test, together with evidence of where it fails.</p>
+          <p class="lead">Which methods for verifying, coordinating and updating agent systems remain useful as tasks, models and evidence change?</p>
+          <p>rMax.ai is an independent applied research lab. We prioritize reproducible experiments over multiplying research topics. A useful result is a method another engineer can test, together with evidence of its limitations.</p>
           <nav class="contents" aria-label="Charter sections">
-            <a href="#lines">Research lines</a><a href="#roadmap">2027 roadmap</a><a href="#independence">Domain independence</a><a href="#standards">Evidence standards</a>
+            <a href="#lines">Active programs</a><a href="#on-hold">On hold</a><a href="#roadmap">2027 roadmap</a><a href="#independence">Domain independence</a><a href="#standards">Evidence standards</a>
           </nav>
-          <h2 id="lines">Five research lines</h2>
-          <p>Consider a booking agent that loses its connection after requesting a change. The customer sees a confirmation. Did the change happen once, did the customer approve the right price, and can a reviewer reconstruct the decision?</p>
+          <h2 id="lines">Three active research programs</h2>
+          <p>These are distinct research questions, not separate products. Verification determines what can be accepted; coordination studies how work is organized and executed; knowledge and evidence engineering preserves the justification for decisions when sources change.</p>
           <section>
-            <h3><a href="/research/#agent-workflow-engineering">Agent Workflow Engineering</a></h3>
-            <p>Map decisions, exceptions and handoffs into tools an agent can use reliably. Separate a price quote from a commitment and specify when the agent must ask for approval. Compare these tools with direct API calls.</p>
+            <span class="research-label">Priority 1 · Core</span>
+            <h3><a href="/research/#verification-and-evaluation-engineering">Verification &amp; Evaluation Engineering</a></h3>
+            <p>Merge the prior Verification and Agent Evaluation lines. Independently test claims, calibrate graders, detect hidden regressions and report false acceptance, false rejection, counterexamples and reviewer cost. Favor measurable coverage over more verification machinery.</p>
           </section>
           <section>
-            <h3><a href="/research/#agent-harness-engineering">Agent Harness Engineering</a></h3>
-            <p>Study what the runtime must remember and enforce. After a timeout, test whether checking the booking record before retrying prevents duplicate changes without leaving valid requests unfinished.</p>
+            <span class="research-label">Priority 2 · Core</span>
+            <h3><a href="/research/#agent-systems-and-coordination-engineering">Agent Systems &amp; Coordination Engineering</a></h3>
+            <p>Expand the former Harness line with coordination research. Study durable execution, explicit authority, worker dependencies, collaboration, failure recovery and safe policy adaptation. <a href="/research/#swarm-lab">Swarm Lab</a> is an exploratory test bed: compare solo and multi-agent policies on controlled tasks, distinguish assigned topology from actual interaction, and test proposed improvements on unseen problems. Parallel execution alone does not demonstrate emergence.</p>
           </section>
           <section>
-            <h3><a href="/research/#agent-evaluation-engineering">Agent Evaluation Engineering</a></h3>
-            <p>Measure how often agents succeed and how often graders get that judgment wrong. Compare a confirmation message, the final booking and the full sequence of actions against independently reviewed cases.</p>
+            <span class="research-label">Priority 3 · Scoped</span>
+            <h3><a href="/research/#knowledge-and-evidence-engineering">Knowledge &amp; Evidence Engineering</a></h3>
+            <p>Retain a narrower mandate: provenance, source correction, evidence dependencies and revision of affected conclusions. Focus on an independently verified evidence-revision experiment and infrastructure reused by other programs. A general-purpose knowledge platform is not an active commitment.</p>
+          </section>
+          <h2 id="on-hold">On hold and consolidation decisions</h2>
+          <section>
+            <h3><a href="/research/#agent-workflow-engineering">Agent Workflow Engineering</a> · standalone program on hold</h3>
+            <p>Workflow-centered tool design remains useful, but its decisions, approvals and recovery methods overlap systems engineering and verification. Retain the previous articles, experiments and proposals. Defer the standalone API-versus-workflow-tools study until a distinct falsifiable question, independent cross-domain cases and a bounded budget justify its opportunity cost.</p>
+          </section>
+          <p><strong>Mapping from v1.0:</strong> Verification + Agent Evaluation → Verification &amp; Evaluation; Agent Harness + proposed Agent Coordination → Agent Systems &amp; Coordination; Knowledge and Evidence → retained and scoped; Agent Workflow → on hold as a standalone line. Previous publications remain intact and old research-index links keep working.</p>
+          <h2 id="roadmap">Proposed 2027 roadmap</h2>
+          <p>One main experiment per quarter. Every study must produce a reusable, independently checkable result. These are planned tests—not evidence that the anticipated effects have occurred.</p>
+          <section>
+            <span class="research-label">Q1 · January–March · Verification &amp; Evaluation</span>
+            <h3>Which agent failures do graders miss?</h3>
+            <p>Compare response, final-state and trace graders against independently labeled synthetic tasks, alternative valid solutions and deliberately seeded faults. Freeze cases, grader versions and adjudication. Measure false acceptance, false rejection, presentation sensitivity and reviewer cost.</p>
+            <p><strong>Release</strong> · Annotated cases, executable graders and a calibration matrix.</p>
           </section>
           <section>
-            <h3><a href="/research/#verification-engineering">Verification Engineering</a></h3>
-            <p>Turn requirements into properties that can be checked. For every charge, look for prior approval of the same amount and booking. Publish counterexamples and state exactly which guarantees the checks support.</p>
+            <span class="research-label">Q2 · April–June · Agent Systems &amp; Coordination</span>
+            <h3>When does a swarm outperform solo execution?</h3>
+            <p>Compare solo agents, fixed parallel decomposition and dependency-aware coordination across synthetic software tasks with different coupling and dependency depth. Introduce requirement changes; use identical independent acceptance checkpoints, pinned models, accounted cost and observed artifact-consumption traces. Test patterns through controlled interventions, not observational rankings alone.</p>
+            <p><strong>Release</strong> · Reproducible task families, a trace schema, paired baseline results and an initial coordination-pattern atlas, including negative findings.</p>
           </section>
           <section>
-            <h3><a href="/research/#knowledge-and-evidence-engineering">Knowledge and Evidence Engineering</a></h3>
-            <p>Trace conclusions to their sources and revise them when evidence changes. If a fare rule is corrected, identify which decisions relied on the old version, which need review and which still stand.</p>
-          </section>
-          <h2 id="roadmap">2027 roadmap</h2>
-          <p>One main experiment per quarter. Each study reuses the cases and evidence from earlier work where appropriate. These are planned tests. Their outcomes remain open.</p>
-          <section>
-            <span class="research-label">Q1 · January–March</span>
-            <h3>Which failures do graders miss?</h3>
-            <p>Start an evaluation catalogue organized by failure mode. Compare response, final-state and trace graders on simulated bookings with known faults and alternative valid solutions. Report false acceptance, false rejection and review cost by failure type.</p>
-            <p><strong>Release</strong> · Annotated cases, executable graders and a coverage report.</p>
+            <span class="research-label">Q3 · July–September · Knowledge &amp; Evidence</span>
+            <h3>When evidence changes, which conclusions must change?</h3>
+            <p>Correct or revoke synthetic records after decisions have been recorded. Compare overwriting summaries with versioned dependency-aware evidence against an independent reference. Test one separately authored second problem family before claiming transfer. Measure missed revisions, unnecessary re-evaluation, stale answers and review effort.</p>
+            <p><strong>Release</strong> · Evidence fixtures, a revision-propagation benchmark and a qualified transfer report.</p>
           </section>
           <section>
-            <span class="research-label">Q2 · April–June</span>
-            <h3>Which decisions belong in a tool?</h3>
-            <p>Compare direct API calls with tools built around workflow decisions. Hold the model, permissions, tasks and budget fixed. Inject timeouts and missing approvals. Measure completed tasks, duplicate actions and unnecessary escalations.</p>
-            <p><strong>Release</strong> · A process map, two tool interfaces and a paired comparison.</p>
-          </section>
-          <section>
-            <span class="research-label">Q3 · July–September</span>
-            <h3>What transfers to a second field?</h3>
-            <p>Freeze the approval and retry checks. Apply them to inventory fulfillment with a separately written adapter and acceptance cases. Change a source policy and measure missed revisions, unnecessary reviews and the effort to adapt each check.</p>
-            <p><strong>Release</strong> · A transfer report separating reusable checks from domain rules, with a record of the evidence behind each decision.</p>
-          </section>
-          <section>
-            <span class="research-label">Q4 · October–December</span>
-            <h3>Can a harness improve without hiding regressions?</h3>
-            <p>Compare a proposed harness change with a frozen baseline on unseen cases in both fields. Keep the evaluator outside the agent’s control. Reject changes that introduce a critical violation. Report reliability, cost and uncertainty even when the baseline wins.</p>
-            <p><strong>Release</strong> · A reproducible comparison, a decision to accept or reject the change, and a year-end review.</p>
+            <span class="research-label">Q4 · October–December · Systems + Verification</span>
+            <h3>Can a coordinator improve without hiding regressions?</h3>
+            <p>Use observed failures to propose versioned changes to scheduling, delegation or recovery. Compare each proposal with a frozen baseline on unseen workloads. Keep the evaluator, spend limits, approval rules and release authority outside the modifying agent’s control. Reject critical violations and retain negative results.</p>
+            <p><strong>Release</strong> · Reproducible comparisons, explicit decisions, rollback evidence and a year-end review.</p>
           </section>
           <h2 id="independence">Domain independence policy</h2>
-          <p>We choose problems for the methods they let us test. The 2027 programme uses independently constructed examples in booking, inventory and software delivery. Life sciences and employer-specific applications are outside its scope.</p>
+          <p>Choose tasks for the structural properties they test, not to showcase one industry. Start with independent synthetic booking, inventory, software-delivery and configuration examples. Life-sciences and employer-specific material remain outside this research program.</p>
           <ul>
-            <li><strong>Independent origin.</strong> Use public, appropriately licensed sources and original or synthetic cases. Record origins, dates, licenses and transformations. Never recreate confidential cases by changing names or labels.</li>
-            <li><strong>Separate workspaces.</strong> Use independent accounts, repositories, compute, credentials, agent memory and logs. Exclude employer and client code, data, prompts, workflows, designs, evaluation sets and unpublished findings.</li>
-            <li><strong>Review before release.</strong> Check the provenance of each artifact and the right to publish it. Withhold anything with uncertain ownership or disclosure rights until resolved.</li>
-            <li><strong>Test portability.</strong> Name the assumptions and domain rules. A single-domain result stays a case study. Claim transfer only for settings tested independently, and report what had to change.</li>
+            <li><strong>Independent origin.</strong> Use public, appropriately licensed or synthetic sources. Record origins, licenses and transformations. Never recreate confidential cases by changing names.</li>
+            <li><strong>Separate workspaces.</strong> Keep accounts, repositories, compute, credentials, memory and logs independent of employer and client environments; exclude unpublished code, workflows, prompts and evaluation assets.</li>
+            <li><strong>Review before release.</strong> Audit artifact provenance and publication rights. Hold material with uncertain ownership or disclosure rights.</li>
+            <li><strong>Test portability.</strong> State task descriptors, assumptions and domain rules. A single-domain result stays a case study. Test independently in another setting before claiming transfer.</li>
           </ul>
           <h2 id="standards">Evidence standards and priorities</h2>
-          <p>Every active project needs a primary research line, a question, a comparison and a result that could change the decision. Reuse an existing project before starting another. Keep useful infrastructure in maintenance and pause proposals that duplicate work or lack a testable question.</p>
-          <p>Before a run, record the baseline, budget, metrics, stop conditions and expected failure modes. Keep independent acceptance cases separate from the specification used to generate tools. Distinguish observed performance from guarantees under explicit assumptions.</p>
-          <p>Publish methods, versions, costs, repeat counts, uncertainty and negative results where disclosure permits. Agents can prepare experiments and drafts. The human researcher owns the claims and release decision.</p>
-          <p>At each quarter’s end, review the evidence and decide what to continue, revise or retire. Record material changes to this charter in version control.</p>
-          <p><a href="/research/">Explore the projects and technical notes →</a></p>
+          <p>Every active project needs one primary program, a falsifiable hypothesis, baseline, independent acceptance cases, expected failures, budget, stop rule and minimum useful result. Reuse an existing fixture before creating a new project. Label untested ideas as proposals.</p>
+          <p>For multi-agent comparisons record the starting revision, seeds, exact model and runtime versions, planned versus observed coordination, failures, actual token use and latency. Apply the same external checks at the same requirement-change checkpoints. Unknown usage or uncertain dispatch is not a success or a zero-cost result.</p>
+          <p>The experimental controller cannot rewrite protected graders, spending limits or release gates. Bounded offline trials may be proposed; live model runs require separately authorized scope, account and budget. Human review controls public claims and promotion of self-modifying changes.</p>
+          <p>Reassess the portfolio quarterly, including the opportunity cost of on-hold topics. Record priority changes and negative results in version control.</p>
+          <p><a href="/research/">Explore the programs and technical notes →</a></p>
         </article>
       </main>
 
