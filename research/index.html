@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Research — rmax.ai</title>
-    <meta name="description" content="Independent research on verification engineering, agent evaluation, workflow design, agent harnesses and evidence at rMax.ai." />
+    <meta name="description" content="Independent research on agent verification and evaluation, reliable multi-agent coordination and evidence engineering at rMax.ai." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -102,68 +102,69 @@
       <main>
         <section>
           <h1 style="display:flex;align-items:center;gap:16px"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Research</h1>
-          <p class="research-intro">rMax.ai studies how to turn work into tools agents can use, how to run those tools reliably and how to check the results.</p>
+          <p class="research-intro">rMax.ai studies how to verify agent-produced work, build reliable systems of collaborating agents, and preserve the evidence behind decisions. These are three active programs—not a claim that every listed project is currently running.</p>
 
-          <p class="related"><a href="/research/charter/">Research charter</a> · <a href="/research/charter/#roadmap">2027 roadmap</a> · <a href="/research/charter/#independence">Domain independence policy</a></p>
-          <h2 id="research-directions">Research lines</h2>
-          <article class="line" id="verification-engineering">
-            <h3>Verification Engineering</h3>
-            <p><strong>What evidence would justify accepting a change made by an agent?</strong></p>
-            <p>A generated patch passes the tests. Which faults could still survive? This line studies how independent checks, counterexamples and smaller test cases expose gaps in a specification.</p>
+          <p class="related"><a href="/research/charter/">Research charter</a> · <a href="/research/charter/#roadmap">Proposed 2027 roadmap</a> · <a href="/research/charter/#independence">Domain independence policy</a></p>
+          <h2 id="research-directions">Three active research programs</h2>
+          <p class="muted">Priorities: verification and evaluation; systems and coordination; scoped knowledge and evidence research.</p>
+          <article class="line" id="verification-and-evaluation-engineering">
+            <span id="verification-engineering" aria-hidden="true"></span><span id="agent-evaluation-engineering" aria-hidden="true"></span>
+            <h3>Verification &amp; Evaluation Engineering</h3>
+            <p><strong>How can independent checks distinguish successful agent work from plausible but incorrect results?</strong></p>
+            <p>Verification studies executable requirements, invariants, counterexamples and guarantees. Evaluation studies grader reliability, false acceptance, false rejection, selection mistakes and the cost of reaching a trustworthy decision. Both share the same acceptance-evidence objective.</p>
+            <p><strong>Current focus:</strong> grader blind spots, hidden behavioral regressions, candidate selection and evidence-carrying changes.</p>
             <ul>
               <li><a href="/notes/the-verification-frontier/">The Verification Frontier</a></li>
-              <li><a href="/notes/what-is-a-failed-experiment-worth/">What Is a Failed Experiment Worth?</a></li>
-              <li>Project · <a href="https://github.com/rmax-ai/regenerable-software-lab">Regenerable Software Lab</a></li>
-            </ul>
-          </article>
-          <article class="line" id="agent-evaluation-engineering">
-            <h3>Agent Evaluation Engineering</h3>
-            <p><strong>Which failures do agent evaluations miss, and how often?</strong></p>
-            <p>An agent completes a task but skips a required approval. A grader that checks only the outcome may give it full marks. This line compares how graders use outcomes, traces and human judgments.</p>
-            <p><strong>Proposed study.</strong> Build a catalogue of evaluation methods. Introduce known faults into recorded runs, then measure which graders catch them and how often they reject valid alternatives.</p>
-            <ul>
-              <li><a href="/notes/stop-evaluating-ai-one-response-at-a-time/">Stop Evaluating AI One Response at a Time</a></li>
               <li><a href="/notes/the-patch-you-threw-away/">The Patch You Threw Away</a></li>
-              <li>Project · <a href="https://github.com/rmax-ai/harness-fit">HarnessFit</a></li>
+              <li><a href="/notes/what-is-a-failed-experiment-worth/">What Is a Failed Experiment Worth?</a></li>
+              <li>Projects · <a href="https://github.com/rmax-ai/regenerable-software-lab">Regenerable Software Lab</a> · <a href="https://github.com/rmax-ai/harness-fit">HarnessFit</a></li>
             </ul>
           </article>
-          <article class="line" id="agent-workflow-engineering">
-            <h3>Agent Workflow Engineering</h3>
-            <p><strong>How do we turn a business process into tools an agent can use reliably?</strong></p>
-            <p>Start with the decisions, handoffs and exceptions in a real process. For each action, specify the inputs, required permissions, observable result and safe response to failure. A refund workflow might let an agent check eligibility and request approval, while the payment service enforces approval and prevents duplicate refunds.</p>
-            <p><strong>Proposed study.</strong> Give agents the same refund cases using either individual API operations or tools organized around workflow decisions. Compare completion rates, duplicate payments and unnecessary escalations under timeouts and missing approvals.</p>
+          <article class="line" id="agent-systems-and-coordination-engineering">
+            <span id="agent-harness-engineering" aria-hidden="true"></span><span id="agent-coordination-engineering" aria-hidden="true"></span>
+            <h3>Agent Systems &amp; Coordination Engineering</h3>
+            <p><strong>When do teams of agents outperform solo execution, and how can their runtime adapt without violating constraints?</strong></p>
+            <p>Study durable execution, dependency scheduling, delegated authority, bounded recovery and observed coordination among agents. Compare solo, hierarchical, parallel and artifact-mediated work across problem structures. An observed collaboration pattern is a hypothesis, not proof of an advantage.</p>
+            <p id="swarm-lab"><strong>Swarm Lab — exploratory program.</strong> Build controlled benchmarks that measure retained correctness after requirement changes, capture actual coordination, and test policy selection on held-out tasks. No autonomous self-improvement or transferable advantage has yet been established.</p>
             <ul>
-              <li><a href="/notes/ai-native-workflow-redesign/">From Task Automation to AI-Native Workflows</a></li>
-              <li><a href="/notes/mcp-design-best-practices-for-agents/">MCP Design Best Practices for Agents</a></li>
-              <li>Project · <a href="https://github.com/rmax-ai/operational-semantics-lab">Operational Semantics Lab</a></li>
-            </ul>
-          </article>
-          <article class="line" id="agent-harness-engineering">
-            <h3>Agent Harness Engineering</h3>
-            <p><strong>How should an agent resume interrupted work without repeating an action?</strong></p>
-            <p>A tool finishes a job just before the agent loses its connection. Should it retry, inspect the result or ask for help? This line studies how runtime state, permissions and recovery rules shape those decisions.</p>
-            <ul>
+              <li><a href="/notes/codex-swarm-weekend/">I Built a Codex Swarm in a Weekend. Here’s What Broke.</a></li>
               <li><a href="/notes/the-harness-is-becoming-the-runtime/">The Harness Is Becoming the Runtime</a></li>
               <li><a href="/notes/harness-gap/">The Harness Gap</a></li>
               <li>Project · <a href="https://github.com/rmax-ai/durable-agent-runtime-lab">Durable Agent Runtime Lab</a></li>
             </ul>
           </article>
           <article class="line" id="knowledge-and-evidence-engineering">
-            <h3>Knowledge and Evidence Engineering</h3>
-            <p><strong>When a source changes, which conclusions need another look?</strong></p>
-            <p>A report cites a rule that has since been corrected. Can an agent find the affected claims, explain the impact and preserve conclusions that still hold? This line studies retrieval, source conflicts and revision.</p>
+            <h3>Knowledge &amp; Evidence Engineering</h3>
+            <p><strong>When sources change, which claims and conclusions must be revisited?</strong></p>
+            <p>This program studies provenance, corrected or revoked evidence, claim dependencies and revision propagation. Its current scope is a small independently evaluated evidence-revision benchmark and reusable evidence infrastructure for the two core programs—not a general retrieval platform.</p>
             <ul>
               <li><a href="/notes/deep-research-evidence-workflow/">Deep Research Is an Evidence Workflow</a></li>
               <li><a href="/notes/read-the-whole-paper-ai-research-pipelines/">Read the Whole Paper</a></li>
               <li>Project · <a href="https://github.com/rmax-ai/kiln">Kiln</a></li>
             </ul>
           </article>
-          <h2>Across the five lines</h2>
-          <p class="related"><a href="/notes/authority-first-agent-architecture/">Authorization and provenance</a> connect what an agent may do with a record of what it did. Each study asks which decisions still require human review.</p>
+          <h2 id="on-hold">On hold</h2>
+          <article class="line" id="agent-workflow-engineering">
+            <h3>Agent Workflow Engineering — on hold as a standalone line</h3>
+            <p>Decision-oriented tool design remains relevant but overlaps systems and verification research. The planned direct-API-versus-workflow-tools study is deferred, not discarded. Existing notes and experiments remain accessible.</p>
+            <p><strong>Revisit when:</strong> a separately authored cross-domain case offers a distinct falsifiable question, independent checks and a feasible bounded budget.</p>
+            <ul>
+              <li><a href="/notes/ai-native-workflow-redesign/">From Task Automation to AI-Native Workflows</a></li>
+              <li><a href="/notes/mcp-design-best-practices-for-agents/">MCP Design Best Practices for Agents</a></li>
+              <li>Project · <a href="https://github.com/rmax-ai/operational-semantics-lab">Operational Semantics Lab</a></li>
+            </ul>
+          </article>
+          <h2>Across the three programs</h2>
+          <p class="related"><a href="/notes/authority-first-agent-architecture/">Authorization and provenance</a> connect what an agent may do with evidence of what it did. Human review remains the release gate.</p>
 
           <h2 id="research-programs">Projects and benchmarks</h2>
-          <p class="research-intro">These repositories contain experiments, benchmarks and reference implementations. Read the <a href="/notes/" style="color:#c4b5fd">technical notes</a> for findings and limitations.</p>
+          <p class="research-intro">This catalogue includes prior and supporting work; listing a project does not make it an active commitment. Read the <a href="/notes/" style="color:#c4b5fd">technical notes</a> for findings and limitations.</p>
           <div class="research-grid" aria-labelledby="research-programs">
+            <article class="research-card">
+              <span class="research-label">Exploratory program</span>
+              <h3><a href="#swarm-lab" data-simple-event="click_research_project" data-simple-research-project-id="swarm-lab">Swarm Lab</a></h3>
+              <p>Controlled comparisons of agent coordination strategies; benchmark and pattern atlas under development.</p>
+            </article>
             <article class="research-card">
               <span class="research-label">Benchmark</span>
               <h3><a href="https://github.com/rmax-ai/harness-fit" target="_blank" rel="noopener" data-simple-event="click_research_project" data-simple-research-project-id="harness-fit">HarnessFit</a></h3>
@@ -243,8 +244,10 @@
 
           <hr />
 
-          <h2 id="studies">Studies</h2>
-          <h3>Agentic Workflows</h3>
+          <h2 id="studies">Prior and supporting studies</h2>
+          <p class="muted">These initiatives provide background and reusable artifacts, not automatic active research priorities.</p>
+          <h3>Agentic Workflows — on hold</h3>
+          <p><strong>Status:</strong> On hold as a standalone research program while the three active priorities take precedence.</p>
           <p><strong>Agentic Workflows</strong> is a research project focused on building a usable map of <strong>agentic workflows</strong> across the ecosystem.</p>
           <p>The work centers on compiling an ontology of workflow types, extracting recurring patterns, and grounding those abstractions in concrete real-world instances. The objective is to make agentic systems easier to compare, reason about, and design intentionally.</p>
           <p><strong>Core questions include:</strong></p>
