@@ -16,24 +16,20 @@
 <!-- RESEARCH -->
 ## Research lines
 
-### [Verification Engineering](/research/#verification-engineering)
-What evidence would justify accepting a change made by an agent?
+Three active programs. Standalone workflow engineering remains available as an on-hold line.
 
-### [Agent Evaluation Engineering](/research/#agent-evaluation-engineering)
-Which failures do agent evaluations miss, and how often?
+### [Verification & Evaluation Engineering](/research/#verification-and-evaluation-engineering)
+How can independent checks distinguish real agent success from convincing but incorrect evidence?
 
-### [Agent Workflow Engineering](/research/#agent-workflow-engineering)
-How do we turn a business process into tools an agent can use reliably?
+### [Agent Systems & Coordination Engineering](/research/#agent-systems-and-coordination-engineering)
+When do agent teams outperform solo work, and how should their organization adapt safely?
 
-### [Agent Harness Engineering](/research/#agent-harness-engineering)
-How should an agent resume interrupted work without repeating an action?
+### [Knowledge & Evidence Engineering](/research/#knowledge-and-evidence-engineering)
+When sources change, which claims, decisions and downstream conclusions require re-evaluation?
 
-### [Knowledge and Evidence Engineering](/research/#knowledge-and-evidence-engineering)
-When a source changes, which conclusions need another look?
+[Research charter and proposed 2027 roadmap](/research/charter/)
 
-[Research charter and 2027 roadmap](/research/charter/)
-
-[All research](/research/) · [Projects](/projects/) · [Studies](/research/#studies) · [Apps](/apps/)
+[On-hold research](/research/#on-hold) · [All research](/research/) · [Projects](/projects/) · [Studies](/research/#studies) · [Apps](/apps/)
 
 ## Notes
 
