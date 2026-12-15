@@ -23,10 +23,6 @@ Within hours, the experiment had raised a harder question. Which work could the 
 
 **The weekend exposed three decisions a coordinator must make when workers code in parallel.** Which reply counts when a worker changes its answer? Which changes should the coordinator withhold after a failed check? How much work can an operator recover while the outcome of one turn remains unknown?
 
-![Editorial illustration: five dark conduits approach a violet-lit inspection gate where one channel breaks into darkness while two solid machined blocks sit verified on the far side](figures/hero.jpg)
-
-*Figure 1 — Parallel work pauses at the acceptance boundary until verified artifacts can move forward.*
-
 ## Which reply counts
 
 Two replies in the first five-worker batch failed an exact-match check. The original replies are unavailable, so the cause remains unknown.
@@ -70,7 +66,7 @@ flowchart TD
     class S neutral
 ```
 
-*Figure 2 — Which reply counts. A missing reply leaves the outcome unknown, so synthesis waits and reconciliation follows later. A rejected reply is a separate state from a missing one.*
+*Figure 1 — Which reply counts. A missing reply leaves the outcome unknown, so synthesis waits and reconciliation follows later. A rejected reply is a separate state from a missing one.*
 
 ## From parallel replies to a review branch
 
@@ -92,7 +88,7 @@ flowchart TD
     class F green
 ```
 
-*Figure 3 — Weekend progression. The coordinator first checked replies, then checked whether it could accept changes into a review branch.*
+*Figure 2 — Weekend progression. The coordinator first checked replies, then checked whether it could accept changes into a review branch.*
 
 An early read-only mission tested whether the runner could enforce dependencies. Two workers calculated separate products in parallel. A third waited for both results before adding them. A fresh verifier checked the sum. [Mission 160](evidence/#monday)
 
@@ -113,7 +109,7 @@ flowchart TD
     class E red
 ```
 
-*Figure 4 — Isolated edits are judged together. Only a passing combined check produces a review branch; a deliberate failure at exit code 9 leaves none.*
+*Figure 3 — Isolated edits are judged together. Only a passing combined check produces a review branch; a deliberate failure at exit code 9 leaves none.*
 
 The runner then let workers edit files. In one disposable mission, it assigned two different files to separate workers. After the combined changes passed a check, the runner accepted both files into an isolated review branch.
 
