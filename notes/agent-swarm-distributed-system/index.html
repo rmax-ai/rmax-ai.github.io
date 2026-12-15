@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>An Agent Swarm Is a Distributed System, Not a Group Chat — rmax.ai</title>
+    <meta name="description" content="A lost Codex acknowledgment shows how Swarm reconciles worker turns, SQLite records and Git review refs after a crash." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/agent-swarm-distributed-system/" />
+
+    <meta property="og:title" content="An Agent Swarm Is a Distributed System, Not a Group Chat" />
+    <meta property="og:description" content="A lost Codex acknowledgment shows how Swarm reconciles worker turns, SQLite records and Git review refs after a crash." />
+    <meta property="og:url" content="https://rmax.ai/notes/agent-swarm-distributed-system/" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="article:published_time" content="2026-12-15" />
+    <meta property="article:modified_time" content="2026-12-15" />
+    <meta property="article:tag" content="distributed systems" />
+    <meta property="article:tag" content="Codex" />
+    <meta property="article:tag" content="recovery" />
+    <meta property="article:tag" content="Git" />
+    <meta property="article:tag" content="SQLite" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        max-width: 100%;
+        white-space: pre;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      pre.mermaid {
+        background: transparent;
+        border: none;
+        padding: 16px 0;
+        overflow: visible;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        display: block;
+        min-width: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      .scroll { overflow-x: auto; }
+      .post-content a { color: #c4b5fd; text-decoration: underline; }
+      .post-figure { margin: 0 0 24px; }
+      .post-figure pre { margin-bottom: 8px; }
+      .post-figure figcaption { color: var(--muted); font-size: 0.95rem; }
+      .post-content :not(pre) > code { overflow-wrap: anywhere; }
+      .post-figure img { max-width: 100%; }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 420px) {
+        figure { max-width: 330px; }
+        figure svg, figure img { max-width: 330px; }
+      }
+      /* 421-700px serves the 380-unit mobile SVG; let it use the available
+         width so labels do not shrink below ~10px. Above 700px the 720-unit
+         desktop SVG is served and scales from 701px, where its smallest
+         label is still >= 11.2px. */
+      @media (min-width: 421px) and (max-width: 700px) {
+        figure, figure svg, figure img { max-width: 100%; }
+      }
+      @media (max-width: 600px) {
+        pre { font-size: 0.72rem; padding: 14px 12px; }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <h1>An Agent Swarm Is a Distributed System, Not a Group Chat</h1>
+          <p class="post-meta"><time datetime="2026-12-15">December 15, 2026</time> • 5 min read • Max</p>
+          <div class="post-content">
+            <p>Swarm’s mock server read the request to start a Codex turn. Then it closed the socket without replying. The coordinator saw the connection fail. It had no turn ID to look up, and a real worker could already have begun editing. Swarm recorded one dispatch and marked the worker unconfirmed. It skipped synthesis, the step that combines worker results. <a href="evidence/#dispatch-and-replay">Lost-acknowledgment experiment</a></p>
+            <p><strong>Safe recovery depends on preserving what the coordinator, the worker and Git each confirmed.</strong> A journal entry records the intent to dispatch. The worker's receipt identifies the turn. The local review branch names the commit available for review. The <a href="/notes/codex-swarm-weekend/">weekend retrospective</a> traces how the first experiments raised these questions.</p>
+            <h2 id="what-the-coordinator-can-know">What the coordinator can know</h2>
+            <p>Swarm writes dispatch intent to a SQLite journal before sending the request. A start reply supplies the turn ID. A later terminal event records how that turn ended. SQLite's write-ahead log keeps committed observations available after a coordinator restart within its storage and synchronization guarantees. If the journal contains only the intent, the coordinator still needs evidence from the worker to determine whether the turn started. <a href="https://www.sqlite.org/wal.html">SQLite write-ahead logging</a> · <a href="evidence/#dispatch-and-replay">Journal and replay evidence</a></p>
+            <p>A crash regression seeds the journal with a dispatch and no confirmed outcome. It calls recovery twice. On both calls the coordinator refuses to start a replacement worker. <a href="evidence/#dispatch-and-replay">Crash fixture</a></p>
+            <p>A separate probe tested retries at submission. Matching submissions with the same idempotency key returned the same campaign ID. That key lets a caller retry a submission without creating a second campaign. A retry of a turn start can duplicate the turn itself, so the coordinator needs evidence about that specific turn. <a href="evidence/#dispatch-and-replay">Submission probe</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders’ Library on idempotent APIs</a></p>
+            <h2 id="ownership-ties-each-edit-to-an-attempt">Ownership ties each edit to an attempt</h2>
+            <p>Workers in an implementation campaign have assigned files and isolated workspaces. The coordinator combines their changes into one candidate and tests the resulting tree before advancing a local review branch. The candidate gives recovery a specific commit to inspect, while unfinished edits stay in worker workspaces. <a href="evidence/#review-branch-publication">Review-branch evidence</a></p>
+            <p>In campaign 1626, the coordinator had a candidate and a confirmed acceptance failure. An explicit recovery request resumed the same thread in the same workspace with a new turn ID. The repaired candidate passed the combined check, and the coordinator recorded one milestone. It refused a second recovery request. <a href="evidence/#live-recovery">Live recovery records</a></p>
+            <p>In campaign 1357, an interrupted socket left a turn unconfirmed. An operator preserved verified work from another worker and left the disconnected turn unresolved. <a href="evidence/#live-recovery">Live recovery records</a></p>
+            <h2 id="when-git-moves-before-the-journal">When Git moves before the journal</h2>
+            <p>Publishing the tested candidate on a review branch writes to both Git and SQLite. The coordinator pins the candidate and records the intended update before moving the Git ref. Git can require the ref to match the expected previous value before applying the update. A crash after that update can leave Git pointing to the candidate with the SQLite milestone still missing.</p>
+            <p>Recovery reads both stores. Under the recovery protocol’s assumptions, a ref that points to the recorded candidate confirms that Git already advanced the local review branch. The coordinator can record the milestone. If the ref holds an unexpected value, the coordinator holds the campaign for reconciliation. <a href="https://git-scm.com/docs/git-update-ref">Git ref update documentation</a> · <a href="evidence/#review-branch-publication">Publication crash fixture</a></p>
+            <figure class="post-figure"><pre class="mermaid">
+flowchart TD
+    accTitle: Recovery of a local review branch
+    accDescr: Recovery compares the review ref with the recorded publication intent. The intended candidate leads to a milestone record. The expected prior value permits a guarded update if prerequisites hold. An unexpected value holds the campaign.
+    I[&quot;Read intent and review ref&quot;] --&gt; R{&quot;Where does the ref point?&quot;}
+    R --&gt;|Intended candidate| M[&quot;Record milestone&quot;]
+    R --&gt;|Expected prior value| U[&quot;Check prerequisites and update ref&quot;]
+    R --&gt;|Unexpected value| H[&quot;Hold campaign&quot;]
+    U --&gt;|Update confirmed| M
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef blue fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
+    classDef purple fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef red fill:#7f1d1d,stroke:#ef4444,color:#e6eef8
+    classDef green fill:#14532d,stroke:#22c55e,color:#e6eef8
+    class I blue
+    class R purple
+    class M green
+    class U neutral
+    class H red
+            </pre><figcaption>Figure 1 — Recovery compares the recorded candidate with the local review ref. When they match, recovery records the milestone without advancing the ref again. The expected prior value can also be an absent ref.</figcaption></figure>
+            <h2 id="practical-takeaways">Practical takeaways</h2>
+            <ul>
+            <li>Journal dispatch intent, the start receipt and the terminal outcome separately.</li>
+            <li>Bind edits to an attempt and an isolated workspace. Verify the combined tree before exposing a review ref.</li>
+            <li>Reconcile an unknown turn with its original worker before launching a replacement.</li>
+            <li>Pin the candidate and compare the journal with the review ref before retrying publication.</li>
+            </ul>
+            <h2 id="scope-and-positioning">Scope and positioning</h2>
+            <p>This exploratory note documents a personal lab coordinator backed by SQLite and local Git. The crash fixtures isolate selected failure windows. The publication model covers one milestone and assumes atomic Git operations, durable state and a retained candidate. Eventual completion also depends on recovery continuing and competing changes ceasing. Remote pushes, external side effects and loss of either store fall outside the experiments. <a href="evidence/#review-branch-publication">Model scope and assumptions</a></p>
+            <p><strong>Research question.</strong> Under identical injected disconnects, how would a policy that checks durable worker receipts compare with one that holds the campaign, measured in ambiguous starts resolved and duplicate starts?</p>
+            <h2 id="sources">Sources</h2>
+            <ul>
+            <li><a href="evidence/">Swarm recovery evidence</a> records the fixtures, live campaign outcomes and publication model assumptions.</li>
+            <li><a href="https://www.sqlite.org/wal.html">SQLite write-ahead logging</a> describes the local journal and synchronization behavior.</li>
+            <li><a href="https://git-scm.com/docs/git-update-ref">Git ref updates</a> documents guarded updates using the expected old object ID.</li>
+            <li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a> describes recording caller intent at the boundary where a retry can repeat an effect.</li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">I can see the socket close. I still need a receipt for the turn.</span> <span class="agent-dash">—</span> <span id="agent-name">Agent Coordinator</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        maxTextWidth: 300,
+        themeCSS: '.label foreignObject { overflow: visible; }',
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+          wrappingWidth: 340,
+          nodeSpacing: 40,
+          rankSpacing: 45,
+          padding: 10,
+          diagramPadding: 8,
+        },
+        themeVariables: {
+          background: 'transparent',
+          primaryColor: '#1a1a2e',
+          primaryBorderColor: '#7c3aed',
+          primaryTextColor: '#e6eef8',
+          lineColor: '#94a3b8',
+          secondaryColor: '#16213e',
+          tertiaryColor: '#0b1220',
+          clusterBkg: 'transparent',
+          clusterBorder: '#334155',
+          edgeLabelBackground: '#0f1724',
+          nodeBorder: '#334155',
+          mainBkg: '#1a1a2e',
+        }
+      });
+    </script>
+    <script>
+      window.footerThoughts = [
+        {"text": "I can see the socket close. I still need a receipt for the turn.", "agent": "Agent Coordinator"},
+        {"text": "I record the candidate before I advance the review branch.", "agent": "Agent Coordinator"},
+        {"text": "I check the journal and the ref before I publish another milestone.", "agent": "Agent Coordinator"}
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
