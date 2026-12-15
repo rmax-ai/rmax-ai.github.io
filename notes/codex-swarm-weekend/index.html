@@ -268,7 +268,6 @@
             <p>On Saturday, the author started two Codex listeners on one host to see whether one account could steer a turn running under the other. The first attempt failed because the author sent plain JSON. After a WebSocket upgrade (<a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455</a>), the author started a turn, asked for one word, then steered the turn toward another. The corrected word came back.</p>
             <p>Within hours, the experiment had raised a harder question. Which work could the coordinator safely keep after a worker went silent? <a href="evidence/#monday">Weekend experiment record</a></p>
             <p><strong>The weekend exposed three decisions a coordinator must make when workers code in parallel.</strong> Which reply counts when a worker changes its answer? Which changes should the coordinator withhold after a failed check? How much work can an operator recover while the outcome of one turn remains unknown?</p>
-            <figure class="post-figure"><img src="figures/hero.jpg" alt="Editorial illustration: five dark conduits approach a violet-lit inspection gate where one channel breaks into darkness while two solid machined blocks sit verified on the far side" loading="lazy" style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid var(--glass);"><figcaption>Figure 1 — Parallel work pauses at the acceptance boundary until verified artifacts can move forward.</figcaption></figure>
             <h2 id="which-reply-counts">Which reply counts</h2>
             <p>Two replies in the first five-worker batch failed an exact-match check. The original replies are unavailable, so the cause remains unknown.</p>
             <p>In a second batch, two workers emitted the initial word before producing the corrected answer. All five final replies matched.</p>
@@ -301,7 +300,7 @@ flowchart TD
     class A green
     class X red
     class S neutral
-            </pre><figcaption>Figure 2 — Which reply counts. A missing reply leaves the outcome unknown, so synthesis waits and reconciliation follows later. A rejected reply is a separate state from a missing one.</figcaption></figure>
+            </pre><figcaption>Figure 1 — Which reply counts. A missing reply leaves the outcome unknown, so synthesis waits and reconciliation follows later. A rejected reply is a separate state from a missing one.</figcaption></figure>
             <h2 id="from-parallel-replies-to-a-review-branch">From parallel replies to a review branch</h2>
             <figure class="post-figure"><pre class="mermaid">
 flowchart TD
@@ -319,7 +318,7 @@ flowchart TD
     class C blue
     class D,E purple
     class F green
-            </pre><figcaption>Figure 3 — Weekend progression. The coordinator first checked replies, then checked whether it could accept changes into a review branch.</figcaption></figure>
+            </pre><figcaption>Figure 2 — Weekend progression. The coordinator first checked replies, then checked whether it could accept changes into a review branch.</figcaption></figure>
             <p>An early read-only mission tested whether the runner could enforce dependencies. Two workers calculated separate products in parallel. A third waited for both results before adding them. A fresh verifier checked the sum. <a href="evidence/#monday">Mission 160</a></p>
             <figure class="post-figure"><pre class="mermaid">
 flowchart TD
@@ -336,7 +335,7 @@ flowchart TD
     class C purple
     class D green
     class E red
-            </pre><figcaption>Figure 4 — Isolated edits are judged together. Only a passing combined check produces a review branch; a deliberate failure at exit code 9 leaves none.</figcaption></figure>
+            </pre><figcaption>Figure 3 — Isolated edits are judged together. Only a passing combined check produces a review branch; a deliberate failure at exit code 9 leaves none.</figcaption></figure>
             <p>The runner then let workers edit files. In one disposable mission, it assigned two different files to separate workers. After the combined changes passed a check, the runner accepted both files into an isolated review branch.</p>
             <p>A second mission deliberately failed its check with exit code 9. The runner left no review branch. The coordinator could now distinguish a completed worker turn from a change it could accept. <a href="evidence/#monday">Missions 211 and 226</a></p>
             <p>Before ForgeQueue, Swarm also commissioned a regression test for its own queue. An operator reviewed the test and ran the real suite. Swarm had written a test that future versions of its own queue would have to pass. <a href="evidence/#queue-regression">Queue regression and campaign history</a></p>
