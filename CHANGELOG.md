@@ -11,6 +11,7 @@ The format is based on "Keep a Changelog" and this project adheres to Semantic V
 
 ### Changed
 
+- 2026-12-14: Revised [Building a Codex Swarm in a Weekend: What Broke](notes/codex-swarm-weekend/index.md) in third person, edited prose, added a hero illustration, three Mermaid diagrams (empty-reply decision, weekend progression, isolated review branch), and seven verified research references. Retitled from the first-person original; `reading_time` now 5–7 min.
 - 2026-12-12: Revised [When Coding Agents Discard Working Patches](notes/the-patch-you-threw-away/index.md) in third person, added an abstract and six references, and reconciled publication status.
 
 ### Added

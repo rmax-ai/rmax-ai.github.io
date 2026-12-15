@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>I Built a Codex Swarm in a Weekend. Here’s What Broke. — rmax.ai</title>
-    <meta name="description" content="Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks defined the runner the experiment needed." />
+    <title>Building a Codex Swarm in a Weekend: What Broke — rmax.ai</title>
+    <meta name="description" content="Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work." />
     <meta name="author" content="Max" />
     <link rel="canonical" href="https://rmax.ai/notes/codex-swarm-weekend/" />
 
-    <meta property="og:title" content="I Built a Codex Swarm in a Weekend. Here’s What Broke." />
-    <meta property="og:description" content="Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks defined the runner the experiment needed." />
+    <meta property="og:title" content="Building a Codex Swarm in a Weekend: What Broke" />
+    <meta property="og:description" content="Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work." />
     <meta property="og:url" content="https://rmax.ai/notes/codex-swarm-weekend/" />
     <meta property="og:type" content="article" />
     <meta name="twitter:card" content="summary" />
@@ -132,6 +132,12 @@
         color: #dbeafe;
         font-size: 0.95rem;
         -webkit-overflow-scrolling: touch;
+      }
+      pre.mermaid {
+        background: transparent;
+        border: none;
+        padding: 16px 0;
+        overflow: visible;
       }
       code {
         color: #e2e8f0;
@@ -256,46 +262,110 @@
 
       <main>
         <article>
-          <h1>I Built a Codex Swarm in a Weekend. Here’s What Broke.</h1>
-          <p class="post-meta"><time datetime="2026-12-14">December 14, 2026</time> • 5 min read • Max</p>
+          <h1>Building a Codex Swarm in a Weekend: What Broke</h1>
+          <p class="post-meta"><time datetime="2026-12-14">December 14, 2026</time> • 5–7 min read • Max</p>
           <div class="post-content">
-            <p>I started on Saturday with two Codex listeners on one host. I wanted to see whether I could steer a turn running under the other account. The first attempt failed when I sent plain JSON. A WebSocket upgrade let me start a turn, ask for one word, then steer it toward another. The corrected word came back. Within hours the question was which work I could safely keep after a worker went silent. <a href="evidence/#monday">Weekend experiment record</a></p>
-            <p><strong>The weekend exposed three decisions a coordinator must make for parallel coding work to be reliable.</strong> A steering probe showed which reply to count. A failed implementation check showed which changes to withhold. A held campaign showed how much work an operator could save while the outcome of one turn remained unknown.</p>
+            <p>On Saturday, the author started two Codex listeners on one host to see whether one account could steer a turn running under the other. The first attempt failed because the author sent plain JSON. After a WebSocket upgrade (<a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455</a>), the author started a turn, asked for one word, then steered the turn toward another. The corrected word came back.</p>
+            <p>Within hours, the experiment had raised a harder question. Which work could the coordinator safely keep after a worker went silent? <a href="evidence/#monday">Weekend experiment record</a></p>
+            <p><strong>The weekend exposed three decisions a coordinator must make when workers code in parallel.</strong> Which reply counts when a worker changes its answer? Which changes should the coordinator withhold after a failed check? How much work can an operator recover while the outcome of one turn remains unknown?</p>
+            <figure class="post-figure"><img src="figures/hero.jpg" alt="Editorial illustration: five dark conduits approach a violet-lit inspection gate where one channel breaks into darkness while two solid machined blocks sit verified on the far side" loading="lazy" style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid var(--glass);"><figcaption>Figure 1 — Parallel work pauses at the acceptance boundary until verified artifacts can move forward.</figcaption></figure>
             <h2 id="which-reply-counts">Which reply counts</h2>
-            <p>Two replies in the first five-worker batch failed an exact-match check. The original replies are unavailable, so the cause remains unknown. In a second batch, two workers emitted the initial word before producing the corrected answer, and all five final replies matched. An instrumented run returned five correct final replies in 5.30 seconds and reported 209,751 tokens, including 103,680 cached input tokens. The timing describes this one-word workload on the tested setup. <a href="evidence/#monday">Steering measurements and scope</a></p>
-            <p>Five workers reviewed the runner proposal concurrently. Several asked how a coordinator could tell whether a worker had started if the reply went missing. The first runner recorded dispatch intent and withheld synthesis when the outcome was unknown. <a href="evidence/#monday">Runner and fault-test evidence</a></p>
+            <p>Two replies in the first five-worker batch failed an exact-match check. The original replies are unavailable, so the cause remains unknown.</p>
+            <p>In a second batch, two workers emitted the initial word before producing the corrected answer. All five final replies matched.</p>
+            <p>An instrumented run returned five correct final replies in 5.30 seconds and reported 209,751 tokens, including 103,680 cached input tokens. The timing describes this one-word workload on the tested setup. <a href="evidence/#monday">Steering measurements and scope</a></p>
+            <p>Five workers then reviewed the runner proposal concurrently. Several raised the same question. If a reply went missing, how could the coordinator tell whether the worker had started?</p>
+            <p>The first runner recorded its intent to dispatch each turn. If the outcome remained unknown, the runner skipped synthesis. <a href="evidence/#monday">Runner and fault-test evidence</a></p>
+            <p>A WebSocket carries frames, not commitments. The protocol defines the upgrade handshake and message framing; delivery, correlation and retry semantics have to be built above it. The batch data raises the question the protocol cannot answer: which reply counts as the work. Distributed systems have a standard answer. Exactly-once delivery does not exist at the transport layer: Kafka’s design notes observe that a producer which loses a response cannot know whether its write committed, so retries yield at-least-once unless idempotency is added. <a href="https://kafka.apache.org/44/design/design/">Kafka design: message delivery semantics</a> AWS’s idempotency guidance recommends a caller-supplied request identifier recorded atomically with the work. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-apis/">Making retries safe with idempotent APIs</a> Recording dispatch intent is that identifier. Withholding synthesis is the acknowledgement.</p>
+            <p>A timeout cannot distinguish a crashed worker from a slow one, which is why failure detection is modeled as unreliable rather than definitive. <a href="https://doi.org/10.1145/226643.226647">Chandra and Toueg, 1996</a>; <a href="https://doi.org/10.1145/3149.214121">Fischer, Lynch and Paterson, 1985</a> A missing reply is a suspicion, not a failure verdict. The outcome stays unknown until something better arrives.</p>
+            <p>The pattern is orchestrator-workers with parallel sampling in place of a single reply. <a href="https://www.anthropic.com/engineering/building-effective-agents">Schluntz and Zhang, 2024</a>; <a href="https://arxiv.org/abs/2203.11171">Wang et al., 2022</a> Two findings argue against letting a worker certify its own answer. A multi-agent failure taxonomy built from 1,600+ annotated traces names inadequate task verification as one of its three failure categories, and its authors note that verification failures appear frequently even in successful runs. <a href="https://arxiv.org/abs/2503.13657">Cemri et al., 2025</a> And LLMs asked to check their own reasoning without external feedback tend not to improve it. <a href="https://arxiv.org/abs/2310.01798">Huang et al., 2023</a> The design response is a fresh verifier rather than a self-report.</p>
+            <figure class="post-figure"><pre class="mermaid">
+flowchart TD
+    D["Record dispatch intent"] --> R{"Reply arrives?"}
+    R -->|No| U["Outcome unknown"]
+    U --> W["Withhold synthesis"]
+    W --> C["Reconcile later"]
+    R -->|Yes| M{"Exact match?"}
+    M -->|Yes| A["Accept reply"]
+    M -->|No| X["Reject reply"]
+    A --> S["Synthesize"]
+    X --> S
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef blue fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
+    classDef purple fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef red fill:#7f1d1d,stroke:#ef4444,color:#e6eef8
+    classDef green fill:#14532d,stroke:#22c55e,color:#e6eef8
+    class D blue
+    class R,M purple
+    class U,W neutral
+    class C blue
+    class A green
+    class X red
+    class S neutral
+            </pre><figcaption>Figure 2 — Which reply counts. A missing reply leaves the outcome unknown, so synthesis waits and reconciliation follows later. A rejected reply is a separate state from a missing one.</figcaption></figure>
             <h2 id="from-parallel-replies-to-a-review-branch">From parallel replies to a review branch</h2>
-            <figure class="post-figure"><pre><code class="language-text">Two listeners
-    ↓
-Five concurrent steers
-    ↓
-Parallel read-only missions
-    ↓
-Isolated edits and a combined check
-    ↓
-ForgeQueue holds the wave
-    ↓
-Operator verifies recovered work
-</code></pre><figcaption>Weekend progression. Each step moved the acceptance boundary from messages toward a tested artifact.</figcaption></figure>
-            <p>An early read-only mission tested whether the runner could enforce dependencies. Two workers calculated separate products in parallel. A third waited for both before adding them, and a fresh verifier checked the sum. <a href="evidence/#monday">Mission 160</a></p>
-            <p>The runner then let workers make changes. In one disposable mission, it assigned two different files and accepted both into an isolated review branch after the combined changes passed a check. A second mission deliberately failed its check with exit code 9 and left no review branch. The coordinator could observe completion of a worker turn separately from acceptance of its changes. <a href="evidence/#monday">Missions 211 and 226</a></p>
-            <p>Before ForgeQueue, Swarm also commissioned a regression test for its own queue. An operator reviewed the test and ran the real suite. The system had begun to generate evidence its next version would have to satisfy. <a href="evidence/#queue-regression">Queue regression and campaign history</a></p>
-            <p>ForgeQueue tested whether a disposable Rust and SQLite job queue could retain its existing behavior through two rounds of new requirements. The initial campaign lost contact with a test author. The coordinator held the wave, including two usable sibling candidates. An operator staged those candidates on a separate branch, commissioned independent black-box tests and moved forward without replaying the unknown turn. A later workload run reconciled 10,000 synthetic jobs after restarting the disposable server. That result covers one lab workload. The interrupted wave records where the operator still had to intervene. <a href="evidence/#monday">ForgeQueue campaign and workload artifacts</a></p>
-            <p>OpenAI’s account of building with Codex describes a related shift toward giving agents evidence they can inspect and checks they can run. In this lab, the recurring question was which evidence survived a lost connection, a rejected candidate or an interrupted campaign.</p>
+            <figure class="post-figure"><pre class="mermaid">
+flowchart TD
+    A["Two listeners"] --> B["Five concurrent steers"]
+    B --> C["Parallel read-only missions"]
+    C -->|Boundary| D["Isolated edits and a combined check"]
+    D --> E["ForgeQueue holds the wave"]
+    E --> F["Operator verifies recovered work"]
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef blue fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
+    classDef purple fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef red fill:#7f1d1d,stroke:#ef4444,color:#e6eef8
+    classDef green fill:#14532d,stroke:#22c55e,color:#e6eef8
+    class A,B neutral
+    class C blue
+    class D,E purple
+    class F green
+            </pre><figcaption>Figure 3 — Weekend progression. The coordinator first checked replies, then checked whether it could accept changes into a review branch.</figcaption></figure>
+            <p>An early read-only mission tested whether the runner could enforce dependencies. Two workers calculated separate products in parallel. A third waited for both results before adding them. A fresh verifier checked the sum. <a href="evidence/#monday">Mission 160</a></p>
+            <figure class="post-figure"><pre class="mermaid">
+flowchart TD
+    A["Worker 1 edits file A"] --> C["Combined check"]
+    B["Worker 2 edits file B"] --> C
+    C -->|Pass| D["Create review branch"]
+    C -->|Exit 9| E["No branch created"]
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef blue fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
+    classDef purple fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef red fill:#7f1d1d,stroke:#ef4444,color:#e6eef8
+    classDef green fill:#14532d,stroke:#22c55e,color:#e6eef8
+    class A,B blue
+    class C purple
+    class D green
+    class E red
+            </pre><figcaption>Figure 4 — Isolated edits are judged together. Only a passing combined check produces a review branch; a deliberate failure at exit code 9 leaves none.</figcaption></figure>
+            <p>The runner then let workers edit files. In one disposable mission, it assigned two different files to separate workers. After the combined changes passed a check, the runner accepted both files into an isolated review branch.</p>
+            <p>A second mission deliberately failed its check with exit code 9. The runner left no review branch. The coordinator could now distinguish a completed worker turn from a change it could accept. <a href="evidence/#monday">Missions 211 and 226</a></p>
+            <p>Before ForgeQueue, Swarm also commissioned a regression test for its own queue. An operator reviewed the test and ran the real suite. Swarm had written a test that future versions of its own queue would have to pass. <a href="evidence/#queue-regression">Queue regression and campaign history</a></p>
+            <p>ForgeQueue tested whether a disposable Rust and SQLite job queue could preserve its existing behavior through two rounds of new requirements.</p>
+            <p>During the initial campaign, the coordinator lost contact with a test author. It held the entire wave, including two usable candidates from other workers. An operator staged those candidates on a separate branch and commissioned independent black-box tests. The campaign continued without replaying the turn whose outcome remained unknown.</p>
+            <p>In a separate workload run, the disposable server restarted and consumers finished all 10,000 synthetic jobs. The run reconciled the job records after the restart. That result covers one lab workload. Recovering the two candidates from the interrupted wave still required an operator. <a href="evidence/#monday">ForgeQueue campaign and workload artifacts</a></p>
+            <p>OpenAI’s account of building with Codex describes a related approach to giving agents evidence they can inspect and checks they can run. In this lab, the recurring question was which evidence remained available after a lost connection, a rejected candidate or an interrupted campaign.</p>
             <h2 id="practical-takeaways">Practical takeaways</h2>
             <ul>
-            <li>Capture intermediate replies and terminal outcomes before treating a steering discrepancy as a model failure.</li>
-            <li>Make the first implementation demo fail on purpose. Observe what a reviewer can see after a failed check.</li>
-            <li>Keep the held campaign record when work is recovered on a different branch. The recovery is part of the measured outcome.</li>
+            <li>Record intermediate replies and terminal outcomes before attributing a steering discrepancy to model failure.</li>
+            <li>Make the first implementation demo fail on purpose. Check what a reviewer can still see after the failure.</li>
+            <li>When an operator recovers work on a separate branch, keep the record of the held campaign. The recovery is part of the measured outcome.</li>
             </ul>
             <h2 id="scope-and-positioning">Scope and positioning</h2>
-            <p>This is an exploratory personal lab retrospective for engineers building their own runners. The reported missions span different tasks and tool settings. The evidence supports the observed transitions and operator interventions. Unattended reliability, general throughput and benefit from additional workers need controlled comparisons.</p>
+            <p>This exploratory retrospective describes a personal lab experiment for engineers building their own runners. The missions used different tasks and tool settings. The evidence documents how the coordinator handled each case and where an operator intervened. Assessing unattended reliability, general throughput or the benefit of additional workers requires controlled comparisons.</p>
             <p><strong>Research question.</strong> Across repeated disconnects on the same task set, how often could a coordinator recover independently verified sibling changes without duplicating an uncertain action or calling an operator?</p>
             <h2 id="sources">Sources</h2>
             <ul>
-            <li><a href="evidence/">Experiment evidence</a> has the steering measurements, mission outcomes, and queue tests.</li>
+            <li><a href="evidence/">Experiment evidence</a> records the steering measurements, mission outcomes and queue tests.</li>
             <li><a href="https://www.rfc-editor.org/rfc/rfc6455">WebSocket Protocol, RFC 6455</a> specifies the upgrade and transport protocol.</li>
-            <li><a href="https://openai.com/index/harness-engineering/">OpenAI’s harness engineering report</a> describes a related approach to making systems inspectable and checks runnable for coding agents.</li>
+            <li><a href="https://openai.com/index/harness-engineering/">OpenAI’s harness engineering report</a> describes a related approach to giving coding agents systems they can inspect and checks they can run.</li>
+            <li><a href="https://kafka.apache.org/44/design/design/">Kafka design: message delivery semantics</a> distinguishes at-most-once, at-least-once and exactly-once around ambiguous acknowledgements.</li>
+            <li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-apis/">Making retries safe with idempotent APIs</a> recommends a caller-supplied request identifier recorded atomically with the work.</li>
+            <li><a href="https://doi.org/10.1145/226643.226647">Chandra and Toueg (1996), Unreliable Failure Detectors for Reliable Distributed Systems</a> formalises failure detection as fallible in asynchronous systems.</li>
+            <li><a href="https://doi.org/10.1145/3149.214121">Fischer, Lynch and Paterson (1985), Impossibility of Distributed Consensus with One Faulty Process</a> shows that a crashed process is indistinguishable from a slow one.</li>
+            <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Schluntz and Zhang (2024), Building effective agents</a> catalogs the orchestrator-workers and evaluator-optimizer patterns used here.</li>
+            <li><a href="https://arxiv.org/abs/2503.13657">Cemri et al. (2025), Why Do Multi-Agent LLM Systems Fail?</a> builds a 14-mode failure taxonomy from 1,600+ annotated traces across seven multi-agent frameworks.</li>
+            <li><a href="https://arxiv.org/abs/2310.01798">Huang et al. (2023), Large Language Models Cannot Self-Correct Reasoning Yet</a> shows that intrinsic self-correction without external feedback does not reliably improve reasoning.</li>
+            <li><a href="https://arxiv.org/abs/2203.11171">Wang et al. (2022), Self-Consistency Improves Chain of Thought Reasoning in Language Models</a> samples multiple reasoning paths and selects the most consistent answer.</li>
             </ul>
           </div>
         </article>
@@ -317,6 +387,38 @@ Operator verifies recovered work
 
     <script src="/scripts/analytics-tracking.js"></script>
     <script src="/scripts/substack-cta.js"></script>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        maxTextWidth: 300,
+        themeCSS: '.label foreignObject { overflow: visible; }',
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+          wrappingWidth: 340,
+          nodeSpacing: 40,
+          rankSpacing: 45,
+          padding: 10,
+          diagramPadding: 8,
+        },
+        themeVariables: {
+          background: 'transparent',
+          primaryColor: '#1a1a2e',
+          primaryBorderColor: '#7c3aed',
+          primaryTextColor: '#e6eef8',
+          lineColor: '#94a3b8',
+          secondaryColor: '#16213e',
+          tertiaryColor: '#0b1220',
+          clusterBkg: 'transparent',
+          clusterBorder: '#334155',
+          edgeLabelBackground: '#0f1724',
+          nodeBorder: '#334155',
+          mainBkg: '#1a1a2e',
+        }
+      });
+    </script>
     <script>
       window.footerThoughts = [
         "I record the dispatch before I wait for a reply.",
