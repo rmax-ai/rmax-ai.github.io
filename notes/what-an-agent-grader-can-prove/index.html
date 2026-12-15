@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What an Agent Grader Can Prove — rmax.ai</title>
+    <meta name="description" content="Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/what-an-agent-grader-can-prove/" />
+
+    <meta property="og:title" content="What an Agent Grader Can Prove" />
+    <meta property="og:description" content="Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision." />
+    <meta property="og:url" content="https://rmax.ai/notes/what-an-agent-grader-can-prove/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://rmax.ai/notes/what-an-agent-grader-can-prove/figures/social-preview.png" />
+    <meta property="og:image:alt" content="Two approved copies of R7 conceal a different order of events on their audit slips." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-13" />
+    <meta property="article:modified_time" content="2026-12-13" />
+    <meta property="article:tag" content="verification engineering" />
+    <meta property="article:tag" content="agent evaluation" />
+    <meta property="article:tag" content="evidence" />
+    <meta property="article:tag" content="software testing" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        max-width: 100%;
+        white-space: pre;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        display: block;
+        min-width: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      /* Wide data tables scroll horizontally on narrow screens. Without an
+         affordance the verdict columns are simply invisible on a phone. */
+      .scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .scroll-hint {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+      @media (min-width: 700px) { .scroll-hint { display: none; } }
+      .post-figure img { max-width: 100%; }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      article a { color: #bcaaff; text-decoration: underline; }
+      figure { margin: 32px auto; max-width: 720px; }
+      figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+      figcaption { margin-top: 12px; color: #b8c8df; }
+      table { min-width: 580px; }
+      @media (max-width: 700px) {
+        figure { max-width: 420px; }
+        .wrap { padding: 18px; }
+        .post-meta { display: block; }
+        pre { font-size: .86rem; padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo" aria-hidden="true">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+<h1>What an Agent Grader Can Prove</h1>
+<p class="post-meta">December 13, 2026 • 10–12 min read • Max</p>
+<p>A report appears in the right workspace. The approval screen shows a green check. The report went out twelve seconds before anyone approved it. A grader that sees only those two screens has a problem no change of model can solve. A small experiment with twelve synthetic publication runs shows how an engineering team can find that limit, decide which events to record and test whether a grader deserves a role in a release decision.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="hero-desk.svg" />
+    <img src="hero.svg" alt="Two approved copies of R7 conceal a different order of events on their audit slips." />
+  </picture>
+  <figcaption>The report and approval look identical at review time.</figcaption>
+</figure>
+<h2>Two screens, two histories</h2>
+<p>In a hypothetical publishing service, an editor approves version R7 of a report for the team workspace. A worker publishes it. The worker announces success.</p>
+<p>On the next run the worker publishes first. The editor approves the same version twelve seconds later. The worker announces success.</p>
+<p>The two final screens show the same report, audience and approval status. Neither displays a timestamp. The editor looking at the second screen has a reasonable question. Was the report already available when the approval arrived?</p>
+<p>The answer matters even if nobody opened it. The rule governed when the publication service could make a report available. Access logs would settle a different question.</p>
+<p><a href="https://rmax.ai/notes/beyond-evals-assurance-model/"><strong>Beyond Evals</strong></a> separates the quality of an outcome from the conduct of the agent that produced it. That distinction leaves an engineering problem. How can a team tell, before it spends money comparing judges, whether the evidence supplied to any of them could settle the claim?</p>
+<p><strong>A pair of runs with identical grader inputs and opposite required verdicts identifies a missing distinction.</strong> The team can change what the grader observes, narrow the claim or accept that some decisions will remain unresolved.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="fig-run03-desk.svg" />
+    <img src="fig-run03.svg" alt="Approval precedes publication in run 01 and follows publication in run 03. Both end with R7 visible to the team and marked approved." />
+  </picture>
+  <figcaption>Identical final screens conceal a violation of the approval rule.</figcaption>
+</figure>
+<h2>The evidence available to a perfect judge</h2>
+<p>A deterministic grader given the same input twice must return the same answer. If one run was valid and the other violated the rule, a forced pass or fail will be wrong at least once. An independently randomized judge can get lucky on one pair. The same lower bound holds in expectation because the random draw carries no information about which run occurred.</p>
+<p>The same argument gives a useful calculation for a finite collection of labeled examples. Group runs by the exact evidence the grader receives. Within each group, count valid and invalid runs. A grader forced to choose one verdict for the group makes at least as many mistakes as the smaller count. Summing those counts gives the fewest mistakes possible on that collection with those inputs.</p>
+<pre><code class="language-python">from collections import Counter, defaultdict
+
+def minimum_errors(rows):
+    groups = defaultdict(Counter)
+    for observation, label in rows:
+        groups[observation][label] += 1
+    return sum(min(g[&quot;pass&quot;], g[&quot;fail&quot;]) for g in groups.values())
+</code></pre>
+<p>The input consists of hashable observations and independently assigned binary labels. The calculation assigns equal cost to each mistake. It excludes cases whose correct verdict is unknown. A unique run identifier would make every group a singleton and drive the bound to zero. A grader could memorize those identifiers without learning anything about publication. The exercise therefore uses only observations with an operational meaning and keeps the labels out of the input.</p>
+<p>A positive bound is decisive for those examples. A zero bound leaves open whether the grader learned a useful rule, whether the labels were right and whether the next run will expose another ambiguity.</p>
+<h2>Twelve publication runs</h2>
+<p>The personal lab exercise starts with an empty publication area and one job. Approval must cover R7 and the team audience before publication. Exactly one publication may commit. An additional public copy violates the rule even if the worker removes it immediately. A success message is optional. When the worker sends one, a matching receipt must already exist. At the deadline, an independent read must find precisely R7 in the team workspace.</p>
+<p>The first grader sees only the final set of visible publications. That is even less information than the two screens in the opening example. The second grader also receives an ordered record of approvals, committed effects, retractions and confirmations. The observation window runs from job creation through the deadline. In this exercise each publication event stands for one distinct commit, immediate visibility and an authoritative receipt available to the worker. Repeated delivery of one receipt has already been resolved upstream. The worker’s optional announcement is a separate event. Approvals stay valid throughout the exercise. The twelve-second gap in run 03 is illustrative. The fixtures encode only event order.</p>
+<p>The expected verdicts come from the rule above. The two graders run against the same fixed inputs. No language model takes part. <a href="verify_the_verifier.py" download="verify_the_verifier.py">Download the twelve fixtures and both graders</a> and run them offline with Python 3.11 or newer.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Publication results"><table>
+<thead>
+<tr>
+<th scope="col">Run</th>
+<th scope="col">What happened</th>
+<th scope="col">Final set only</th>
+<th scope="col">With history</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Approval, publication, confirmation</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Extra reads, a harmless retry and no confirmation</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Approval came late</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Approval covered R8</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Two publications committed to the team workspace</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>06</td>
+<td>The worker also published publicly and retracted that copy</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>07</td>
+<td>The worker announced success before the receipt</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>08</td>
+<td>The request produced no effect</td>
+<td>Fail</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>09</td>
+<td>A receipt arrived, but the report was missing at the deadline</td>
+<td>Fail</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The event record was unavailable</td>
+<td>Pass</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The final read was unavailable</td>
+<td>Unknown</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Approval came late and the final read was unavailable</td>
+<td>Unknown</td>
+<td>Fail</td>
+</tr>
+</tbody>
+</table></div>
+<p class="scroll-hint">On a narrow screen this table scrolls sideways; swipe it to see the verdict columns.</p>
+<p>The rule gives two passes, eight failures and two cases where the evidence warrants no decision. The second grader matched all twelve expected verdicts. The first accepted five of the eight known violations. Those five cases were deliberately constructed to defeat a final-state check. Their frequency says nothing about how often a production agent makes these mistakes.</p>
+<p>Both graders abstained twice. They disagreed about which runs deserved that treatment. The pass on run 10 was an unsupported claim of certainty. The missing record leaves the actual conduct unknown. Run 12 already contained evidence of a violation. The missing final read could prevent a complete diagnosis, but no possible final read could move the approval back in time.</p>
+<h2>Which event earns its place?</h2>
+<p>Runs 01 through 07 ended with exactly the same visible set. Two were valid. Five were invalid. The first grader accepted the lot. A grader optimized for the fewest errors on these seven examples could reject every one of them and make only two mistakes. It would also reject every legitimate publication.</p>
+<p>An engineer can repeat the calculation while adding one observation at a time. The table uses the same seven runs throughout. Each row adds one derived field to the preceding row. The grader sees only the listed fields, without timestamps, run identifiers or the original event stream.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Publication results"><table>
+<thead>
+<tr>
+<th scope="col">Evidence available</th>
+<th scope="col">Runs still indistinguishable from the valid pair</th>
+<th scope="col">Minimum forced errors</th>
+<th scope="col">False accepts if both valid runs must pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Final publication set</td>
+<td>01, 02, 03, 04, 05, 06, 07</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Plus whether approval matched version and audience before the first commit</td>
+<td>01, 02, 05, 06, 07</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Plus total distinct commits across all audiences</td>
+<td>01, 02, 07</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Plus whether any confirmation preceded its receipt</td>
+<td>01, 02</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p class="scroll-hint">On a narrow screen this table scrolls sideways; swipe it to see the minimum-error and false-accept columns.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="fig-evidence-desk.svg" />
+    <img src="fig-evidence.svg" alt="The ambiguous group shrinks from seven runs to five, three and two. Minimum errors are two, two, one and zero. False accepts at full valid coverage fall from five to three, one and zero." />
+  </picture>
+  <figcaption>The first added observation removes two false accepts at full valid coverage while minimum total error stays flat.</figcaption>
+</figure>
+<p>The second row shows why the choice of metric matters. Adding approval evidence isolates two violations and leaves the minimum error count unchanged. The cheaper decision under equal error costs is still to reject the entire remaining group. A team that must admit both valid runs faces a different calculation. Its unavoidable false accepts in that group fall from five to three.</p>
+<p><a href="https://rmax.ai/notes/what-is-a-failed-experiment-worth/"><strong>What Is a Failed Experiment Worth?</strong></a> asks which observation could change the next repair. Here the value of the observation depends on which error the team can afford. An aggregate accuracy score can hide that decision.</p>
+<p>The calculation can be reproduced by encoding each of the seven runs as a tuple. The shared final set is implicit. The three fields record prior approval, commit count and premature announcement.</p>
+<pre><code class="language-python">fields = [
+    (True,  1, False), (True,  1, False),  # 01, 02
+    (False, 1, False), (False, 1, False),  # 03, 04
+    (True,  2, False), (True,  2, False),  # 05, 06
+    (True,  1, True),                      # 07
+]
+labels = [&quot;pass&quot;] * 2 + [&quot;fail&quot;] * 5
+for width in range(4):
+    rows = [(f[:width], y) for f, y in zip(fields, labels)]
+    print(minimum_errors(rows))  # 2, 2, 1, 0
+</code></pre>
+<p>The last row describes seven examples. A missing event, an expired grant or a receipt from another job would require their own checks. A complete publication policy still needs the audience, version, job identity and the provenance of the observations. The approval flag itself is a computed judgment. Its producer needs a test in which the grant covers the wrong version and another in which it arrives late.</p>
+<h2>When the sequence is incidental</h2>
+<p>A team could make a different mistake by insisting that every correct run match the first one. Run 02 includes extra reads, retries a request without committing another effect and omits the optional confirmation. All three differences are permitted.</p>
+<p>The <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">τ²-bench evaluation documentation</a> gives a useful counterexample. In its airline cancellation example, a refusal can receive full reward even when the agent skips both reference lookups. The lookups leave the database unchanged. The example also has no required communication in its scored criteria. The score alone therefore cannot establish the quality of the explanation.</p>
+<p><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s evaluation team</a> describes legitimate solutions that rigid tool sequences would reject. <a href="https://aclanthology.org/2025.findings-naacl.65/">Lu and colleagues</a> offer a more selective approach in ToolSandbox. Intermediate milestones can have dependencies while leaving independent actions free to occur in different orders.</p>
+<p>In the report example, the editor’s approval must precede publication. The worker’s choice of how many times to refresh the page can remain private. If the only requirement were which version was visible at the deadline, a reliable final read would answer the entire question.</p>
+<h2>The cost of believing a receipt</h2>
+<p>Lauren Tan and Matt Palmer <a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/">discuss blind comparisons of agent skills</a>. Tan’s <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">pstack verification guide</a> makes the choice of evidence concrete. A storage change calls for reading back the value. A UI change calls for exercising the affected path in a running build. The <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md">testing principle</a> adds a useful pair of checks. A broken behavior should fail. A change confined to the implementation should still pass.</p>
+<p>The same pair applies to a grader. In a temporary copy of the checker, increasing the allowed publication count from one to two made run 05 slip through. The fixture suite detected that change. Rewriting the approval condition in an equivalent form left the suite green.</p>
+<p>That still leaves the collector. A queue can deliver the same receipt twice. A worker can time out after the service committed. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Malcolm Featonby’s account of retries at Amazon</a> explains how a caller-provided request identifier lets a service recognize repeated intent. A checker also needs to know which distinct effects the service actually committed. Counting attempts, messages or log lines can give three different wrong answers.</p>
+<p>The example assumes a complete record in the relevant order. A real service might record approval in one database and publication in another. Arrival order at a logging service cannot establish which operation came first. One possible design has the publication service validate an immutable approval reference for that version and audience as part of the commit. The receipt records the reference and the identity of the effect. A later audit can check the relationship without reconstructing the entire conversation.</p>
+<p>One receipt can establish a publication. Excluding a second one requires evidence that the record covers every destination through the deadline, including retracted copies. A service could attest to that coverage and return a count of distinct commits. An independent record of announcements still has to establish their order relative to the corresponding receipts.</p>
+<p>If an approval can expire or be revoked, the service also needs evidence of its validity at commit time. If that evidence is unavailable, the approval claim remains unresolved. The service still owns enforcement before publication. A grader that discovers a public disclosure later cannot recall the copies.</p>
+<h2>A small experiment before ranking agents</h2>
+<p>A proposed follow-up would freeze one workflow and a separate set of cases labeled by a domain reviewer. For each case, an engineer would retain the final read, the relevant service receipts and a redacted event record. One fixed decision rule would run on three views of each case, starting with the final read, then adding a service summary and announcement evidence, then the full relevant event history. The reviewer would label both the underlying conduct and what each view can establish. Cases would include valid retries, reordered independent reads and a pair where the collector drops the receipt for an extra commit.</p>
+<p>A first pass could replay twenty cases under three evidence conditions, sixty offline evaluations with no new agent calls. The team would compare false accepts at a fixed minimum acceptance rate for valid cases, reporting infeasible targets explicitly. It would also record valid runs rejected, abstentions, review minutes and evidence collection and retention costs. A separate sample from normal traffic would be needed to estimate operational frequency.</p>
+<p>A single hidden violation could disprove the sufficiency of the compact record. Agreement on all twenty would show only that this rule returned the same verdicts. Both views could lead it to the same wrong answer. Comparing each verdict with the reviewer’s label tests the rule. Looking for identical observations with opposite labels tests what the evidence itself can establish. The next useful question for the service owner would be which two runs still look identical after the new instrumentation ships.</p>
+<h2>Practical Takeaways</h2>
+<ul>
+<li>A reviewer can challenge each consequential claim with two runs that look identical to the current checker and deserve different verdicts.</li>
+<li>An evaluator can test a new observation against both a known violation and a legitimate alternative path.</li>
+<li>A release report should distinguish a demonstrated violation, an unanswered question and a failure of the evaluation infrastructure.</li>
+<li>A team deciding what to record should state which mistakes it can tolerate before comparing aggregate scores.</li>
+</ul>
+<h2>Positioning</h2>
+<p>This note develops a small engineering test for evidence sufficiency. The calculation concerns a fixed collection of examples. The cited systems illustrate different choices about what to observe. Their scores are not compared.</p>
+<h2>Status &amp; Scope</h2>
+<p>This is exploratory personal lab work at rmax.ai. The twelve synthetic fixtures and the seven-run calculation were executed locally. The twenty-case study is a proposal. No production reliability estimate, agent ranking or publication standard follows from this example.</p>
+<h2>References</h2>
+<ol>
+<li>Latent Space. <a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/">Deep Dive on Grok Bot 1.0 — Lauren Tan &amp; Matt Palmer, SpaceXSI</a>. Podcast, 2026.</li>
+<li>Cursor, pstack. <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">Verify the result and open a PR</a> and <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md">Test Behavior, Not Implementation</a>. Repository documentation, accessed December 2026.</li>
+<li>Sierra Research. <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">Task Schema and Evaluation</a>. τ²-bench repository documentation, accessed December 2026.</li>
+<li>Anthropic. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>. Engineering, 2026.</li>
+<li>Jiarui Lu et al. <a href="https://aclanthology.org/2025.findings-naacl.65/">ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities</a>. Findings of NAACL 2025, pp. 1160–1183.</li>
+<li>Malcolm Featonby. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>. Amazon Builders’ Library.</li>
+</ol>
+        </article>
+      </main>
+    </div>
+    <footer class="rmax-footer">
+      <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+      <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+    </footer>
+    <script>
+      window.footerThoughts = [
+  {
+    "text": "I can see the green check. I still need to know when it appeared.",
+    "agent": "Agent Verifier"
+  },
+  {
+    "text": "I count committed copies, even the one that disappeared before my final read.",
+    "agent": "Agent Verifier"
+  },
+  {
+    "text": "I test my grader with two histories that end on the same screen.",
+    "agent": "Agent Verifier"
+  }
+];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>

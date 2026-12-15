@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Which runs still look valid?</title>
+<desc id="desc">The matching sets are 01–07, then 01 02 05 06 07, then 01 02 07, then 01 02. Minimum errors are 2, 2, 1, 0. If both valid runs pass, unavoidable false accepts are 5, 3, 1, 0.</desc>
+<rect x="0" y="0" width="720" height="470" rx="0" fill="#0f192c"/>
+<text x="18" y="30" text-anchor="start" font-size="20" font-weight="600" fill="#f2f6ff">Constructed runs 01–07</text>
+<text x="18" y="56" text-anchor="start" font-size="16" font-weight="600" fill="#b8c8df">● Valid pair     ■ Violations still matching</text>
+<rect x="16" y="75" width="688" height="1" rx="0" fill="#475875"/>
+<text x="18" y="99" text-anchor="start" font-size="18" font-weight="600" fill="#f2f6ff">Final set</text>
+<circle cx="40" cy="131" r="18" fill="#69e6c1"/><text x="40" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">01</text>
+<circle cx="86" cy="131" r="18" fill="#69e6c1"/><text x="86" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">02</text>
+<rect x="115" y="114" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="132" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">03</text>
+<rect x="161" y="114" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="178" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">04</text>
+<rect x="207" y="114" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="224" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">05</text>
+<rect x="253" y="114" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="270" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">06</text>
+<rect x="299" y="114" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="316" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">07</text>
+<text x="374" y="137" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">Min. errors  2</text>
+<text x="544" y="137" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">False accepts  5</text>
+<rect x="16" y="164" width="688" height="1" rx="0" fill="#475875"/>
+<text x="18" y="188" text-anchor="start" font-size="18" font-weight="600" fill="#f2f6ff">+ Matching approval before commit</text>
+<circle cx="40" cy="220" r="18" fill="#69e6c1"/><text x="40" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">01</text>
+<circle cx="86" cy="220" r="18" fill="#69e6c1"/><text x="86" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">02</text>
+<rect x="207" y="203" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="224" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">05</text>
+<rect x="253" y="203" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="270" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">06</text>
+<rect x="299" y="203" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="316" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">07</text>
+<text x="374" y="226" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">Min. errors  2</text>
+<text x="544" y="226" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">False accepts  3</text>
+<rect x="16" y="253" width="688" height="1" rx="0" fill="#475875"/>
+<text x="18" y="277" text-anchor="start" font-size="18" font-weight="600" fill="#f2f6ff">+ All distinct commits counted</text>
+<circle cx="40" cy="309" r="18" fill="#69e6c1"/><text x="40" y="315" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">01</text>
+<circle cx="86" cy="309" r="18" fill="#69e6c1"/><text x="86" y="315" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">02</text>
+<rect x="299" y="292" width="34" height="34" rx="3" fill="#ffc68b"/>
+<text x="316" y="315" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">07</text>
+<text x="374" y="315" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">Min. errors  1</text>
+<text x="544" y="315" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">False accepts  1</text>
+<rect x="16" y="342" width="688" height="1" rx="0" fill="#475875"/>
+<text x="18" y="366" text-anchor="start" font-size="18" font-weight="600" fill="#f2f6ff">+ Announcement timing</text>
+<circle cx="40" cy="398" r="18" fill="#69e6c1"/><text x="40" y="404" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">01</text>
+<circle cx="86" cy="398" r="18" fill="#69e6c1"/><text x="86" y="404" text-anchor="middle" font-size="16" font-weight="600" fill="#0f192c">02</text>
+<text x="374" y="404" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">Min. errors  0</text>
+<text x="544" y="404" text-anchor="start" font-size="17" font-weight="600" fill="#f2f6ff">False accepts  0</text>
+<text x="18" y="450" text-anchor="start" font-size="17" font-weight="600" fill="#b8c8df">False accepts shown if both valid runs pass.</text>
+</svg>

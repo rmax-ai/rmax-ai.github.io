@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Two approved reports, opposite audit trails</title>
+<desc id="desc">Both cards show R7 and a green check. One slip reads Approve then Publish. The other reads Publish then Approve.</desc>
+<rect x="0" y="0" width="1200" height="630" rx="0" fill="#0f192c"/>
+<text x="600" y="95" text-anchor="middle" font-size="28" font-weight="600" fill="#69e6c1">rmax.ai</text>
+<text x="600" y="178" text-anchor="middle" font-size="54" font-weight="600" fill="#f2f6ff">What an Agent Grader Can Prove</text>
+<g transform="translate(292 250)">
+<rect x="6" y="7" width="300" height="116" rx="13" fill="#081229"/>
+<path d="M28 90H272L287 143H43Z" fill="#92a9c5" stroke="none" stroke-width="1"/>
+<path d="M43 143H287L272 195H28Z" fill="#b9f4e1" stroke="none" stroke-width="1"/>
+<path d="M28 195H272L286 215H42Z" fill="#67bfa9" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="300" height="116" rx="13" fill="#ffffff"/>
+<text x="26" y="56" text-anchor="start" font-size="36" font-weight="700" fill="#14223b">R7</text>
+<rect x="26" y="74" width="164" height="7" rx="8" fill="#9bacc6"/>
+<rect x="26" y="89" width="116" height="6" rx="8" fill="#cfdaea"/>
+<circle cx="248" cy="58" r="29" fill="#087356"/><path d="M233 58l10 10 20-22" fill="none" stroke="white" stroke-width="6"/>
+<text x="158" y="176" text-anchor="middle" font-size="20" font-weight="600" fill="#14223b">Approve  →  Publish</text>
+</g>
+<g transform="translate(608 250)">
+<rect x="6" y="7" width="300" height="116" rx="13" fill="#081229"/>
+<path d="M28 90H272L287 143H43Z" fill="#92a9c5" stroke="none" stroke-width="1"/>
+<path d="M43 143H287L272 195H28Z" fill="#ffdab6" stroke="none" stroke-width="1"/>
+<path d="M28 195H272L286 215H42Z" fill="#dda878" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="300" height="116" rx="13" fill="#ffffff"/>
+<text x="26" y="56" text-anchor="start" font-size="36" font-weight="700" fill="#14223b">R7</text>
+<rect x="26" y="74" width="164" height="7" rx="8" fill="#9bacc6"/>
+<rect x="26" y="89" width="116" height="6" rx="8" fill="#cfdaea"/>
+<circle cx="248" cy="58" r="29" fill="#087356"/><path d="M233 58l10 10 20-22" fill="none" stroke="white" stroke-width="6"/>
+<text x="158" y="176" text-anchor="middle" font-size="20" font-weight="600" fill="#14223b">Publish  →  Approve</text>
+</g>
+</svg>

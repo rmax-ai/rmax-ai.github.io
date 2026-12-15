@@ -37,6 +37,8 @@ When sources change, which claims, decisions and downstream conclusions require 
 
 ### [Building a Codex Swarm in a Weekend: What Broke](/notes/codex-swarm-weekend/)
 *December 14, 2026* — Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work.
+### [What an Agent Grader Can Prove](/notes/what-an-agent-grader-can-prove/)
+*December 13, 2026* — Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision.
 
 ### [What Is a Failed Experiment Worth?](/notes/what-is-a-failed-experiment-worth/)
 *December 12, 2026* — A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next.
