@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">A counterexample travels with the change</title><desc id="d">An escaped defect reopens the claim and becomes a protected regression case.</desc>
+<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
+<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    04     •     CONCEPTUAL</text>
+<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">A counterexample travels with the change</text>
+<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
+<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">An escaped defect reopens the claim and becomes a protected regression case.</text>
+<rect x="40" y="138" width="270" height="100" rx="7" fill="#132e43"/>
+<text x="58" y="177" font-size="23" fill="white" font-weight="700" text-anchor="start">1  Define</text>
+<text x="58" y="213" font-size="20" fill="white" font-weight="500" text-anchor="start">Policy owner</text>
+<rect x="342" y="138" width="270" height="100" rx="7" fill="#006b65"/>
+<text x="360" y="177" font-size="23" fill="white" font-weight="700" text-anchor="start">2  Disprove</text>
+<text x="360" y="213" font-size="20" fill="white" font-weight="500" text-anchor="start">Old build fails</text>
+<rect x="644" y="138" width="270" height="100" rx="7" fill="#006b65"/>
+<text x="662" y="177" font-size="23" fill="white" font-weight="700" text-anchor="start">3  Implement</text>
+<text x="662" y="213" font-size="20" fill="white" font-weight="500" text-anchor="start">Isolated worker</text>
+<rect x="644" y="288" width="270" height="100" rx="7" fill="#132e43"/>
+<text x="662" y="327" font-size="23" fill="white" font-weight="700" text-anchor="start">4  Challenge</text>
+<text x="662" y="363" font-size="20" fill="white" font-weight="500" text-anchor="start">Hidden cases</text>
+<rect x="342" y="288" width="270" height="100" rx="7" fill="#006b65"/>
+<text x="360" y="327" font-size="23" fill="white" font-weight="700" text-anchor="start">5  Integrate</text>
+<text x="360" y="363" font-size="20" fill="white" font-weight="500" text-anchor="start">Combined build</text>
+<rect x="40" y="288" width="270" height="100" rx="7" fill="#132e43"/>
+<text x="58" y="327" font-size="23" fill="white" font-weight="700" text-anchor="start">6  Observe</text>
+<text x="58" y="363" font-size="20" fill="white" font-weight="500" text-anchor="start">Limited rollout</text>
+<text x="326" y="195" font-size="27" fill="#132e43" font-weight="700" text-anchor="middle">→</text>
+<text x="326" y="347" font-size="27" fill="#132e43" font-weight="700" text-anchor="middle">←</text>
+<text x="628" y="195" font-size="27" fill="#132e43" font-weight="700" text-anchor="middle">→</text>
+<text x="628" y="347" font-size="27" fill="#132e43" font-weight="700" text-anchor="middle">←</text>
+<text x="775" y="273" font-size="31" fill="#132e43" font-weight="700" text-anchor="middle">↓</text>
+<text x="175" y="273" font-size="31" fill="#ad431d" font-weight="700" text-anchor="middle">↑</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">Where does the next attempt wait?</title><desc id="d">The highlighted stage limits flow in each scenario. Actual queues require measurement.</desc>
+<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
+<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    02     •     CONCEPTUAL</text>
+<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">Where does the next attempt wait?</text>
+<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
+<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">The highlighted stage limits flow in each scenario. Actual queues require measurement.</text>
+<text x="414" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="middle">Generate</text>
+<text x="609" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="middle">Assess</text>
+<text x="804" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="middle">Integrate</text>
+<text x="40" y="218" font-size="21" fill="#132e43" font-weight="700" text-anchor="start">Limited coding time</text>
+<rect x="329" y="184" width="170" height="53" rx="7" fill="#ad431d"/>
+<text x="414" y="218" font-size="21" fill="white" font-weight="700" text-anchor="middle">Constraint</text>
+<rect x="524" y="184" width="170" height="53" rx="7" fill="#deede9"/>
+<text x="609" y="218" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
+<rect x="719" y="184" width="170" height="53" rx="7" fill="#deede9"/>
+<text x="804" y="218" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
+<text x="40" y="297" font-size="21" fill="#132e43" font-weight="700" text-anchor="start">More generators</text>
+<rect x="329" y="263" width="170" height="53" rx="7" fill="#deede9"/>
+<text x="414" y="297" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
+<rect x="524" y="263" width="170" height="53" rx="7" fill="#ad431d"/>
+<text x="609" y="297" font-size="21" fill="white" font-weight="700" text-anchor="middle">Constraint</text>
+<rect x="719" y="263" width="170" height="53" rx="7" fill="#deede9"/>
+<text x="804" y="297" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
+<text x="40" y="376" font-size="21" fill="#132e43" font-weight="700" text-anchor="start">Reusable checks</text>
+<rect x="329" y="342" width="170" height="53" rx="7" fill="#deede9"/>
+<text x="414" y="376" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
+<rect x="524" y="342" width="170" height="53" rx="7" fill="#deede9"/>
+<text x="609" y="376" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
+<rect x="719" y="342" width="170" height="53" rx="7" fill="#ad431d"/>
+<text x="804" y="376" font-size="21" fill="white" font-weight="700" text-anchor="middle">Constraint</text>
+</svg>

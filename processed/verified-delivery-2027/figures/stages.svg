@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">What does the engineer delegate?</title><desc id="d">One organization can use all four arrangements for different kinds of work.</desc>
+<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
+<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    01     •     CONCEPTUAL</text>
+<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">What does the engineer delegate?</text>
+<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
+<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">One organization can use all four arrangements for different kinds of work.</text>
+<rect x="40" y="125" width="212" height="52" rx="7" fill="#132e43"/>
+<text x="55" y="160" font-size="23" fill="white" font-weight="700" text-anchor="start">Traditional</text>
+<text x="282" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Manual edit</text>
+<text x="545" y="160" font-size="22" fill="#435d70" font-weight="500" text-anchor="start">Developer runs tools</text>
+<rect x="40" y="197" width="212" height="52" rx="7" fill="#132e43"/>
+<text x="55" y="232" font-size="23" fill="white" font-weight="700" text-anchor="start">Assisted</text>
+<text x="282" y="232" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Code fragment</text>
+<text x="545" y="232" font-size="22" fill="#435d70" font-weight="500" text-anchor="start">Developer steers each edit</text>
+<rect x="40" y="269" width="212" height="52" rx="7" fill="#132e43"/>
+<text x="55" y="304" font-size="23" fill="white" font-weight="700" text-anchor="start">Agentic</text>
+<text x="282" y="304" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Bounded task</text>
+<text x="545" y="304" font-size="22" fill="#435d70" font-weight="500" text-anchor="start">Agent returns a candidate</text>
+<rect x="40" y="341" width="212" height="52" rx="7" fill="#006b65"/>
+<text x="55" y="376" font-size="23" fill="white" font-weight="700" text-anchor="start">AI-native</text>
+<text x="282" y="376" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Concurrent tasks</text>
+<text x="545" y="376" font-size="22" fill="#435d70" font-weight="500" text-anchor="start">Shared rules govern release</text>
+</svg>

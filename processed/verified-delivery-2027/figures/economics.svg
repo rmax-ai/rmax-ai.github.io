@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">When does a faster screen pay?</title><desc id="d">Break-even excludes any change in operating costs. All amounts are illustrative.</desc>
+<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
+<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    06     •     HYPOTHETICAL</text>
+<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">When does a faster screen pay?</text>
+<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
+<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">Break-even excludes any change in operating costs. All amounts are illustrative.</text>
+<rect x="40" y="136" width="880" height="72" rx="7" fill="#deede9"/>
+<text x="60" y="179" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Extra correct outcomes</text>
+<text x="435" y="179" font-size="22" fill="#132e43" font-weight="500" text-anchor="start">45.6 × $100</text>
+<text x="890" y="179" font-size="26" fill="#006b65" font-weight="700" text-anchor="end">+$4,560</text>
+<rect x="40" y="232" width="880" height="72" rx="7" fill="#f8e6db"/>
+<text x="60" y="275" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Extra escapes</text>
+<text x="435" y="275" font-size="22" fill="#132e43" font-weight="500" text-anchor="start">6 × $760</text>
+<text x="890" y="275" font-size="26" fill="#ad431d" font-weight="700" text-anchor="end">−$4,560</text>
+<rect x="40" y="328" width="880" height="72" rx="7" fill="#132e43"/>
+<text x="60" y="371" font-size="22" fill="white" font-weight="700" text-anchor="start">Daily net gain</text>
+<text x="435" y="371" font-size="22" fill="white" font-weight="500" text-anchor="start">At break-even</text>
+<text x="890" y="371" font-size="26" fill="white" font-weight="700" text-anchor="end">$0</text>
+</svg>
