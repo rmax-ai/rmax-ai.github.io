@@ -1,7 +1,7 @@
 ---
 title: "The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness"
 slug: ai-native-software-engineering-2027
-description: "When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and seven tests for 2027."
+description: "When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027."
 author: Max
 site: rmax.ai
 section: notes
@@ -191,19 +191,29 @@ The longer-term question is what happens when another engineer inherits the code
 
 Finally, observed congestion may come from a hiring surge, a migration, larger batches or simply more worthwhile projects entering the queue. An organization that funds previously uneconomic experiments can rationally accept more abandoned work. Compare like tasks, record changes in demand and ask whether adding verification capacity actually improves outcomes. If it does little, look upstream at product decisions and downstream at deployment and adoption.
 
-## 11. Seven falsifiable predictions for 2027
+## 11. Three industry predictions for 2027
 
-These are proposed tests for participating teams, with thresholds chosen in advance as practical decision rules. They make no estimate of industry prevalence. Compare the first and fourth quarters of 2027 within services and fixed risk classes unless a paired trial is specified. Record model versions, staffing, demand and concurrent migrations. Use a 30-day observation window, closing December cohorts in January 2028.
+If the economics of verified delivery holds, the next phase of AI adoption will change what development platforms sell, what engineering teams own and how organizations measure progress. Three industry predictions follow.
 
-1. **Review pressure will concentrate in work without a reference.** Where ready attempts per engineer grow at least 50 percent and reviewer hours stay within 10 percent, median assessment wait will rise at least 20 percent more in policy changes than in replayable migrations, measured as a ratio of growth factors. Report zero baselines separately. Similar growth would weaken the distinction.
-2. **Reusable comparisons will increase delivery.** In a randomized rollout for compatible migrations, replay will raise observed verified outcomes per reviewer hour by at least 20 percent relative to the no-replay arm, with escapes per independently audited release up by no more than one percentage point. A smaller gain or worse safety result defeats the investment case at that threshold.
-3. **Some constraints will move to integration.** Among teams halving active review minutes per comparable attempt with unchanged integration capacity, more than half will see median integration wait exceed median review wait by Q4 where review previously took longer. A share of half or less would favor persistent review constraints or spare downstream capacity.
-4. **Independent examples will catch shared mistakes.** At matched review time, protected cases written from policy before generation will reduce false acceptance on seeded policy defects by at least a quarter relative to tests derived from the proposed patch, with false rejection rising at most two percentage points. Missing either target calls for redesign.
-5. **A fixed judge will drift.** Across paired generator upgrades on the same hidden tasks, at least one third will shift a frozen judge's false acceptance rate by five percentage points or more against independent adjudication. Fewer shifts would support a longer recalibration interval.
-6. **Limiting concurrent work will shorten the tail.** In overloaded queues, alternating capped and uncapped periods with backlog cleared between them will cut the 90th percentile time from request to observed delivery by at least 15 percent under the cap, with at most a 5 percent verified delivery throughput loss. Missing either target fails the test.
-7. **Exposure controls will outperform immediate rollout.** In matched fault drills, a staged rollout with automatic stop conditions will halve median affected requests versus immediate rollout with the same rollback mechanism, adding at most 10 percent to clean deployment time. Failure on either measure warrants a different rollout policy.
+### 1. AI coding platforms will compete on verified delivery
 
-Report uncertainty by service. A confidence interval spanning the decision boundary leaves a test unresolved. A missing comparison group or too few failures to estimate error rates is a gap in evidence. It earns no credit for a forecast.
+Generating another plausible implementation will become a less durable competitive advantage than establishing which implementation belongs in production. Expect coding platforms to compete on isolated execution environments, independently specified checks, reproducible evidence, risk-based review and controlled release. The product will increasingly be the machinery that takes a requirement to an acceptable release, rather than the interface that produces a patch.
+
+By the end of 2027, expect at least three competing commercial AI development platforms to introduce or materially expand integrated verification and evidence-based acceptance capabilities, beyond conversational code review. If their principal advances remain concentrated in generation quality and task autonomy, this forecast will have overestimated the maturity of the verification market.
+
+### 2. Verification Engineering will emerge as a distinct engineering responsibility
+
+As agents produce more candidates, some organizations will assign explicit ownership to the systems that establish whether those candidates are acceptable. That work will span test oracles, contract suites, traffic replay, evaluator calibration, adversarial checks and release policy. It will draw on software testing, security, reliability and platform engineering, without necessarily creating a new department or job title.
+
+Expect public engineering accounts in 2027 to describe dedicated ownership of verification infrastructure and its effectiveness, including independently measured error rates or the cost of assessing changes. If conventional code review and existing CI remain sufficient for teams materially expanding agent autonomy, the case for a distinct responsibility will be weaker.
+
+### 3. Engineering productivity will be measured increasingly in delivered outcomes, not generated output
+
+An organization can double the number of proposed changes without delivering another useful result. As that gap becomes visible, early adopters will shift attention from AI-generated code, pull request counts and agent activity toward the cost, speed and reliability of delivering an intended outcome. Human review time, rejected attempts, escaped defects and downstream integration will become part of the economic account.
+
+Expect engineering organizations to publish evaluations of agent adoption that track distinct delivered outcomes alongside verification effort and production quality, rather than treating generation volume as a proxy for value. If increased generation alone consistently produces proportional gains in useful delivery without added assessment costs or downstream losses, the proposed shift in measurement will be less urgent.
+
+These are directional forecasts, not estimates of industry-wide adoption. They concern changes observable in products, organizational responsibilities and published engineering measurements by the end of 2027. Evidence from a few early adopters would establish emergence, not prevalence; the absence of public evidence would leave some predictions unresolved. The underlying mechanisms still require controlled experiments.
 
 ## 12. The next frontier of verified delivery
 
@@ -228,4 +238,4 @@ This note develops a hypothesis about where verification capacity limits softwar
 
 ## Status & Scope
 
-This is exploratory personal lab work at rmax.ai using evidence available through December 16, 2026. The export service and production model are hypothetical. The seven predictions propose tests for 2027. Their thresholds are decision rules, not measured effects.
+This is exploratory personal lab work at rmax.ai using evidence available through December 16, 2026. The export service and production model are hypothetical. The three industry predictions are directional forecasts for 2027, not measured effects or estimates of adoption.
