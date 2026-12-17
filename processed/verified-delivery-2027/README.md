@@ -25,7 +25,7 @@ Targeted public-source review through the cutoff, without employer data. Startin
 | 1 | Open on the discarded web-search fix, contrast old-service parity with a new access rule | Which parts of the work can move to a worker? |
 | 2 | Define delegation by operational authority, show four stages, separate runtime from difficulty | What changes at high concurrency? |
 | 3 | Contrast Scion operations with surveys, session ratings, hiring and forecasts | Which object is being counted? |
-| 4 | Follow request, candidate and visit IDs. Apply constraint management and stable queue accounting | Can decision quality be measured? |
+| 4 | Follow outcome IDs and their linked candidates and repairs. Apply constraint management and stable queue accounting | Can decision quality be measured? |
 | 5 | Bound correctness claims, introduce assurance, correlated errors, proofs and drift | What would disprove one concrete promise? |
 | 6 | Carry one cache counterexample through policy, controls, release and investigation | What services make this repeatable? |
 | 7 | Compare worktree isolation, identity, caching, batching and replaceable coordination | What capacity should a team buy? |
@@ -37,4 +37,4 @@ Targeted public-source review through the cutoff, without employer data. Startin
 
 ## Figure manifest
 
-The conceptual figures are stages, constraints, lifecycle and stack. The numerical figures are capacity and economics, which use only §8 assumptions. The grey diagonal assumes full generator utilization. The teal curve shows assessed attempts with 60 slots. The ledger prices six additional escapes. No empirical series is plotted.
+The conceptual figures are stages, constraints, lifecycle and stack. The numerical figures are capacity and economics, which use only §8 assumptions. The grey diagonal assumes generators running at full capacity. The teal curve shows assessed attempts with 60 slots. The ledger prices six additional escapes. No empirical series is plotted.
