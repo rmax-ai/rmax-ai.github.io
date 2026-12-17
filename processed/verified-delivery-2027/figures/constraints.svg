@@ -1,31 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">Where does the next attempt wait?</title><desc id="d">The highlighted stage limits flow in each scenario. Actual queues require measurement.</desc>
-<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
-<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    02     •     CONCEPTUAL</text>
-<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">Where does the next attempt wait?</text>
-<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
-<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">The highlighted stage limits flow in each scenario. Actual queues require measurement.</text>
-<text x="414" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="middle">Generate</text>
-<text x="609" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="middle">Assess</text>
-<text x="804" y="160" font-size="22" fill="#132e43" font-weight="700" text-anchor="middle">Integrate</text>
-<text x="40" y="218" font-size="21" fill="#132e43" font-weight="700" text-anchor="start">Limited coding time</text>
-<rect x="329" y="184" width="170" height="53" rx="7" fill="#ad431d"/>
-<text x="414" y="218" font-size="21" fill="white" font-weight="700" text-anchor="middle">Constraint</text>
-<rect x="524" y="184" width="170" height="53" rx="7" fill="#deede9"/>
-<text x="609" y="218" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
-<rect x="719" y="184" width="170" height="53" rx="7" fill="#deede9"/>
-<text x="804" y="218" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
-<text x="40" y="297" font-size="21" fill="#132e43" font-weight="700" text-anchor="start">More generators</text>
-<rect x="329" y="263" width="170" height="53" rx="7" fill="#deede9"/>
-<text x="414" y="297" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
-<rect x="524" y="263" width="170" height="53" rx="7" fill="#ad431d"/>
-<text x="609" y="297" font-size="21" fill="white" font-weight="700" text-anchor="middle">Constraint</text>
-<rect x="719" y="263" width="170" height="53" rx="7" fill="#deede9"/>
-<text x="804" y="297" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
-<text x="40" y="376" font-size="21" fill="#132e43" font-weight="700" text-anchor="start">Reusable checks</text>
-<rect x="329" y="342" width="170" height="53" rx="7" fill="#deede9"/>
-<text x="414" y="376" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
-<rect x="524" y="342" width="170" height="53" rx="7" fill="#deede9"/>
-<text x="609" y="376" font-size="21" fill="#006b65" font-weight="700" text-anchor="middle">Spare</text>
-<rect x="719" y="342" width="170" height="53" rx="7" fill="#ad431d"/>
-<text x="804" y="376" font-size="21" fill="white" font-weight="700" text-anchor="middle">Constraint</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="626" viewBox="0 0 360 626" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Where does the next attempt wait?</title>
+<desc id="desc">The highlighted stage limits flow in each scenario. Actual queues require measurement.</desc>
+<rect x="0" y="0" width="360" height="626" fill="#f1f5fa"/>
+<text x="16" y="40" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">Where does the next</text>
+<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">attempt wait?</text>
+<rect x="16" y="90" width="328" height="2" fill="#b0c1d6"/>
+<rect x="16" y="101" width="328" height="40" fill="#d8e5f4"/>
+<text x="26" y="128" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Limited coding time</text>
+<text x="26" y="170" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Generate</text>
+<rect x="186" y="156" width="14" height="14" fill="#973b0a"/>
+<text x="209" y="170" font-size="20" fill="#973b0a" font-weight="700" text-anchor="start">Constraint</text>
+<text x="26" y="207" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Assess</text>
+<circle cx="193" cy="200" r="7" fill="#00654c"/>
+<text x="209" y="207" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Spare</text>
+<text x="26" y="244" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Integrate</text>
+<circle cx="193" cy="237" r="7" fill="#00654c"/>
+<text x="209" y="244" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Spare</text>
+<rect x="16" y="275" width="328" height="40" fill="#d8e5f4"/>
+<text x="26" y="302" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">More generators</text>
+<text x="26" y="344" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Generate</text>
+<circle cx="193" cy="337" r="7" fill="#00654c"/>
+<text x="209" y="344" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Spare</text>
+<text x="26" y="381" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Assess</text>
+<rect x="186" y="367" width="14" height="14" fill="#973b0a"/>
+<text x="209" y="381" font-size="20" fill="#973b0a" font-weight="700" text-anchor="start">Constraint</text>
+<text x="26" y="418" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Integrate</text>
+<circle cx="193" cy="411" r="7" fill="#00654c"/>
+<text x="209" y="418" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Spare</text>
+<rect x="16" y="449" width="328" height="40" fill="#d8e5f4"/>
+<text x="26" y="476" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Reusable checks</text>
+<text x="26" y="518" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Generate</text>
+<circle cx="193" cy="511" r="7" fill="#00654c"/>
+<text x="209" y="518" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Spare</text>
+<text x="26" y="555" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Assess</text>
+<circle cx="193" cy="548" r="7" fill="#00654c"/>
+<text x="209" y="555" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Spare</text>
+<text x="26" y="592" font-size="20" fill="#14243c" font-weight="400" text-anchor="start">Integrate</text>
+<rect x="186" y="578" width="14" height="14" fill="#973b0a"/>
+<text x="209" y="592" font-size="20" fill="#973b0a" font-weight="700" text-anchor="start">Constraint</text>
 </svg>

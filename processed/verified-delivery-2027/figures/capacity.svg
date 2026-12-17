@@ -1,29 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">Twice the generation, the same review rate</title><desc id="d">Assessed attempts per day = the smaller of generation capacity and 60 review slots.</desc>
-<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
-<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    03     •     HYPOTHETICAL</text>
-<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">Twice the generation, the same review rate</text>
-<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
-<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">Assessed attempts per day = the smaller of generation capacity and 60 review slots.</text>
-<text x="42" y="142" font-size="18" fill="#435d70" font-weight="500" text-anchor="start">Attempts per day</text>
-<path d="M105 370.0H865" fill="none" stroke="#d4e0df" stroke-width="2"/>
-<text x="90" y="376.0" font-size="18" fill="#435d70" font-weight="500" text-anchor="end">0</text>
-<text x="105.0" y="396" font-size="18" fill="#435d70" font-weight="500" text-anchor="middle">0</text>
-<path d="M105 319.0H865" fill="none" stroke="#d4e0df" stroke-width="2"/>
-<text x="90" y="325.0" font-size="18" fill="#435d70" font-weight="500" text-anchor="end">30</text>
-<text x="295.0" y="396" font-size="18" fill="#435d70" font-weight="500" text-anchor="middle">30</text>
-<path d="M105 268.0H865" fill="none" stroke="#d4e0df" stroke-width="2"/>
-<text x="90" y="274.0" font-size="18" fill="#435d70" font-weight="500" text-anchor="end">60</text>
-<text x="485.0" y="396" font-size="18" fill="#435d70" font-weight="500" text-anchor="middle">60</text>
-<path d="M105 217.0H865" fill="none" stroke="#d4e0df" stroke-width="2"/>
-<text x="90" y="223.0" font-size="18" fill="#435d70" font-weight="500" text-anchor="end">90</text>
-<text x="675.0" y="396" font-size="18" fill="#435d70" font-weight="500" text-anchor="middle">90</text>
-<path d="M105 166.0H865" fill="none" stroke="#d4e0df" stroke-width="2"/>
-<text x="90" y="172.0" font-size="18" fill="#435d70" font-weight="500" text-anchor="end">120</text>
-<text x="865.0" y="396" font-size="18" fill="#435d70" font-weight="500" text-anchor="middle">120</text>
-<path d="M105 370L865 166" fill="none" stroke="#435d70" stroke-width="3"/>
-<path d="M105 370L485 268H865" fill="none" stroke="#006b65" stroke-width="7"/>
-<text x="515" y="300" font-size="20" fill="#006b65" font-weight="700" text-anchor="start">Assessed · 60 per day</text>
-<text x="480" y="176" font-size="21" fill="#435d70" font-weight="700" text-anchor="start">Generated</text>
-<path d="M610 172L715 205" fill="none" stroke="#435d70" stroke-width="2"/>
-<text x="485" y="423" font-size="18" fill="#132e43" font-weight="700" text-anchor="middle">Generation capacity per day</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="516" viewBox="0 0 360 516" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Twice the generation, the same review rate</title>
+<desc id="desc">Assessed attempts per day = the smaller of generation capacity and 60 review slots.</desc>
+<rect x="0" y="0" width="360" height="516" fill="#f1f5fa"/>
+<text x="16" y="40" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">Twice the generation,</text>
+<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">the same review rate</text>
+<rect x="16" y="90" width="328" height="2" fill="#b0c1d6"/>
+<text x="16" y="177" font-size="20" fill="#14243c" font-weight="700" text-anchor="start">Attempts per day</text>
+<path d="M17 112h34" fill="none" stroke="#374c65" stroke-width="4" stroke-dasharray="10 5"/>
+<text x="61" y="119" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Generated</text>
+<path d="M17 139h34" fill="none" stroke="#00654c" stroke-width="6"/>
+<text x="61" y="146" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Assessed · 60 per day</text>
+<path d="M56 436H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="443" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">0</text>
+<text x="56" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">0</text>
+<path d="M56 378H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="385" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">30</text>
+<text x="124" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">30</text>
+<path d="M56 320H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="327" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">60</text>
+<text x="192" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">60</text>
+<path d="M56 262H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="269" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">90</text>
+<text x="260" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">90</text>
+<path d="M56 204H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="211" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">120</text>
+<text x="328" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">120</text>
+<path d="M56 204V436H328" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M56 436L328 204" fill="none" stroke="#374c65" stroke-width="4" stroke-dasharray="10 5"/>
+<path d="M56 436L192 320H328" fill="none" stroke="#00654c" stroke-width="6"/>
+<text x="192" y="498" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">Generation capacity per day</text>
 </svg>

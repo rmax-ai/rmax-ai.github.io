@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="402" viewBox="0 0 720 402" role="img" aria-labelledby="title-d desc-d" font-family="Arial, sans-serif">
+<title id="title-d">Infrastructure for concurrent attempts</title>
+<desc id="desc-d">Worker authority expires with the run. Evidence must outlive the environment.</desc>
+<rect x="0" y="0" width="720" height="402" fill="#f1f5fa"/>
+<text x="22" y="40" font-size="30" fill="#14243c" font-weight="700" text-anchor="start">Infrastructure for concurrent attempts</text>
+<rect x="22" y="60" width="676" height="2" fill="#b0c1d6"/>
+<rect x="22" y="76" width="676" height="56" fill="#d8e5f4"/>
+<rect x="22" y="76" width="5" height="56" fill="#374c65"/>
+<text x="39" y="111" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Release</text>
+<text x="222" y="111" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Canaries, stop conditions, recovery</text>
+<rect x="22" y="140" width="676" height="56" fill="#f1f5fa"/>
+<rect x="22" y="140" width="5" height="56" fill="#374c65"/>
+<text x="39" y="175" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Evidence</text>
+<text x="222" y="175" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Digests, decisions, exclusions, expiry</text>
+<rect x="22" y="204" width="676" height="56" fill="#d8e5f4"/>
+<rect x="22" y="204" width="5" height="56" fill="#374c65"/>
+<text x="39" y="239" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Evaluation</text>
+<text x="222" y="239" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Protected fixtures and independent runners</text>
+<rect x="22" y="268" width="676" height="56" fill="#f1f5fa"/>
+<rect x="22" y="268" width="5" height="56" fill="#374c65"/>
+<text x="39" y="303" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Source and CI</text>
+<text x="222" y="303" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Immutable inputs and combined builds</text>
+<rect x="22" y="332" width="676" height="56" fill="#d8e5f4"/>
+<rect x="22" y="332" width="5" height="56" fill="#374c65"/>
+<text x="39" y="367" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">Execution</text>
+<text x="222" y="367" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Isolated worktrees, scoped access, quotas</text>
+</svg>

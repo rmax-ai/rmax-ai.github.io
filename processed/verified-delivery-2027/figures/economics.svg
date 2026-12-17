@@ -1,19 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="DejaVu Sans, sans-serif"><title id="t">When does a faster screen pay?</title><desc id="d">Break-even excludes any change in operating costs. All amounts are illustrative.</desc>
-<rect x="0" y="0" width="960" height="500" rx="7" fill="#f8faf8"/>
-<text x="40" y="44" font-size="17" fill="#006b65" font-weight="700" text-anchor="start">RMAX.AI    /    06     •     HYPOTHETICAL</text>
-<text x="40" y="96" font-size="34" fill="#132e43" font-weight="700" text-anchor="start">When does a faster screen pay?</text>
-<path d="M40 435H920" fill="none" stroke="#cbdad7" stroke-width="2"/>
-<text x="40" y="473" font-size="19" fill="#435d70" font-weight="500" text-anchor="start">Break-even excludes any change in operating costs. All amounts are illustrative.</text>
-<rect x="40" y="136" width="880" height="72" rx="7" fill="#deede9"/>
-<text x="60" y="179" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Extra correct outcomes</text>
-<text x="435" y="179" font-size="22" fill="#132e43" font-weight="500" text-anchor="start">45.6 × $100</text>
-<text x="890" y="179" font-size="26" fill="#006b65" font-weight="700" text-anchor="end">+$4,560</text>
-<rect x="40" y="232" width="880" height="72" rx="7" fill="#f8e6db"/>
-<text x="60" y="275" font-size="22" fill="#132e43" font-weight="700" text-anchor="start">Extra escapes</text>
-<text x="435" y="275" font-size="22" fill="#132e43" font-weight="500" text-anchor="start">6 × $760</text>
-<text x="890" y="275" font-size="26" fill="#ad431d" font-weight="700" text-anchor="end">−$4,560</text>
-<rect x="40" y="328" width="880" height="72" rx="7" fill="#132e43"/>
-<text x="60" y="371" font-size="22" fill="white" font-weight="700" text-anchor="start">Daily net gain</text>
-<text x="435" y="371" font-size="22" fill="white" font-weight="500" text-anchor="start">At break-even</text>
-<text x="890" y="371" font-size="26" fill="white" font-weight="700" text-anchor="end">$0</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="394" viewBox="0 0 360 394" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">When does a faster screen pay?</title>
+<desc id="desc">Break-even excludes any change in operating costs. All amounts are illustrative.</desc>
+<rect x="0" y="0" width="360" height="394" fill="#f1f5fa"/>
+<text x="16" y="40" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">When does a faster</text>
+<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">screen pay?</text>
+<rect x="16" y="90" width="328" height="2" fill="#b0c1d6"/>
+<text x="24" y="129" font-size="21" fill="#14243c" font-weight="700" text-anchor="start">Extra correct outcomes</text>
+<text x="24" y="164" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">45.6 × $100</text>
+<text x="330" y="164" font-size="25" fill="#00654c" font-weight="700" text-anchor="end">+$4,560</text>
+<rect x="180" y="179" width="156" height="7" fill="#00654c"/>
+<rect x="179" y="174" width="2" height="17" fill="#14243c"/>
+<text x="24" y="224" font-size="21" fill="#14243c" font-weight="700" text-anchor="start">Extra escapes</text>
+<text x="24" y="259" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">6 × $760</text>
+<text x="330" y="259" font-size="25" fill="#973b0a" font-weight="700" text-anchor="end">−$4,560</text>
+<rect x="24" y="274" width="156" height="7" fill="#973b0a"/>
+<rect x="179" y="269" width="2" height="17" fill="#14243c"/>
+<rect x="16" y="290" width="328" height="85" fill="#d8e5f4"/>
+<text x="24" y="319" font-size="21" fill="#14243c" font-weight="700" text-anchor="start">Daily net gain</text>
+<text x="24" y="354" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">At break-even</text>
+<text x="330" y="354" font-size="25" fill="#14243c" font-weight="700" text-anchor="end">$0</text>
 </svg>
