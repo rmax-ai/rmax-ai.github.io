@@ -129,7 +129,7 @@ No partial outputs are considered valid.
 * Subagent: editorial reviewer
 * Output: revised Markdown
 
-**Gate:** structure present, thesis identifiable, and reviewed Markdown passes `python3 scripts/audit_technical_note_structure.py notes/<slug>/index.md`.
+**Gate:** structure present, thesis identifiable, and reviewed Markdown passes `python3 scripts/audit_technical_note_structure.py notes/<slug>/index.md`. The prose also passes `python3 scripts/audit_prose_consistency.py notes/<slug>/index.md` with exit 0, and the review answers the judgment rules in `skills/rmax-prose-contract/references/voice-contract.md`.
 
 ---
 
