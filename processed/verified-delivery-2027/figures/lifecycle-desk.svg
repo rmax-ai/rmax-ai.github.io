@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="392" viewBox="0 0 720 392" role="img" aria-labelledby="title-d desc-d" font-family="Arial, sans-serif">
+<title id="title-d">A counterexample travels with the change</title>
+<desc id="desc-d">An escaped defect reopens the claim and becomes a protected regression case.</desc>
+<rect x="0" y="0" width="720" height="392" fill="#f1f5fa"/>
+<text x="22" y="40" font-size="30" fill="#14243c" font-weight="700" text-anchor="start">A counterexample travels with the change</text>
+<rect x="22" y="60" width="676" height="2" fill="#b0c1d6"/>
+<rect x="41" y="81" width="188" height="78" fill="#d8e5f4"/>
+<text x="135" y="113" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">1 Define</text>
+<text x="135" y="142" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Policy owner</text>
+<rect x="266" y="81" width="188" height="78" fill="#d8e5f4"/>
+<text x="360" y="113" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">2 Disprove</text>
+<text x="360" y="142" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Old build fails</text>
+<rect x="491" y="81" width="188" height="78" fill="#d8e5f4"/>
+<text x="585" y="113" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">3 Implement</text>
+<text x="585" y="142" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Isolated worker</text>
+<rect x="491" y="215" width="188" height="78" fill="#d8e5f4"/>
+<text x="585" y="247" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">4 Challenge</text>
+<text x="585" y="276" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Hidden cases</text>
+<rect x="266" y="215" width="188" height="78" fill="#d8e5f4"/>
+<text x="360" y="247" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">5 Integrate</text>
+<text x="360" y="276" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Combined build</text>
+<rect x="41" y="215" width="188" height="78" fill="#d8e5f4"/>
+<text x="135" y="247" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">6 Observe</text>
+<text x="135" y="276" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Limited rollout</text>
+<path d="M229 120L264 120m-8 -6L264 120l-8 6" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M266 254L231 254m8 6L231 254l8 -6" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M454 120L489 120m-8 -6L489 120l-8 6" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M491 254L456 254m8 6L456 254l8 -6" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M585 159L585 212m6 -8L585 212l-6 -8" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M135 215L135 162m-6 8L135 162l6 8" fill="none" stroke="#973b0a" stroke-width="4"/>
+<text x="360" y="337" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">An escaped defect reopens the claim and becomes a</text>
+<text x="360" y="363" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">protected regression case.</text>
+</svg>

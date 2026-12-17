@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="516" viewBox="0 0 360 516" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Twice the generation, the same assessment capacity</title>
+<desc id="desc">Assessed attempts per day = the smaller of generation capacity and 60 review slots.</desc>
+<rect x="0" y="0" width="360" height="516" fill="#f1f5fa"/>
+<text x="16" y="40" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">Twice the generation,</text>
+<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">the same assessment capacity</text>
+<rect x="16" y="90" width="328" height="2" fill="#b0c1d6"/>
+<text x="16" y="177" font-size="20" fill="#14243c" font-weight="700" text-anchor="start">Attempts per day</text>
+<path d="M17 112h34" fill="none" stroke="#374c65" stroke-width="4" stroke-dasharray="10 5"/>
+<text x="61" y="119" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Generated</text>
+<path d="M17 139h34" fill="none" stroke="#00654c" stroke-width="6"/>
+<text x="61" y="146" font-size="20" fill="#00654c" font-weight="400" text-anchor="start">Assessed · 60 per day</text>
+<path d="M56 436H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="443" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">0</text>
+<text x="56" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">0</text>
+<path d="M56 378H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="385" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">30</text>
+<text x="124" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">30</text>
+<path d="M56 320H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="327" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">60</text>
+<text x="192" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">60</text>
+<path d="M56 262H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="269" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">90</text>
+<text x="260" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">90</text>
+<path d="M56 204H328" fill="none" stroke="#b0c1d6" stroke-width="1"/>
+<text x="45" y="211" font-size="20" fill="#374c65" font-weight="400" text-anchor="end">120</text>
+<text x="328" y="465" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">120</text>
+<path d="M56 204V436H328" fill="none" stroke="#374c65" stroke-width="2"/>
+<path d="M56 436L328 204" fill="none" stroke="#374c65" stroke-width="4" stroke-dasharray="10 5"/>
+<path d="M56 436L192 320H328" fill="none" stroke="#00654c" stroke-width="6"/>
+<text x="192" y="498" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">Generation capacity per day</text>
+</svg>
