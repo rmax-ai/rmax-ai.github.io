@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence Register"
+  short_description: "Trace research claims to primary evidence"
+  default_prompt: "Use $evidence-register to build and check the claim register for this draft."

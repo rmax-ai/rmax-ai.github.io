@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Commission scaffolding and offline evidence checks for rmax.ai."""
+
+import argparse
+import hashlib
+import http.client
+import json
+import re
+import sys
+from datetime import UTC, date, datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SOURCES = "ID | Source | Date | Claim | Exact support and locator | Method and population | Limitations | Confidence | Status"
+DERIVED = "ID and status | Claim and decision boundary | Evidence motivating test | Design and population | Main threat"
+LINK = re.compile(r"\[([^\]]+)\]\(([^\s)]+)\)")
+LIMIT = 16 * 1024 * 1024
+
+
+def table(header):
+    return f"| {header} |\n|" + "---|" * len(header.split("|"))
+
+
+def initialize(root, slug):
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        raise ValueError("use a lowercase hyphenated slug")
+    folder = root / slug
+    folder.mkdir(parents=True, exist_ok=False)
+    (folder / "figures").mkdir()
+    templates = {
+        "commission": f"# {slug}\n\n## Question and audience\n\n## Scope and cutoff\n\n## Hypothesis and rivals\n\n## Disconfirmation criteria\n\n## Deliverables",
+        "evidence": f"# Evidence register\n\n{table(SOURCES)}\n\n## Derived claims\n\n{table(DERIVED)}",
+        "README": "# Research dossier\n\n## Search and selection\n\n## Synthesis\n\n## Detailed outline",
+        "article": "# Draft",
+        "review": "# Fact-check\n\n## Findings\n\n## Counterarguments\n\n## Overlap\n\n## Disposition",
+        "backlog": "# Follow-up experiments",
+    }
+    for name, body in templates.items():
+        (folder / f"{name}.md").write_text(body + "\n", encoding="utf-8")
+    return {"workspace": str(folder)}
+
+
+def valid_date(value):
+    if value == "undated":
+        return True
+    match = re.fullmatch(
+        r"(\d{4}(?:-\d\d(?:-\d\d)?)?)(?:, (?:updated|revised) .+)?", value
+    )
+    if not match:
+        return False
+    try:
+        date.fromisoformat(match[1] + {4: "-01-01", 7: "-01", 10: ""}[len(match[1])])
+        return True
+    except ValueError:
+        return False
+
+
+def valid_url(url):
+    try:
+        parsed = urlsplit(url)
+        return bool(
+            parsed.scheme == "https"
+            and parsed.hostname
+            and not parsed.username
+            and "@" not in parsed.netloc
+            and parsed.port in (None, 443)
+        )
+    except ValueError:
+        return False
+
+
+def read_register(text):
+    sources, derived, errors = {}, {}, []
+    header = None
+    for number, line in enumerate(text.splitlines(), 1):
+        where = f"evidence.md:{number}"
+        line = line.strip()
+        if not line.startswith("|"):
+            if re.match(r"[AIHMP]\d+.*\|", line):
+                errors.append(f"{where}: missing leading pipe")
+            header = None
+            continue
+        fields = [
+            v.strip().replace(r"\|", "|")
+            for v in re.split(r"(?<!\\)\|", line[1:].removesuffix("|"))
+        ]
+        if " | ".join(fields) in (SOURCES, DERIVED):
+            header = " | ".join(fields)
+            continue
+        if all(re.fullmatch(r":?-{3,}:?", v) for v in fields):
+            continue
+        if not header or len(fields) != len(header.split("|")) or not all(fields):
+            errors.append(
+                f"{where}: unknown table, missing field or wrong column count"
+            )
+            continue
+        key = fields[0].split()[0]
+        if key in sources or key in derived:
+            errors.append(f"{where}: duplicate ID {key}")
+            continue
+        if header == SOURCES:
+            link = LINK.fullmatch(fields[1])
+            if (
+                not re.fullmatch(r"A\d{2,}", key)
+                or fields[0] != key
+                or not link
+                or not valid_url(link[2])
+            ):
+                errors.append(
+                    f"{where}: expected A00-style ID and [source](https://...)"
+                )
+                continue
+            if not valid_date(fields[2]):
+                errors.append(f"{where}: invalid publication date")
+            if fields[7] not in ("H", "M", "L") or fields[8].lower() not in (
+                "observed",
+                "inferred",
+                "hypothesized",
+                "predicted",
+                "predicted by vendor",
+            ):
+                errors.append(f"{where}: invalid confidence or status")
+            sources[key] = link[2]
+        else:
+            if not re.fullmatch(
+                r"(?:[IM]\d+ inferred|H\d+ hypothesized|P\d+ predicted)(?:, [HML](?: conditional)?)?",
+                fields[0],
+            ):
+                errors.append(f"{where}: invalid derived ID or status")
+            derived[key] = (where, fields[2])
+    if not sources:
+        errors.append("evidence.md: no sources")
+    return sources, derived, errors
+
+
+def read(folder, name):
+    return (folder / name).read_text(encoding="utf-8")
+
+
+def fetch(sources, key, url):
+    if sources.get(key) != url:
+        raise ValueError("supply the exact registered HTTPS URL for this source ID")
+    parsed = urlsplit(url)
+    connection = http.client.HTTPSConnection(parsed.hostname, timeout=15)
+    try:
+        connection.request(
+            "GET", (parsed.path or "/") + ("?" + parsed.query if parsed.query else "")
+        )
+        response = connection.getresponse()
+        if response.status != 200:
+            raise ValueError(f"HTTP {response.status}, redirects are not followed")
+        body = response.read(LIMIT + 1)
+        if not body or len(body) > LIMIT:
+            raise ValueError("empty response or larger than 16 MiB")
+        return {
+            "source": key,
+            "url": url,
+            "retrieved": datetime.now(UTC).isoformat(),
+            "sha256": hashlib.sha256(body).hexdigest(),
+            "bytes": len(body),
+        }
+    finally:
+        connection.close()
+
+
+def inspect(args):
+    folder = args.workspace
+    sources, derived, errors = read_register(read(folder, "evidence.md"))
+    report = {"sources": len(sources), "derived": len(derived), "issues": errors}
+    if args.command == "sources":
+        if args.action == "fetch" and not errors:
+            report.update(fetch(sources, args.id, args.url))
+        return report
+    report["predictions"] = sum(key.startswith("P") for key in derived)
+    for key, (where, support) in derived.items():
+        refs = set(re.findall(r"\bA\d+\b", support))
+        if not refs:
+            errors.append(f"{where}: {key} has no evidence IDs")
+        for missing in sorted(refs - sources.keys()):
+            errors.append(f"{where}: {key} cites unknown {missing}")
+    article = read(folder, "article.md")
+    review = read(folder, "review.md") if (folder / "review.md").is_file() else ""
+    local = {
+        url
+        for _, url in LINK.findall(review)
+        if url.startswith("https://rmax.ai/notes/")
+    }
+    cited = set()
+    for number, line in enumerate(article.splitlines(), 1):
+        for _, url in LINK.findall(line):
+            if url.startswith(("http:", "https:")):
+                cited.add(url)
+                if url not in sources.values() and url not in local:
+                    errors.append(f"article.md:{number}: unregistered citation {url}")
+    report["citations"] = len(cited)
+    if not cited:
+        errors.append("article.md: no inline citations")
+    if args.command in ("status", "review"):
+        names = ["README.md", "article.md", "review.md", "backlog.md"]
+        if (folder / "commission.md").exists():
+            names.append("commission.md")
+        for name in names:
+            path = folder / name
+            if not path.is_file() or not any(
+                line.strip() and not line.startswith("#")
+                for line in read(folder, name).splitlines()
+            ):
+                errors.append(f"{name}: missing or empty")
+        figures = re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", article)
+        report["figures"] = len(figures)
+        for alt, target in figures:
+            if not alt.strip():
+                errors.append(f"article.md: missing alt text for {target}")
+            path = (folder / target).resolve()
+            if not path.is_relative_to(folder.resolve()) or not path.is_file():
+                errors.append(f"article.md: missing or nonlocal figure {target}")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Example: scripts/researchctl init my-study. Only init writes files. Only sources fetch uses the network."
+    )
+    parser.add_argument("--version", action="version", version="researchctl 0.1.0")
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser(
+        "init", help="create a new commission without overwriting"
+    )
+    init.add_argument("slug")
+    init.add_argument(
+        "--root",
+        type=Path,
+        default=Path("processed"),
+        help="parent directory (default: processed)",
+    )
+    leaves = [init]
+    for name, actions in {"sources": ["audit", "fetch"], "claims": ["check"]}.items():
+        sub = commands.add_parser(
+            name,
+            help="validate register or retrieve a digest"
+            if name == "sources"
+            else "check evidence references and citations",
+        ).add_subparsers(dest="action", required=True)
+        for action in actions:
+            leaf = sub.add_parser(action)
+            if action == "fetch":
+                leaf.add_argument("id")
+                leaf.add_argument("url")
+            leaves.append(leaf)
+    for name in ("review", "status"):
+        leaves.append(
+            commands.add_parser(name, help="check package completeness offline")
+        )
+    for leaf in leaves:
+        if leaf != init:
+            leaf.add_argument(
+                "--workspace",
+                "-w",
+                type=Path,
+                default=Path("."),
+                help="commission directory (default: current)",
+            )
+        leaf.add_argument("--json", action="store_true", help="emit one JSON object")
+    args = parser.parse_args()
+    try:
+        result = (
+            initialize(args.root, args.slug)
+            if args.command == "init"
+            else inspect(args)
+        )
+    except (OSError, ValueError, http.client.HTTPException) as exc:
+        print(f"researchctl: {exc}", file=sys.stderr)
+        return 2
+    if args.command == "status":
+        result["state"] = "incomplete" if result["issues"] else "structurally complete"
+    if args.json:
+        print(json.dumps(result, sort_keys=True))
+    else:
+        for key, value in result.items():
+            if key != "issues":
+                print(f"{key}: {value}")
+        for issue in result.get("issues", []):
+            print(issue, file=sys.stderr)
+    return int(bool(result.get("issues")))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
