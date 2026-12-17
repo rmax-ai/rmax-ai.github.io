@@ -1,8 +1,12 @@
 # Fact-check and editorial review · 16 December 2026, updated 17 December 2026
 
-**Disposition.** Draft suitable for review. This is an author-side check. Independent publication approval remains open. The strongest unverified statement is the central forecast itself. The essay labels it as a testable proposition.
+**Disposition.** Draft approved for publication by the operator on 17 December 2026 after four independent review rounds. This is an author-side check. The strongest unverified statement is the central forecast itself. The essay labels it as a testable proposition.
 
-**Revision 17 December 2026.** Section 11 moved from seven quantitative predictions with decision thresholds to three directional industry forecasts. The retired protocol is not preserved in the dossier. It remains available in the git history. The evidence register, the outline and the backlog were updated to match. Independent reviews on `gpt-6.3-astra` at medium effort blocked the revision twice. The blocking findings of the second round and the confirmation round are applied in the same branch.
+**Revision 17 December 2026.** Section 11 moved from seven quantitative predictions with decision thresholds to three directional industry forecasts. The retired protocol is not preserved in the dossier. It remains available in the git history. The evidence register, the outline and the backlog were updated to match.
+
+Independent reviews on `gpt-6.3-astra` at medium effort returned BLOCK on four passes. Round 2 assessed the forecast replacement. Rounds 3 and 4 were confirmation passes that checked the previous round's fixes. Each pass confirmed some fixes and found new defects. Every blocking finding is applied in this branch: five in round 2, five in round 3 and five in round 4. The PR carries one comment per round, with the finding and the fix for each.
+
+The findings moved from prose defects to epistemic ones. Early rounds found long sentences, unsupported superlatives and terms used for two things. Later rounds asked whether each forecast can be falsified, whether a claim matches its register row, and whether a dossier file describes the article correctly.
 
 ## Checks and counterarguments
 
@@ -37,3 +41,5 @@ The [2027 charter](https://rmax.ai/research/charter/) (v1.1, 2026-12-14) places 
 ## Open checks before publication
 
 All eight commissioned Anthropic texts were read, including the full trends PDF. The second pass corrected interview sampling, distinguished end-of-build evaluation from a single QA round and added the matched GitHub study cited by the employment report. Recheck mutable links and proof scope at publication. A09 is an indexed lead only. A15, A21 and A22 have publisher access restrictions in direct automated retrieval and were checked through indexed material. The website publishing workflow, HTML rendering, canonical URL activation and independent publication approval are deferred. The draft date is the review cutoff.
+
+Two items stayed open at the operator's decision. The six desk figure variants carry text below 12 px if they render at a 390 px viewport. The article links the 360-unit variants, so the risk is conditional. The H1 uses title case and two section headings open with questions. The two house baseline notes also use title-case H1s. Neither item is a defect the review could settle without the operator.
