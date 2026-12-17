@@ -51,7 +51,7 @@ Cutoff 2026-12-16. Each source annotation identifies the precise result or passa
 
 ## Derived claims and forecast register
 
-The [three directional forecasts](article.md#11-three-industry-predictions-for-2027) are author judgments updated 2026-12-17. Confidence is low pending public evidence. IDs resolve to the dated URLs and evidence above. The retired quantitative protocol appears below as a dated historical record only.
+The [three directional forecasts](article.md#11-three-industry-predictions-for-2027) are author judgments updated 2026-12-17. Confidence is low pending public evidence. IDs resolve to the dated URLs and evidence above. The earlier quantitative protocol with seven numeric predictions was retired on 2026-12-17. It is not preserved in this register. It remains available in the git history of this directory.
 
 | ID and status | Claim and decision boundary | Evidence motivating test | Design and population | Main threat |
 |---|---|---|---|---|

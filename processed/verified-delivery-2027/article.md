@@ -65,7 +65,7 @@ Two weaker signals deserve separate treatment. The [2026 report](https://resourc
 
 A [working paper](https://www.nber.org/papers/w35275) links tool telemetry and GitHub activity for more than 500,000 developers in a matched event study. The authors estimate cumulative increases across coding tool generations of 240 percent in commits, 80 percent in projects and 30 percent in releases. These observational estimates suggest that gains diminish downstream. Selection into adoption may affect the estimates. They cannot identify review as the cause or establish release quality.
 
-The [RMax AI year-one review](https://rmax.ai/notes/rmax-ai-year-one-from-agents-to-verified-work/) illustrates the accounting problem. Without individual records, an aggregate failure rate could not identify the repair.
+The accounting problem arises when records are missing. Without an individual record for each attempt, an aggregate failure rate cannot identify the repair that caused it.
 
 Give each distinct intended outcome a stable identifier before work begins. Link competing candidates and subsequent repairs to that identifier. Define a unit small enough to release and evaluate independently. For a fixed class of work, five measures then become useful.
 
@@ -113,7 +113,7 @@ For routine formatting, a trusted deterministic formatter and a clean rerun may 
 
 Return to the export service. The policy owner decides that a request beginning after revocation is acknowledged must receive no protected bytes, even through a previously issued link. An in-flight transfer is explicitly outside this decision. That exclusion matters enough to show to the customer.
 
-![Conceptual lifecycle connecting a claim and counterexample to isolated implementation, independent assessment, integration and observation.](figures/lifecycle.svg)
+![Conceptual lifecycle connecting a claim and counterexample to isolated implementation, a challenge against hidden cases, integration and observation.](figures/lifecycle.svg)
 
 Before changing code, a verifier warms a cache, revokes access, waits for acknowledgment and fetches through a second client. The old version returns data. The verifier saves a minimal synthetic trace. A positive control checks that an authorized user still succeeds. Otherwise an implementation that disables all downloads could pass.
 
@@ -169,13 +169,13 @@ Assume 60 assessment slots per day, ample integration and release capacity, 80 p
 
 At the last setting, running generators flat out without admission control adds 60 waiting attempts per day. Of the 60 assessed, 13.2 are rejected on average. Assume each rejection generates exactly one more attempt and all repairs arise this way. In a stable stream with admission control, returning repairs account for 13.2 of the 60 daily assessments on average, leaving 46.8 for fresh requests. Counting repairs as new demand overstates progress. With repeated independent attempts at the same odds, each acceptance consumes an average of `1 / 0.78`, about 1.28 decisions. A persistent misunderstanding can make that approximation wildly optimistic.
 
-Now replace careful review with a faster screen. Suppose it doubles assessment capacity to 120 and raises false acceptance to 30 percent, leaving everything else fixed. Correct releases rise to 91.2 and incorrect ones to 7.2. The extra 45.6 correct outcomes cost six additional escapes. If each correct outcome contributes $100, an average incremental loss above $760 per escape wipes out the gain even before the difference in operating costs. For irreversible harm, a hard exposure limit may rule out this trade altogether.
+Now replace careful review with a faster screen. Suppose it doubles assessment capacity to 120 and raises false acceptance to 30 percent, leaving generation capacity, attempt quality, false rejection and downstream capacity fixed. Correct releases rise to 91.2 and incorrect releases, or escapes, to 7.2. The extra 45.6 correct outcomes cost six additional escapes. If each correct outcome contributes $100, an average incremental loss above $760 per escape wipes out the gain even before the difference in operating costs. For irreversible harm, a hard exposure limit may rule out this trade altogether.
 
 ![Illustrative economics of the faster screen. Additional benefit of $4,560 balances six extra escapes at $760 each before operating costs.](figures/economics.svg)
 
 A fuller ledger charges for all generated attempts, machine checks, active human minutes, integration, delay and expected downstream loss. Count repair labor only once. If reviewers supply H minutes per day and each assessment uses h human minutes on average, V cannot exceed H divided by h for positive h. Automation can reduce h while increasing the complexity of the remaining exceptions. Measure both.
 
-One economic case for verification infrastructure is reuse. A reference service may cost weeks to adapt into a reliable comparator. Once built, it can challenge thousands of proposed changes. [Anthropic's compiler project](https://www.anthropic.com/research/building-c-compiler) used GCC to isolate failures by mixing objects from two compilers. [Meta's JiTTesting system](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/) generates tests that distinguish a change from its parent and filters likely false alarms. In each case the machinery helps discover a difference. Someone still has to decide whether the difference is desirable.
+One economic case for verification infrastructure is reuse. Building a reliable comparator carries an up-front cost. Once built, the same comparator can challenge many proposed changes. A reuse calculation compares that up-front cost against the per-change saving across the number of changes the comparator can serve. [Anthropic's compiler project](https://www.anthropic.com/research/building-c-compiler) used GCC to isolate failures by mixing objects from two compilers. [Meta's JiTTesting system](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/) generates tests that distinguish a change from its parent and filters likely false alarms. In each case the machinery helps discover a difference. Someone still has to decide whether the difference is desirable.
 
 ## 9. Who owns the decision?
 
@@ -199,31 +199,31 @@ Finally, observed congestion may come from a hiring surge, a migration, larger b
 
 ## 11. Three industry predictions for 2027
 
-If the economics of verified delivery holds, the next phase of AI adoption will change what development platforms sell, what engineering teams own and how organizations measure progress. Three industry predictions follow.
+If the economics of verified delivery holds, the next phase of AI adoption will change what development platforms sell, what engineering teams own and how organizations measure progress. Three industry predictions follow. These are author judgments with low confidence pending public evidence, not measured effects.
 
 ### 1. AI coding platforms will compete on verified delivery
 
 Generating another plausible implementation will become a less durable competitive advantage than establishing which implementation belongs in production. Expect coding platforms to compete on isolated execution environments, independently specified checks, reproducible evidence, risk-based review and controlled release. The product will increasingly be the machinery that takes a requirement to an acceptable release, rather than the interface that produces a patch.
 
-By the end of 2027, expect at least three competing commercial AI development platforms to introduce or materially expand integrated verification and evidence-based acceptance capabilities, beyond conversational code review. If their principal advances remain concentrated in generation quality and task autonomy, this forecast will have overestimated the maturity of the verification market.
+By the end of 2027, expect at least three competing commercial AI development platforms to introduce or materially expand integrated verification and evidence-based acceptance capabilities, beyond conversational code review. Material expansion means a new or enlarged capability to accept a change on evidence instead of generated quality. This forecast is wrong if fewer than three platforms do so by the end of 2027.
 
 ### 2. Verification Engineering will emerge as a distinct engineering responsibility
 
 As agents produce more candidates, some organizations will assign explicit ownership to the systems that establish whether those candidates are acceptable. That work will span test oracles, contract suites, traffic replay, evaluator calibration, adversarial checks and release policy. It will draw on software testing, security, reliability and platform engineering, without necessarily creating a new department or job title.
 
-Expect public engineering accounts in 2027 to describe dedicated ownership of verification infrastructure and its effectiveness, including independently measured error rates or the cost of assessing changes. Evidence against this forecast would be public accounts of expanded autonomy in which teams explicitly retain routine review ownership and assign nobody responsibility for measuring verification effectiveness.
+Expect public engineering accounts in 2027 to describe dedicated ownership of verification infrastructure and its effectiveness, including independently measured error rates or the cost of assessing changes. This forecast concerns one observation set: the major organizations that publish engineering accounts of agent adoption. The forecast is wrong if, by the end of 2027, none of those organizations describe dedicated verification ownership with a measured effectiveness figure. It is also wrong if each describes retaining routine review ownership and assigning nobody responsibility for that measurement.
 
 ### 3. Engineering productivity will be measured by delivered outcomes, not generated output
 
 An organization can double the number of proposed changes without delivering another useful result. As that gap becomes visible, early adopters will shift attention from AI-generated code, pull request counts and agent activity toward the cost, speed and reliability of delivering an intended outcome. Human review time, rejected attempts, escaped defects and downstream integration will become part of the economic account.
 
-Expect engineering organizations to publish evaluations of agent adoption that track distinct delivered outcomes alongside verification effort and production quality, rather than treating generation volume as a proxy for value. Evidence against this forecast would be successive public evaluations by early adopters that continue to judge adoption solely by generation volume through 2027.
+Expect engineering organizations to publish evaluations of agent adoption that track distinct delivered outcomes alongside verification effort and production quality, rather than treating generation volume as a proxy for value. This forecast concerns the same observation set: the major organizations that publish engineering accounts of agent adoption. The forecast is wrong if, by the end of 2027, none of those organizations publish an adoption evaluation with a delivered-outcome measure. It is also wrong if each reports only generation volume to judge adoption.
 
 These are directional forecasts, not estimates of industry-wide adoption. They concern changes observable in products, organizational responsibilities and published engineering measurements by the end of 2027. Evidence from a few early adopters would establish emergence, not prevalence. The absence of public evidence would leave some predictions unresolved. The underlying mechanisms still require controlled experiments.
 
 ## 12. The next frontier of verified delivery
 
-By the time the API repair reached an engineer, the system had already helped find, reproduce and route the discrepancy. The engineer could ask whether the fix would live long enough to justify the work. For the export team, judgment comes earlier. Someone has to decide whether a customer who revokes access can expect an active download to stop.
+By the time the API repair reached an engineer, the system had already found the discrepancy, proposed a repair that the engineer rejected, and compared shadowed traffic. The engineer could ask whether the fix would live long enough to justify the work. For the export team, judgment comes earlier. Someone has to decide whether a customer who revokes access can expect an active download to stop.
 
 This connects the [verification-first lifecycle](https://rmax.ai/notes/ai-native-sdlc-proposal/) and [evidence-carrying changes](https://rmax.ai/notes/evidence-carrying-changes/) to an investment decision. The [verification frontier](https://rmax.ai/notes/the-verification-frontier/) can move inside a single service. A [discarded patch](https://rmax.ai/notes/the-patch-you-threw-away/) costs a review opportunity. A [failed experiment](https://rmax.ai/notes/what-is-a-failed-experiment-worth/) can repay it if a preserved counterexample prevents the same mistake on the next release.
 

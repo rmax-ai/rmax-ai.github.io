@@ -2,7 +2,7 @@
 
 **Disposition.** Draft suitable for review. This is an author-side check. Independent publication approval remains open. The strongest unverified statement is the central forecast itself. The essay labels it as a testable proposition.
 
-**Revision 17 December 2026.** Section 11 moved from seven quantitative predictions with decision thresholds to three directional industry forecasts. The retired protocol survives only as a dated historical record. The evidence register, the outline and the backlog were updated to match. An independent review on `gpt-6.3-astra` at medium effort blocked the revision and its blocking findings are applied in the same commit.
+**Revision 17 December 2026.** Section 11 moved from seven quantitative predictions with decision thresholds to three directional industry forecasts. The retired protocol is not preserved in the dossier. It remains available in the git history. The evidence register, the outline and the backlog were updated to match. Independent reviews on `gpt-6.3-astra` at medium effort blocked the revision twice. The blocking findings of the second round and the confirmation round are applied in the same branch.
 
 ## Checks and counterarguments
 

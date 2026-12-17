@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="516" viewBox="0 0 360 516" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
-<title id="title">Twice the generation, the same review rate</title>
+<title id="title">Twice the generation, the same assessment capacity</title>
 <desc id="desc">Assessed attempts per day = the smaller of generation capacity and 60 review slots.</desc>
 <rect x="0" y="0" width="360" height="516" fill="#f1f5fa"/>
 <text x="16" y="40" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">Twice the generation,</text>
-<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">the same review rate</text>
+<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">the same assessment capacity</text>
 <rect x="16" y="90" width="328" height="2" fill="#b0c1d6"/>
 <text x="16" y="177" font-size="20" fill="#14243c" font-weight="700" text-anchor="start">Attempts per day</text>
 <path d="M17 112h34" fill="none" stroke="#374c65" stroke-width="4" stroke-dasharray="10 5"/>
