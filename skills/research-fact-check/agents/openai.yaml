@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Fact Check"
+  short_description: "Verify claims, calculations and limitations"
+  default_prompt: "Use $research-fact-check to audit this research draft and document unsupported claims."

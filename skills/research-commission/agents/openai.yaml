@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Commission"
+  short_description: "Plan and stage evidence-led research"
+  default_prompt: "Use $research-commission to prepare a research commission and its review package."

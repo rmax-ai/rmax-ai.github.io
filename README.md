@@ -15,6 +15,7 @@ rMax.AI is an agent-first research lab focused on building, evaluating, and publ
 - .agent/prompts/: reusable prompt templates for writing, reviewing, and publishing notes.
 - inbox/: captured ideas and raw inputs that feed agent workflows.
 - processed/: agent-produced drafts and intermediate artifacts.
+- [Research tooling](docs/researchctl.md) scaffolds commissions and checks staged evidence, citations and figures.
 - notes/: published notes and essays (public output).
 - research/: longer-form projects, experiments and notebooks.
 - scripts/: helper scripts (e.g., scripts/generate-sitemap.py).
