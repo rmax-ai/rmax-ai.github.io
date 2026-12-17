@@ -1,6 +1,8 @@
-# Fact-check and editorial review · 16 December 2026
+# Fact-check and editorial review · 16 December 2026, updated 17 December 2026
 
 **Disposition.** Draft suitable for review. This is an author-side check. Independent publication approval remains open. The strongest unverified statement is the central forecast itself. The essay labels it as a testable proposition.
+
+**Revision 17 December 2026.** Section 11 moved from seven quantitative predictions with decision thresholds to three directional industry forecasts. The retired protocol survives only as a dated historical record. The evidence register, the outline and the backlog were updated to match. An independent review on `gpt-6.3-astra` at medium effort blocked the revision and its blocking findings are applied in the same commit.
 
 ## Checks and counterarguments
 
@@ -15,7 +17,7 @@
 | Productivity studies conflict | A28 randomizes allowance on familiar tasks, A30 concerns assistant access and completed tasks. A27 highlights selection and parallel work. No averaging of unlike effects. |
 | Security and maintenance harm asserted broadly | A17 tests an older tool and A15 examines a short downstream exercise. No population forecast for defects, breaches or maintenance burden. |
 | Quality proxy becomes a target | A surviving release is a provisional observation. Audit quiet approvals and rejected work, report pending and abandoned cohorts, keep value separate. |
-| Confusion over costs | At 60 visits, 48 good and 12 bad attempts imply 45.6 good approvals, 1.2 bad approvals and 13.2 total rejects. At 120 visits and a = .30, 24 bad attempts yield 7.2 escapes. Incremental benefit $4,560 divided by six equals $760. A stable rejected stream requires next-day re-entry and enough demand. |
+| Confusion over costs | At 60 visits, 48 good and 12 bad attempts imply 45.6 good approvals, 1.2 bad approvals and 13.2 total rejects. At 120 visits and a = .30, 24 bad attempts yield 7.2 escapes. Incremental benefit $4,560 divided by six equals $760. A stable rejected stream requires eventual re-entry and enough demand. |
 | Unsupported authority | Verification Engineering is a proposed organizational responsibility. No evidence here establishes a broadly adopted job family or superiority to an existing quality, SRE or security team. |
 
 ## Prior work and contribution
@@ -26,7 +28,7 @@ The [2027 charter](https://rmax.ai/research/charter/) (v1.1, 2026-12-14) places 
 |---|---|---|
 | [AI-Native SDLC](https://rmax.ai/notes/ai-native-sdlc-proposal/) 2026-03-03 | Start with obligations and layered checks | Track queue visits and price the decision to move a check downstream |
 | [Evidence-Carrying Changes](https://rmax.ai/notes/evidence-carrying-changes/) 2026-07-13 | Bind a claim to risk-calibrated evidence | Invalidate evidence after a cache change and count repeat assessments |
-| [New Scarcity](https://rmax.ai/notes/new-scarcity-software-engineering/) 2026-07-24 | Constraints migrate | Predict differential wait growth with and without a reference |
+| [New Scarcity](https://rmax.ai/notes/new-scarcity-software-engineering/) 2026-07-24 | Constraints migrate | Compare queue growth with and without a reference within one service |
 | [Year One](https://rmax.ai/notes/rmax-ai-year-one-from-agents-to-verified-work/) 2026-11-24 | Audit category totals differ by five | Keep request, attempt and review identifiers distinct |
 | [Verification Frontier](https://rmax.ai/notes/the-verification-frontier/) 2026-12-09 | Checkability differs across domains | Hold the service fixed and change the type of claim |
 | [The Patch You Threw Away](https://rmax.ai/notes/the-patch-you-threw-away/) 2026-12-11 | Alternatives compete for limited attempts | Include repair visits in the next day's capacity |

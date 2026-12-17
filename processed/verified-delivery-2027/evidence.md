@@ -51,20 +51,16 @@ Cutoff 2026-12-16. Each source annotation identifies the precise result or passa
 
 ## Derived claims and forecast register
 
-The primary source for each proposed effect size is the [commission draft, §11](article.md#11-seven-falsifiable-predictions-for-2027), dated 2026-12-16. No empirical estimates underlie the thresholds. IDs resolve to the dated URLs and evidence above. Confidence is low for every forecast pending measurement. The test population consists of participating services, selected before observing effects.
+The [three directional forecasts](article.md#11-three-industry-predictions-for-2027) are author judgments updated 2026-12-17. Confidence is low pending public evidence. IDs resolve to the dated URLs and evidence above. The retired quantitative protocol appears below as a dated historical record only.
 
 | ID and status | Claim and decision boundary | Evidence motivating test | Design and population | Main threat |
 |---|---|---|---|---|
-| I1 inferred, M | Checkouts and approval policy can become design constraints | A03, A26 | Compare engineering decisions on two projects | Selection on scale |
+| I1 inferred, M | Checkouts and approval policy can become design constraints | A03, A26, A38 | Compare engineering decisions on two projects | Selection on scale |
 | H1 hypothesized, L | Availability of an independent reference moderates queue growth | A08, A12, A14, A35 | Compare policy and parity work in the same service | Harder tasks lack references |
 | I2 inferred, M | Roles alone cannot ensure independent errors | A18, A19, A25 | Cross-study synthesis of trace and grader results | No direct production estimate |
 | M1 inferred, H conditional | With one attempt per decision and fixed quality, correct releases plateau at 45.6 in the worked case | [§8 definitions and assumed inputs](article.md), A22 for queue context only | Algebra, no empirical population | No prioritization or post-integration loss |
-| P1 predicted | Wait growth ratio ≥1.2 | A03, A08 | Within-service strata, G per person up ≥50%, hours within 10% | Different complexity |
-| P2 predicted | Replay gains ≥20% per hour, escapes up ≤1 point | A08, A12 | Randomized rollout in migrations | Rare harms |
-| P3 predicted | Majority shift from review to integration wait | A03, A23 | Teams halving review effort at fixed integration capacity | Demand changes |
-| P4 predicted | Relative false acceptance down ≥25%, false rejection up ≤2 points | A16, A19, A35 | Paired seeded policy cases | Synthetic representativeness |
-| P5 predicted | ≥⅓ of upgrades shift false acceptance ≥5 points | A25 | Paired hidden tasks and frozen judge | Changing defect composition |
-| P6 predicted | Tail time down ≥15%, throughput loss ≤5% | A22, A23 motivate only | Overloaded switchback queues | Carryover and abandonment |
-| P7 predicted | Affected requests down ≥50%, clean time up ≤10% | A20 | Matched isolated drills | Unlike live traffic |
+| F1 forecast | Commercial platforms adding integrated acceptance by end-2027, at least three | §§6–8 | Observable product releases | Counting competitors is not counting adoption |
+| F2 forecast | Public accounts of dedicated verification ownership and measured effectiveness | §§5, 9 | Published engineering accounts | One account does not show emergence |
+| F3 forecast | Published adoption evaluations tracking outcomes, verification effort and production quality | §§4, 8–9 | Published evaluations | Selection toward early adopters |
 
 All derived entries date to this draft. See [editorial review](review.md) for the dated local publications. The export service, architecture, organization design and release policies are illustrative proposals. They describe no employer.

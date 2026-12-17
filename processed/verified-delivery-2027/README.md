@@ -32,9 +32,9 @@ Targeted public-source review through the cutoff, without employer data. Startin
 | 8 | Derive the bound and calculate rework, quality and break-even loss. Contrast reusable references | Who can lower those costs? |
 | 9 | Allocate ownership, discuss architecture, apprenticeship and metrics | What alternative explanations survive? |
 | 10 | Put slowdown, pooled gains, stability, maintenance and security evidence in tension | How can teams distinguish them? |
-| 11 | Predefine seven comparative endpoints and reversal criteria | What would justify another investment? |
+| 11 | Forecast competition on verification, dedicated ownership and outcome-based measurement | What would justify another investment? |
 | 12 | Return to the rejected fix and contrast where judgment enters each project | Re-measure after intervention |
 
 ## Figure manifest
 
-Figures 1, 2, 4 and 5 are conceptual. The stages are arrangements, the constraint matrix shows possible states, the lifecycle arrow returns escaped cases to policy and the platform layers show responsibilities. Figures 3 and 6 use only §8 assumptions. The grey diagonal assumes full generator utilization. The teal curve shows assessed attempts with 60 slots. The ledger prices six additional escapes. No empirical series is plotted.
+The conceptual figures are stages, constraints, lifecycle and stack. The numerical figures are capacity and economics, which use only §8 assumptions. The grey diagonal assumes full generator utilization. The teal curve shows assessed attempts with 60 slots. The ledger prices six additional escapes. No empirical series is plotted.
