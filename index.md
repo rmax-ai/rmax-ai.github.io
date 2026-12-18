@@ -35,6 +35,9 @@ When sources change, which claims, decisions and downstream conclusions require 
 
 [View all →](/notes/)
 
+### [An Agent Swarm Is a Distributed System, Not a Group Chat](/notes/agent-swarm-distributed-system/)
+*December 15, 2026* — A lost Codex acknowledgment shows how Swarm reconciles worker turns, SQLite records and Git review refs after a crash.
+
 ### [Building a Codex Swarm in a Weekend: What Broke](/notes/codex-swarm-weekend/)
 *December 14, 2026* — Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work.
 ### [What an Agent Grader Can Prove](/notes/what-an-agent-grader-can-prove/)

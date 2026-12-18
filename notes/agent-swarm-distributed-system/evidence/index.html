@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Codex Swarm recovery evidence — rmax.ai</title>
+    <meta name="description" content="Fault fixtures, live campaign outcomes and publication model assumptions for Codex Swarm recovery." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/agent-swarm-distributed-system/evidence/" />
+
+    <meta property="og:title" content="Codex Swarm recovery evidence" />
+    <meta property="og:description" content="Fault fixtures, live campaign outcomes and publication model assumptions for Codex Swarm recovery." />
+    <meta property="og:url" content="https://rmax.ai/notes/agent-swarm-distributed-system/evidence/" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="article:published_time" content="2026-12-15" />
+    <meta property="article:modified_time" content="2026-12-15" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        max-width: 100%;
+        white-space: pre;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        display: block;
+        min-width: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      .scroll { overflow-x: auto; }
+      .post-content a { color: #c4b5fd; text-decoration: underline; }
+      .post-figure { margin: 0 0 24px; }
+      .post-figure pre { margin-bottom: 8px; }
+      .post-figure figcaption { color: var(--muted); font-size: 0.95rem; }
+      .post-content :not(pre) > code { overflow-wrap: anywhere; }
+      .post-figure img { max-width: 100%; }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 420px) {
+        figure { max-width: 330px; }
+        figure svg, figure img { max-width: 330px; }
+      }
+      /* 421-700px serves the 380-unit mobile SVG; let it use the available
+         width so labels do not shrink below ~10px. Above 700px the 720-unit
+         desktop SVG is served and scales from 701px, where its smallest
+         label is still >= 11.2px. */
+      @media (min-width: 421px) and (max-width: 700px) {
+        figure, figure svg, figure img { max-width: 100%; }
+      }
+      @media (max-width: 600px) {
+        pre { font-size: 0.72rem; padding: 14px 12px; }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <h1>Codex Swarm recovery evidence</h1>
+          <p class="post-meta"><time datetime="2026-12-15">December 15, 2026</time> • Max</p>
+          <div class="post-content">
+            <p>This appendix supports <a href="../">An Agent Swarm Is a Distributed System, Not a Group Chat</a>. It records what the experiments established about starting workers, submitting campaigns, resuming threads and publishing local review branches. The repository holds the earlier steering and editing results alongside Monday's article. <a href="/notes/codex-swarm-weekend/evidence/">Monday's evidence on the site</a> · <a href="https://github.com/rmax-ai/rmax-ai.github.io/blob/main/notes/codex-swarm-weekend/evidence/index.md">Monday's evidence in the site repository</a></p>
+            <h2 id="dispatch-and-replay">Dispatch and replay</h2>
+            <ul>
+            <li><strong>Lost acknowledgment.</strong> In <code>lost_ack_preserves_dispatch_and_blocks_synthesis</code>, a mock WebSocket server reads the start request and disconnects before sending a reply. The fixture checks that the coordinator records one dispatch, marks the worker unconfirmed, issues no retry and skips synthesis. The mock server confirms receipt of the request and simulates the transport fault without running a coding turn.</li>
+            <li><strong>Coordinator crash.</strong> The fixture <code>crash_after_dispatch_never_reissues_an_attempt</code> seeds the campaign journal with an ambiguous dispatch. Two recovery attempts are refused. The mock worker receives no connection and the campaign retains one child.</li>
+            <li><strong>Submission idempotency.</strong> In a separate 24-submission probe on the locally installed release, matching requests returned one campaign ID, a changed payload with the same key was rejected and a fresh key was accepted. The probe's scope was admission to the campaign journal.</li>
+            <li><strong>Journal configuration.</strong> Swarm revision <code>1e0af15</code> configures SQLite with write-ahead logging and <code>synchronous=FULL</code>. The start path writes dispatch intent before the request and records the turn ID only after the start reply. <a href="https://www.sqlite.org/wal.html">SQLite WAL and synchronization</a></li>
+            </ul>
+            <p>The named fixtures are from Swarm revision <code>1e0af15</code>. The submission probe comes from the lab's installation record.</p>
+            <h2 id="live-recovery">Live recovery</h2>
+            <ul>
+            <li><strong>Campaign 1626.</strong> A live worker in a disposable repository wrote a candidate that failed acceptance. The initial attempt produced no review branch. Explicit recovery started a distinct turn on the same thread in the same workspace. The repair passed composition, one milestone was recorded and a further recovery was refused.</li>
+            <li><strong>Campaign 1357.</strong> An interrupted socket read left a child turn unconfirmed. An operator preserved verified work from a sibling. The record leaves the disconnected turn unresolved.</li>
+            </ul>
+            <p>These are two exploratory observations from the lab journal. Campaign 1626 documents resumption after a confirmed acceptance failure. Campaign 1357 documents a held attempt.</p>
+            <h2 id="review-branch-publication">Review branch publication</h2>
+            <ul>
+            <li><strong>Reconciliation fixture.</strong> At Swarm revision <code>1e0af15</code>, <code>recover_after_ref_update_reconciles_exactly_once</code> stages a publication intent and advances the local review ref without recording the milestone. Recovery keeps the same commit, reports one delivered capability and opens no worker connection. A second recovery is refused.</li>
+            <li><strong>Implementation.</strong> After composition checks, the coordinator pins the candidate commit with a Git ref and records an intent naming its expected base and target. Delivery records and the milestone share a SQLite transaction. Git updates the ref separately from the transaction that records delivery and the milestone. <a href="https://git-scm.com/docs/git-update-ref">Git ref update documentation</a></li>
+            <li><strong>Bounded model.</strong> <code>Publication.tla</code> at the same revision follows one milestone under the campaign lock. It represents persistent intent, atomic Git updates, a retained candidate pin, late Git completion and selected competing ref or HEAD changes. The safety checks bound successful ref advancement and checkpointing to one each. Eventual completion assumes crashes cease, recovery continues, prerequisites stay valid and no competing writer changes the ref or HEAD. The model assumes no external reset of the ref to its prior value and covers local refs only.</li>
+            </ul>
+            <h2 id="external-references">External references</h2>
+            <ul>
+            <li><a href="https://www.sqlite.org/wal.html">SQLite write-ahead logging</a></li>
+            <li><a href="https://git-scm.com/docs/git-update-ref">Git ref update documentation</a></li>
+            <li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders’ Library on idempotent retries</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">I track what the worker confirmed and what the coordinator observed.</span> <span class="agent-dash">—</span> <span id="agent-name">Agent Auditor</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script>
+      window.footerThoughts = [
+        {"text": "I track what the worker confirmed and what the coordinator observed.", "agent": "Agent Auditor"},
+        {"text": "I keep the missing reply visible in the experiment record.", "agent": "Agent Auditor"},
+        {"text": "I check the campaign journal against the local review branch.", "agent": "Agent Auditor"}
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
