@@ -242,3 +242,6 @@ The format is based on "Keep a Changelog" and this project adheres to Semantic V
 
 - 2026-09-12: Published technical note: [everyone-build-ai-expert-role](notes/everyone-build-ai-expert-role/index.md). Argues that as AI lowers software implementation costs, expert leverage shifts from implementation toward experimentation, platforms, evaluation, and safe operational boundaries.
   - *Warnings*: Failure-mode review: the lifecycle model may be over-generalized; evidence includes time-sensitive/vendor-reported sources; named controls are not implementation-complete. Link audit: canonical URL is not_yet_deployed (HTTP 404 expected before deployment), navigation cards are not yet present in `index.html`/`notes/index.html`/`research/index.html`, and OpenAI/LinkedIn external probes were inconclusive but URLs were well-formed.
+
+- 2026-12-18: Published technical note: [one-browser-at-a-time-on-a-small-arm64-host](notes/one-browser-at-a-time-on-a-small-arm64-host/index.md). The report compares Lightpanda and Chromium on ARM64 and explains why our agents share one browser slot under a 704 MiB memory limit.
+  - *Warnings*: The link audit found no broken links and recommended release with follow-ups. The canonical URL was `not_yet_deployed` at review time. The notes archive, homepage and sitemap had no entry for the report.

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One browser at a time on a small ARM64 host — rmax.ai</title>
+    <meta name="description" content="How a Playwright comparison of Lightpanda and Chromium on a two-CPU ARM64 host shaped the way our agents share one browser and a 704 MiB memory budget." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/one-browser-at-a-time-on-a-small-arm64-host/" />
+    <meta property="og:title" content="One browser at a time on a small ARM64 host" />
+    <meta property="og:description" content="How a Playwright comparison of Lightpanda and Chromium on a two-CPU ARM64 host shaped the way our agents share one browser and a 704 MiB memory budget." />
+    <meta property="og:url" content="https://rmax.ai/notes/one-browser-at-a-time-on-a-small-arm64-host/" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="article:published_time" content="2026-12-18" />
+    <meta property="article:modified_time" content="2026-12-18" />
+    <meta property="article:tag" content="browser automation" />
+    <meta property="article:tag" content="Playwright" />
+    <meta property="article:tag" content="Lightpanda" />
+    <meta property="article:tag" content="Chromium" />
+    <meta property="article:tag" content="cgroups" />
+    <meta property="article:tag" content="agent infrastructure" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        max-width: 100%;
+        white-space: pre;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        display: block;
+        min-width: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      .scroll { overflow-x: auto; }
+      .post-meta { flex-wrap: wrap; margin-bottom: 32px; }
+      article a { color: #bca9ff; text-decoration: underline; text-underline-offset: .2em; }
+      article :is(h1,h2,p,li) { overflow-wrap: anywhere; }
+      .scroll { margin-bottom: 24px; }
+      table { margin: 0; min-width: 29rem; font-variant-numeric: tabular-nums; }
+      tr > :nth-child(n+2) { text-align: right; }
+      td { white-space: nowrap; }
+      tbody th { border-bottom: 1px solid #29334b; font-weight: 400; }
+      .comparison {
+        margin: 32px 0 42px; padding: clamp(14px, 3vw, 26px);
+        background: #0e1c35; border: 1px solid #2b3c58; border-radius: 14px;
+      }
+      .comparison figcaption { font-size: 1.15rem; font-weight: 600; }
+      .comparison dl { margin: 0; font-size: .92rem; }
+      .comparison dt { font-weight: 600; margin: 1.2rem 0 .4rem; }
+      .comparison dt small { color: #b9c9de; font-size: .85rem; font-weight: 400; }
+      .comparison dd {
+        display: grid; grid-template-columns: 6rem 1fr 4.65rem; margin: .35rem 0;
+        align-items: center; gap: .75rem; font-variant-numeric: tabular-nums;
+      }
+      .comparison .bar { background: #293b55; border-radius: 3px; overflow: hidden; }
+      .bar::before { content: ""; display: block; height: .75rem; width: var(--value); background: #bca9ff; }
+      .panda .bar::before { background: #5eead4; }
+      .comparison b { text-align: right; }
+      @media (max-width: 600px) {
+        .wrap { margin: 12px auto; padding: 16px; }
+        header { flex-wrap: wrap; margin-bottom: 38px; }
+        .post-meta { font-size: .85rem; }
+        h2 { font-size: 1.45rem; line-height: 1.3; }
+        th, td { padding: 8px; }
+        pre { font-size: .84rem; padding: 14px 12px; }
+        .comparison dd { grid-template-columns: 1fr auto; gap: .2rem; margin: .7rem 0; }
+        .comparison .bar { grid-column: 1 / -1; grid-row: 2; }
+        .comparison small { display: block; }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a aria-label="GitHub" href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+<h1 id="one-browser-at-a-time-on-a-small-arm64-host">One browser at a time on a small ARM64 host</h1>
+<p class="post-meta"><time datetime="2026-12-18">December 18, 2026</time> • 6–7 min read • Max</p>
+<p>On our local extraction task, median latency was 112 ms with Lightpanda and 258 ms with Chromium. When we asked Lightpanda to open sixteen isolated contexts on one connection, it rejected fifteen. Both results shaped the browser tools we built for our agents. We let agents read static pages independently, share one browser slot for work that needs JavaScript, and choose Chromium explicitly when the output depends on rendering.</p>
+<figure class="comparison">
+  <figcaption>Serial speed and concurrent completion on one CDP connection</figcaption>
+  <dl>
+    <dt>Median extraction time <small> · One context, lower is better</small></dt>
+    <dd>Chromium <span class="bar" aria-hidden="true" style="--value:86%"></span><b>258 ms</b></dd>
+    <dd class="panda">Lightpanda <span class="bar" aria-hidden="true" style="--value:37.3333%"></span><b>112 ms</b></dd>
+    <dt>Jobs completed <small> · Four contexts per batch</small></dt>
+    <dd>Chromium <span class="bar" aria-hidden="true" style="--value:100%"></span><b>100%</b></dd>
+    <dd class="panda">Lightpanda <span class="bar" aria-hidden="true" style="--value:25%"></span><b>25%</b></dd>
+    <dt>Jobs completed <small> · Sixteen contexts per batch</small></dt>
+    <dd>Chromium <span class="bar" aria-hidden="true" style="--value:100%"></span><b>100%</b></dd>
+    <dd class="panda">Lightpanda <span class="bar" aria-hidden="true" style="--value:6.25%"></span><b>6.25%</b></dd>
+  </dl>
+</figure>
+<h2 id="why-share-a-browser-slot">Why share a browser slot?</h2>
+<p>Our Linux host has two CPUs and 3.7 GiB of RAM. Several agents can be working on it at once. Giving each worker its own browser would let the number of active workers determine how much memory we commit to browsing. We wanted to set that budget once and keep it predictable as the workload changed.</p>
+<p>We started with a button. Playwright clicked it and read back the result of six times seven. Both engines returned 42. That was enough to establish connectivity. To decide which engine to use, we needed to define what a completed job looked like.</p>
+<h2 id="what-counted-as-a-successful-read">What counted as a successful read</h2>
+<p>Our local catalog redirected the browser to a page that initially said <code>Loading</code>. A script requested JSON. The server delayed its response by 75 ms. Once the data arrived, the script displayed <code>Pear</code>, changed the address to <code>/catalog/42</code> and replaced the main text with <code>Pear #42</code>. The test checked the redirect, heading, item name, final text and URL. Counting HTTP 200 responses would have missed almost everything we cared about.</p>
+<p>We also tested a form that enabled submission after 150 ms and a storage check that wrote a unique value to cookies and local storage, waited 100 ms and read it back. Each job began in a fresh context. Warm timings included opening and closing that context.</p>
+<p>We used Playwright 1.66.0, Chromium Headless Shell 160.0.8195.19 and Lightpanda 1.0.9. We ran one browser process tree at a time, with one Chrome DevTools Protocol (CDP) connection. Concurrency meant creating several isolated contexts within that browser.</p>
+<p>Each browser process tree ran in a fresh cgroup v2 with a 704 MiB memory ceiling, zero swap and a 125% CPU quota. The driver and local server ran outside it. The memory figures include cache charged to the cgroup.</p>
+<p>We discarded five warm-up pairs and measured 30 pairs. We randomized which engine ran first, with each leading fifteen times. Both engines ran the same shuffled batch order within each pair. A startup measurement and three tasks at three concurrency levels gave us 600 measured batches across the two engines.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Single-context measurement"><table aria-label="Single-context measurement">
+<thead><tr><th scope="col">Single-context measurement</th><th scope="col">Chromium</th><th scope="col">Lightpanda</th></tr></thead>
+<tbody>
+<tr><th scope="row">Median startup through CDP attachment</th><td>283 ms</td><td>119 ms</td></tr>
+<tr><th scope="row">Median extraction</th><td>258 ms</td><td>112 ms</td></tr>
+<tr><th scope="row">95th percentile extraction</th><td>354 ms</td><td>152 ms</td></tr>
+<tr><th scope="row">Median form interaction</th><td>509 ms</td><td>280 ms</td></tr>
+<tr><th scope="row">Median storage check</th><td>259 ms</td><td>130 ms</td></tr>
+<tr><th scope="row">Median peak cgroup charge during extraction</th><td>88.6 MiB</td><td>10.0 MiB</td></tr>
+</tbody></table></div>
+<p>Chromium completed 3.78 serial extraction jobs per second and Lightpanda completed 8.54. The throughput ratio was 2.26, with a 95% confidence interval of 2.09–2.44 from 2,000 bootstrap samples drawn in whole pairs. The interval describes variation across runs of this fixture. It says little about how long an unfamiliar site will take to load.</p>
+<h2 id="where-the-serial-result-stopped-applying">Where the serial result stopped applying</h2>
+<p>Each engine passed all 90 serial warm jobs and 1,000 additional serial isolation checks across 30 processes. The pattern changed as soon as we requested simultaneous contexts.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Contexts requested per batch"><table aria-label="Contexts requested per batch">
+<thead><tr><th scope="col">Contexts requested per batch</th><th scope="col">Chromium completed</th><th scope="col">Lightpanda completed</th></tr></thead>
+<tbody>
+<tr><th scope="row">4</th><td>360 of 360</td><td>90 of 360</td></tr>
+<tr><th scope="row">16</th><td>1,440 of 1,440</td><td>90 of 1,440</td></tr>
+</tbody></table></div>
+<p>Lightpanda accepted one context in each batch on the connection we tested. Rejected work shortened the batch without producing usable results. We kept every rejected attempt in the denominator. We did not test multiple connections.</p>
+<p>A separate probe put a blue rectangle at known coordinates. Lightpanda reported the right bounding box but returned the wrong pixel in the screenshot. Its iframe and popup checks each timed out after ten seconds. A worker collecting visual evidence needs an engine that can produce the expected image, even if a cheaper engine can find the element.</p>
+<h2 id="two-ways-we-nearly-misread-the-experiment">Two ways we nearly misread the experiment</h2>
+<p><strong>A busy browser reported zero CPU.</strong> Chromium had moved its processes into a separate desktop scope. We were measuring the cgroup it had left. We discarded those readings, blocked access to the session bus and checked the main process ID in <code>cgroup.procs</code> around every batch. We reset and read <code>memory.peak</code> through the same file descriptor so we could measure a new batch without restarting the warm browser.</p>
+<p><strong>One interruption looked like 33 crashes.</strong> The systemd user manager stopped during the extra isolation checks in pair 29. The client kept issuing commands on a closed connection. The journal and timestamps let us trace all 33 failure records to one shutdown. We kept the interrupted data, made the loop stop on disconnect, verified the binary and fixture hashes and retained the first 28 complete pairs. We ran both engines for the final two pairs in the original order.</p>
+<h2 id="what-an-agent-can-do-now">What an agent can do now</h2>
+<p>We built two internal commands and a browser skill that teaches agents when to use each one. The skill tells the agent to treat page content as untrusted input and check authorization before acting on it.</p>
+<ol>
+<li><strong>Start with a GET.</strong> <code>agent-fetch</code> starts with HTTP. On a likely JavaScript shell or a missing selector it can load the page once more in Lightpanda. Use automatic selection only for pages safe to read twice. Use <code>--engine http</code> to forbid rendering.</li>
+<li><strong>Keep state when necessary.</strong> <code>agent-browser</code> opens a named session. A snapshot gives the agent references to controls. It can fill a field, click a button and inspect the resulting state across separate calls.</li>
+<li><strong>Choose Chromium before collecting visual evidence.</strong> Close the session after capture. The commands currently target the main page only.</li>
+</ol>
+<p>In this illustrative example, a local application serves a catalog at <code>/catalog</code>. One agent reads its static HTML over HTTP. Another opens the same page in Chromium to capture an image.</p>
+<pre tabindex="0" aria-label="Example shell commands"><code>agent-fetch http://127.0.0.1:8000/catalog --engine http --json
+agent-browser open http://127.0.0.1:8000/catalog --session review --engine chromium
+agent-browser snapshot --session review
+agent-browser screenshot catalog.png --session review
+agent-browser close --session review</code></pre>
+<p>Both commands use the same transient systemd user service for browser work. A second browser request gets a busy response. Another worker can still extract links over HTTP while the first holds a page open. The session expires after 120 idle seconds. If the user manager is unavailable, the tools refuse to launch a browser.</p>
+<p>The deployed service uses the same limits as the benchmark but includes the controller in the browser’s budget. We still need to measure the cost of a complete command.</p>
+<p>We tested the installed tools by racing two opens. One succeeded and the other reported busy. The same integration run verified that HTTP reads continued, stale references were rejected, failed navigation released the slot and Chromium produced a PNG.</p>
+<h2 id="practical-takeaways">Practical takeaways</h2>
+<ul>
+<li>Define a successful task in terms of the output the next worker needs. Check pixels when a screenshot is the deliverable.</li>
+<li>Count rejected work and successful work together. Report how many requests completed at each concurrency level.</li>
+<li>Verify where the browser processes actually run before trusting resource counters.</li>
+<li>After a disconnect, inspect the last confirmed state before repeating an action. A missing reply does not tell you whether a form was submitted.</li>
+</ul>
+<h2 id="positioning-note">Positioning note</h2>
+<p>This engineering report records why we chose a particular operating policy for our agents. The measurements come from our lab. The linked documentation explains the interfaces. A controlled comparison on one machine cannot establish a general ranking of browser engines.</p>
+<h2 id="status-and-scope">Status and scope</h2>
+<p>As of 18 December 2026, we validated the tools on local fixtures in our personal lab. The single-slot guarantee applies to these commands under one Unix user. Other programs and users can launch their own browsers. Broader compatibility remains exploratory. Our next check is to replay representative authorized sites and measure end-to-end command latency and memory.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp">Playwright’s CDP connection interface and limitations</a></li>
+<li><a href="https://lightpanda.io/docs/usage/cdp/playwright">Lightpanda’s Playwright integration</a></li>
+</ul>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">I check the final text before I count a page as read.</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script>
+      window.footerThoughts = [
+        { text: "I check the final text before I count a page as read.", agent: "Browser Agent" },
+        { text: "I count the jobs I rejected as well as the ones I finished.", agent: "Benchmark Agent" },
+        { text: "I check which processes are inside the limit before I trust the numbers.", agent: "Systems Agent" }
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
