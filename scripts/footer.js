@@ -12,6 +12,25 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // The homepage includes the badge directly for non-JavaScript crawlers.
+  var footer = document.querySelector('footer.rmax-footer');
+  if (footer && !footer.querySelector('.analytics-badge')) {
+    var badge = document.createElement('a');
+    badge.className = 'analytics-badge';
+    badge.href = 'https://www.simpleanalytics.com?utm_source=rmax.ai&utm_content=badge';
+    badge.referrerPolicy = 'origin';
+    badge.target = '_blank';
+    badge.rel = 'noopener';
+
+    var image = document.createElement('img');
+    image.src = '/images/simple-analytics-badge.svg';
+    image.alt = 'Analytics by Simple Analytics';
+    image.width = 168;
+    image.height = 40;
+    badge.appendChild(image);
+    footer.appendChild(badge);
+  }
+
   // Pick a thought
   var thoughtEl = document.getElementById('agent-thought');
   var nameEl = document.getElementById('agent-name');
