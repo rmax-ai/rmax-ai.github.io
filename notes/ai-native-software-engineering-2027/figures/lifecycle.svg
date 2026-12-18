@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="676" viewBox="0 0 360 676" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">A counterexample travels with the change</title>
+<desc id="desc">An escaped defect reopens the claim and becomes a protected regression case.</desc>
+<rect x="0" y="0" width="360" height="676" fill="#f1f5fa"/>
+<text x="16" y="40" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">A counterexample</text>
+<text x="16" y="72" font-size="26" fill="#14243c" font-weight="700" text-anchor="start">travels with the change</text>
+<rect x="16" y="90" width="328" height="2" fill="#b0c1d6"/>
+<rect x="16" y="105" width="263" height="64" fill="#d8e5f4"/>
+<text x="32" y="133" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">1 Define</text>
+<text x="54" y="158" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Policy owner</text>
+<path d="M146 170L146 187m6 -8L146 187l-6 -8" fill="none" stroke="#374c65" stroke-width="2"/>
+<rect x="16" y="189" width="263" height="64" fill="#d8e5f4"/>
+<text x="32" y="217" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">2 Disprove</text>
+<text x="54" y="242" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Old build fails</text>
+<path d="M146 254L146 271m6 -8L146 271l-6 -8" fill="none" stroke="#374c65" stroke-width="2"/>
+<rect x="16" y="273" width="263" height="64" fill="#d8e5f4"/>
+<text x="32" y="301" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">3 Implement</text>
+<text x="54" y="326" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Isolated worker</text>
+<path d="M146 338L146 355m6 -8L146 355l-6 -8" fill="none" stroke="#374c65" stroke-width="2"/>
+<rect x="16" y="357" width="263" height="64" fill="#d8e5f4"/>
+<text x="32" y="385" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">4 Challenge</text>
+<text x="54" y="410" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Hidden cases</text>
+<path d="M146 422L146 439m6 -8L146 439l-6 -8" fill="none" stroke="#374c65" stroke-width="2"/>
+<rect x="16" y="441" width="263" height="64" fill="#d8e5f4"/>
+<text x="32" y="469" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">5 Integrate</text>
+<text x="54" y="494" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Combined build</text>
+<path d="M146 506L146 523m6 -8L146 523l-6 -8" fill="none" stroke="#374c65" stroke-width="2"/>
+<rect x="16" y="525" width="263" height="64" fill="#d8e5f4"/>
+<text x="32" y="553" font-size="22" fill="#14243c" font-weight="700" text-anchor="start">6 Observe</text>
+<text x="54" y="578" font-size="20" fill="#374c65" font-weight="400" text-anchor="start">Limited rollout</text>
+<path d="M279 557H314V137H281m11 -9l-11 9 11 9" fill="none" stroke="#973b0a" stroke-width="4"/>
+<text x="16" y="609" font-size="20" fill="#973b0a" font-weight="700" text-anchor="start">An escaped defect reopens</text>
+<text x="16" y="634" font-size="20" fill="#973b0a" font-weight="700" text-anchor="start">the claim and becomes a</text>
+<text x="16" y="659" font-size="20" fill="#973b0a" font-weight="700" text-anchor="start">protected regression case.</text>
+</svg>

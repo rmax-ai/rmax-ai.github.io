@@ -3,6 +3,9 @@
 
 Thoughts on software, AI, and systems.
 
+### [The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness](/notes/ai-native-software-engineering-2027/)
+*December 16, 2026* — When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027.
+
 ### [What Is a Failed Experiment Worth?](/notes/what-is-a-failed-experiment-worth/)
 *December 12, 2026* — A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next.
 

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness — rmax.ai</title>
+    <meta name="description" content="When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/ai-native-software-engineering-2027/" />
+    <meta property="og:title" content="The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness" />
+    <meta property="og:description" content="When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027." />
+    <meta property="og:url" content="https://rmax.ai/notes/ai-native-software-engineering-2027/" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="article:modified_time" content="2026-12-18" />
+    <meta property="article:tag" content="verification engineering" />
+    <meta property="article:tag" content="software delivery" />
+    <meta property="article:tag" content="coding agents" />
+    <meta property="article:tag" content="developer infrastructure" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        max-width: 100%;
+        white-space: pre;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        display: block;
+        min-width: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      .scroll { overflow-x: auto; }
+      .post-meta { flex-wrap: wrap; margin-bottom: 32px; }
+      article a { color: #bca9ff; text-decoration: underline; text-underline-offset: .2em; }
+      article :is(h1,h2,p,li) { overflow-wrap: anywhere; }
+      .scroll { margin-bottom: 24px; }
+      table { margin: 0; min-width: 29rem; font-variant-numeric: tabular-nums; }
+      tr > :nth-child(n+2) { text-align: right; }
+      td { white-space: nowrap; }
+      tbody th { border-bottom: 1px solid #29334b; font-weight: 400; }
+      .comparison {
+        margin: 32px 0 42px; padding: clamp(14px, 3vw, 26px);
+        background: #0e1c35; border: 1px solid #2b3c58; border-radius: 14px;
+      }
+      .comparison figcaption { font-size: 1.15rem; font-weight: 600; }
+      .comparison dl { margin: 0; font-size: .92rem; }
+      .comparison dt { font-weight: 600; margin: 1.2rem 0 .4rem; }
+      .comparison dt small { color: #b9c9de; font-size: .85rem; font-weight: 400; }
+      .comparison dd {
+        display: grid; grid-template-columns: 6rem 1fr 4.65rem; margin: .35rem 0;
+        align-items: center; gap: .75rem; font-variant-numeric: tabular-nums;
+      }
+      .comparison .bar { background: #293b55; border-radius: 3px; overflow: hidden; }
+      .bar::before { content: ""; display: block; height: .75rem; width: var(--value); background: #bca9ff; }
+      .panda .bar::before { background: #5eead4; }
+      .comparison b { text-align: right; }
+      @media (max-width: 600px) {
+        .wrap { margin: 12px auto; padding: 16px; }
+        header { flex-wrap: wrap; margin-bottom: 38px; }
+        .post-meta { font-size: .85rem; }
+        h2 { font-size: 1.45rem; line-height: 1.3; }
+        th, td { padding: 8px; }
+        pre { font-size: .84rem; padding: 14px 12px; }
+        .comparison dd { grid-template-columns: 1fr auto; gap: .2rem; margin: .7rem 0; }
+        .comparison .bar { grid-column: 1 / -1; grid-row: 2; }
+        .comparison small { display: block; }
+      }
+      figure { margin: 32px auto; max-width: 720px; }
+      figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+      figcaption { margin-top: 12px; color: #b8c8df; font-size: 0.95rem; }
+      @media (max-width: 700px) {
+        figure { max-width: 420px; }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a aria-label="GitHub" href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+<h1>The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness</h1>
+<p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time> • 20–24 min read • Max</p>
+<p><em>2027 outlook · Evidence reviewed through 16 December 2026</em></p>
+<h2>1. The end of code scarcity, for some kinds of work</h2>
+<p>An engineer at Anthropic rejected a proposed fix for a discrepancy between two versions of an API. The discrepancy surfaced through four discussion threads and a web search tool. The repair would have added code the team expected to throw away.</p>
+<p>What stands out in <a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic’s migration account</a> is how the team found the discrepancy. Engineers had arranged for a new implementation in Rust to see traffic alongside the existing Messages API. They could compare behavior and look for the same signature again after a repair. For each shadowed request, the old service supplied a record of what it actually did. That gave the team an independent way to challenge a proposed repair.</p>
+<p>Consider a different request for the same engineers. A customer wants to revoke access to exported data. Should a download that started before revocation finish? Should an already issued link work from a cache? Reproducing yesterday's behavior offers little guidance. A team can generate several implementations before the people responsible for the promise have agreed what it means.</p>
+<p>My hypothesis for 2027 is that <strong>teams can generate changes faster than they can decide which ones belong in production.</strong> What best predicts where that gap opens? I’d start with the cost of getting an independent answer when a proposed change is wrong. A team that handles both migrations and access policy can test that idea within a single service.</p>
+<h2>2. What makes an engineering system AI-native?</h2>
+<p>What can an engineer hand off? In conventional development an engineer receives a problem and works in a repository with compilers, tests and automation. With an assistant, the engineer delegates a fragment and stays in the editing loop. With an agent, the engineer can delegate a task, leave and return to a candidate change. At the fourth stage the organization designs its development system around many such attempts happening concurrently.</p>
+<figure class="post-figure">
+  <picture>
+    <source media="(max-width: 700px)" srcset="figures/stages.svg" />
+    <img src="figures/stages-desk.svg" alt="Conceptual progression from a human-owned edit through suggestions and delegated tasks to concurrent attempts governed by shared release rules." width="720" height="396" loading="lazy" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption>From a human-owned edit to concurrent attempts</figcaption>
+</figure>
+<p>In a system built for concurrent attempts, a new worker can obtain a clean environment, discover the relevant contract, exercise the service, submit a reproducible result and surrender its access. None of that requires reconstructing a senior engineer's laptop. A second worker can challenge the result without accepting the first worker's account of what happened. Someone can stop both. These are operational tests for the term <em>AI-native</em>. A department can meet them for library upgrades and still handle access policy by close collaboration between people.</p>
+<p>The distinction matters for productivity studies. An experiment that offers autocomplete measures a different intervention from one that restructures the repository and the release process. The latter changes the costs of experimentation for human engineers too. Crediting every improvement to the model obscures the return on the platform.</p>
+<p>It also matters for autonomy. <a href="https://arxiv.org/abs/2503.14499">METR's task horizon</a> expresses difficulty in the time people typically need for tasks a system completes with a given probability, commonly 50 percent. The estimate depends on task selection and scoring. Anthropic's vendor-selected <a href="https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf">Rakuten example</a> reports seven hours of elapsed time on one job. It supplies no runtime distribution. Neither number answers how long an organization should grant a worker authority to act. A ten-second write to a shared store can deserve more supervision than an overnight build.</p>
+<h2>3. What moved at Anthropic</h2>
+<p>Consider the infrastructure decisions first. In its <a href="https://www.anthropic.com/research/redesigning-source-control">October account of Scion</a>, Anthropic reports around 2,500 changes merged per day in May 2026 and over 30,000 in September. It describes roughly 25 million daily checkouts for continuous integration alone. These counts describe work reaching a monorepo and demand on its readers. They leave open how many changes served one request, how much was rework and what reached customers.</p>
+<p>A checkout once looked like a modest fixed expense at the beginning of a job. Multiply it across a fleet and repeated transfer of unchanged files competes with the work the fleet exists to do. Scion assumes online clients. Clients query servers and fetch files on demand. The authors flag unusual scale and token use. The team reports reviewing every change request for this system, with attention directed toward intent, and running automated checks after merge and before deployment.</p>
+<p>Read together, those decisions divide the old act of approving a pull request into several jobs. A person can assess intent before integration. A machine can check properties of the combined revision later. A release mechanism has to prevent a failed combination from reaching users. Moving a check later creates a new obligation to identify which builds are eligible to ship.</p>
+<p>The human evidence is more ambiguous. In an <a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">August 2025 internal survey</a> of 132 engineers and researchers, respondents estimated an average productivity lift of 50 percent. More than half put the fraction of work they could fully delegate at 20 percent or less. The survey was nonanonymous and vulnerable to recall and selection bias. The authors interviewed the first 53 respondents and analyzed usage logs. A person who explores three designs before lunch may reasonably report a large gain while taking just as long to get one approved.</p>
+<p>A <a href="https://www.anthropic.com/research/claude-code-expertise">separate study of roughly 400,000 Claude Code sessions</a> attributed about 70 percent of planning decisions to users and about 80 percent of execution decisions to Claude. Sessions rated higher in user expertise more often showed evidence of success. Both expertise and success were inferred from sessions. A skilled user may make success easier to observe by asking for tests. The researchers could not see whether the work survived in production.</p>
+<p>The company's <a href="https://www.anthropic.com/research/employment-at-anthropic">employment study</a> offers a clue about where time goes. Across 2,000 classified session summaries, the mean share about managing work rose from 10 to 22 percent. A session count says little about minutes spent.</p>
+<p>The junior share of technical hires fell from 27 to 9 percent. Automated analysis of successful candidates' interview records since 2024 found rising mentions of autonomy and judgment.</p>
+<p>What about the code itself? Comparing work within the same employee, month and directory, the authors detected no difference in 90-day deletion or explicit revert rates between agent and human code. The assignments differed between groups. These proxies miss defects that persist. Company growth, hiring choices and a changing mix of work complicate any causal story.</p>
+<p>Two weaker signals deserve separate treatment. The <a href="https://resources.anthropic.com/2026-agentic-coding-trends-report">2026 report</a> forecasts wider automated oversight. A <a href="https://job-boards.greenhouse.io/anthropic/jobs/5510980008">Staff+ Developer Experience vacancy</a> asks an engineer to improve review, testing and CI and measure performance. A forecast indicates a vendor's expectations. A job description records hiring intent. Neither establishes that the resulting system works.</p>
+<h2>4. Following a constraint through the system</h2>
+<p>A <a href="https://www.nber.org/papers/w35275">working paper</a> links tool telemetry and GitHub activity for more than 500,000 developers in a matched event study. The authors estimate cumulative increases across coding tool generations of 240 percent in commits, 80 percent in projects and 30 percent in releases. These observational estimates suggest that gains diminish downstream. Selection into adoption may affect the estimates. They cannot identify review as the cause or establish release quality.</p>
+<p>The accounting problem arises when records are missing. Without an individual record for each attempt, an aggregate failure rate cannot identify the repair that caused it.</p>
+<p>Give each distinct intended outcome a stable identifier before work begins. Link competing candidates and subsequent repairs to that identifier. Define a unit small enough to release and evaluate independently. For a fixed class of work, five measures then become useful.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Measure"><table aria-label="Measure">
+<thead>
+<tr>
+<th>Measure</th>
+<th>Unit over a fixed interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generation throughput</td>
+<td>Candidate attempts made ready for assessment, including repairs</td>
+</tr>
+<tr>
+<td>Verification throughput</td>
+<td>Completed assessment decisions, including rejections and repeat visits</td>
+</tr>
+<tr>
+<td>Integration throughput</td>
+<td>Accepted candidates incorporated into a tested combined revision</td>
+</tr>
+<tr>
+<td>Verified delivery throughput</td>
+<td>Distinct outcomes released with required evidence and still meeting the stated checks after a defined observation window</td>
+</tr>
+<tr>
+<td>Delivered business value</td>
+<td>Incremental benefit to users or the business against a comparison condition, net of relevant costs</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fourth is observable only with a delay and within the reach of the checks. An undetected defect can survive the window. An outcome with insufficient traffic remains unresolved. A perfectly implemented feature that customers ignore can score well on the fourth measure and poorly on the fifth.</p>
+<figure class="post-figure">
+  <picture>
+    <source media="(max-width: 700px)" srcset="figures/constraints.svg" />
+    <img src="figures/constraints-desk.svg" alt="Possible constraints at generation, assessment and integration as more generators and reusable checks are introduced." width="720" height="350" loading="lazy" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption>Where the next attempt waits</figcaption>
+</figure>
+<p>The <a href="https://opess.ethz.ch/course/section-5-1/5-1-5b-beyond-mrp-ii-the-theory-of-constraints/">Theory of Constraints</a> suggests a practical experiment. Find the resource limiting completed work, protect its useful time, align arrivals with it and test whether increasing its capacity improves the whole system. A long review queue by itself gives an incomplete diagnosis. Reviewers might be waiting for a test environment, or every ticket might be waiting on the same unresolved policy decision.</p>
+<p><a href="https://pubsonline.informs.org/doi/abs/10.1287/opre.9.3.383">Little's law</a> adds discipline. In a stable system with consistent boundaries, average work in progress equals completion rate times average time in the system. At 20 review visits completed per day, 60 visits in progress on average imply three days per visit, including service. That calculation cannot estimate a steady wait for a queue growing by ten visits every day. During overload, track arrivals, exits, cancellations and the age of unfinished work directly.</p>
+<p>For each service, record active minutes and waiting minutes separately. A specialist with two hours available can handle twelve ten-minute decisions in an idealized day. One ambiguous request consuming an hour halves the time left for routine work. If the specialist handles both policy questions and release exceptions, adding the two apparent capacities double counts the same person. Even below average capacity, bursts and uneven service times can strand work. Admission limits buy time to learn which requests deserve the next scarce hour.</p>
+<h2>5. Verification Engineering and the cost of being wrong</h2>
+<p>Verification Engineering is a candidate name for the work of designing, maintaining and measuring how a system decides that a claim has enough support. Its useful output might be a reference implementation, an adversarial test corpus, a calibrated reviewer or a reason to retire an expensive gate. The discipline earns a separate identity only if managing these resources across teams improves decisions enough to justify the coordination cost.</p>
+<p>Five distinctions keep the assignment tractable.</p>
+<ul>
+<li><strong>Correctness</strong> is satisfaction of a specified property under stated assumptions.</li>
+<li><strong>Verification</strong> checks that relationship by methods whose strength varies from examples to proof.</li>
+<li><strong>Assurance</strong> is the broader argument for trusting the system in context, including reasons the evidence could mislead.</li>
+<li><strong>Security</strong> includes what an adversary can do with the authority available.</li>
+<li><strong>Safe delivery</strong> concerns exposure, detection and recovery while a change takes effect.</li>
+</ul>
+<p>The <a href="https://www.sel4.systems/Research/pdfs/seL4-formal-verification-operating-system-kernel.pdf">seL4 kernel work</a> illustrates why the boundary matters. A machine-checked relationship between C code and an abstract specification is powerful evidence within its assumptions. The result cannot decide whether a customer's revocation policy is fair or whether an operator installed the intended build. An <a href="https://insights.sei.cmu.edu/documents/1424/2013_021_001_88002.pdf">assurance case</a> gives those additional claims a place to live, along with challenges to the argument.</p>
+<p>A useful test for independence is to imagine an error and ask how it would reach both the candidate and the check. If a generator interprets revocation as blocking only new links, a second agent reading its summary may write excellent tests for that interpretation. Give the verifier a policy owner's examples, a separate client and a cache the generator did not configure. The reason for confidence has changed, even if the same model operates both clients.</p>
+<p>There is evidence for taking this risk seriously. <a href="https://arxiv.org/abs/2305.01210">EvalPlus</a> exposed erroneous solutions by expanding a synthetic benchmark's tests, though its oracle remained incomplete. <a href="https://arxiv.org/abs/2506.07962">Research on correlated model errors</a> shows how correlated errors between models and surrogate labels can inflate estimated accuracy; transfer to particular code reviews is unknown. A <a href="https://arxiv.org/abs/2609.34198">2026 preprint</a> comparing judges with executable outcomes on 250 SWE-bench Verified issues found eight judge-only intervals. The design covered 20 version pairs and three primary judges and included a judge outage. The eight judge-only intervals indicated upgrades that execution-based intervals could not establish. Execution tests have blind spots too. The disagreement is a reason to recalibrate when the generator changes.</p>
+<p>Verification itself is becoming a target for automation. <a href="https://www.anthropic.com/research/formal-verification">Anthropic and Theorem</a> report machine-checked security properties for selected entry points across more than 100 libraries. The proof covers fuzz entry points under a static, single-threaded RISC-V Linux setting with fixed memory and trusted semantics. Token costs can be high. A <a href="https://www.anthropic.com/research/finding-logic-bugs">December study</a> of 21 historical logic bugs found a marked advantage when the relevant invariant was supplied to the model. The sample is small and historical examples can be familiar to a model. Together these results suggest a new division of labor. Whether automation lowers the cost of proving a chosen statement, while choosing the statement worth proving remains expensive, is an empirical question.</p>
+<p>For routine formatting, a trusted deterministic formatter and a clean rerun may settle the question cheaply. Separate authority when errors are costly, the proposed change can modify its own tests, or the specification admits materially different interpretations. Reserve independent human judgment for disputed obligations and exceptions. Sample easy approvals as well. A reviewer who sees only escalations has no way to estimate what the system quietly lets through.</p>
+<h2>6. A lifecycle that starts with a counterexample</h2>
+<p>Return to the export service. The policy owner decides that a request beginning after revocation is acknowledged must receive no protected bytes, even through a previously issued link. An in-flight transfer is explicitly outside this decision. That exclusion matters enough to show to the customer.</p>
+<figure class="post-figure">
+  <picture>
+    <source media="(max-width: 700px)" srcset="figures/lifecycle.svg" />
+    <img src="figures/lifecycle-desk.svg" alt="Conceptual lifecycle connecting a claim and counterexample to isolated implementation, a challenge against hidden cases, integration and observation." width="720" height="392" loading="lazy" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption>A counterexample travels with the change</figcaption>
+</figure>
+<p>Before changing code, a verifier warms a cache, revokes access, waits for acknowledgment and fetches through a second client. The old version returns data. The verifier saves a minimal synthetic trace. A positive control checks that an authorized user still succeeds. Otherwise an implementation that disables all downloads could pass.</p>
+<p>The worker receives the contract and visible examples. A separate runner retains variants involving another cache region and a retry. The worker can add tests but cannot change the protected runner or its expected results. A failed trial produces a short record of the violated condition, the environment and the smallest known reproduction. An inconclusive run, such as a timeout before the request reaches the service, stays inconclusive.</p>
+<p>For a passing candidate, attach the requirement revision, source and artifact digests, runner version, fixtures, result, reviewer decision and remaining exclusions. Recheck the combined build. If the cache configuration changes, invalidate the corresponding evidence even when the application binary stays identical. Keep sensitive traces under limited access with an expiry date. Preserve sanitized reproductions and provenance where policy allows.</p>
+<p>A <a href="https://sre.google/workbook/canarying-releases/">canary release</a> compares limited exposure against a control. For this change a privacy violation would already be harm. Use synthetic tenants first, keep the old link path blocked where necessary and require a tested way to disable downloads. Compare successful authorized downloads and denial behavior by region. A low aggregate error rate can conceal a complete failure for one small population. If traffic is too sparse, hold expansion.</p>
+<p>A rollback restores code. It cannot retrieve bytes already disclosed. That asymmetry determines which checks must finish before exposure and which can safely learn from production. Feed any escaped example into the protected suite and reopen the acceptance decision for related releases.</p>
+<h2>7. Rebuilding the developer platform</h2>
+<p>The old workstation concealed a surprising number of services. A person remembered how to start a dependency, recognized a stale fixture, knew which red test to ignore and had credentials that worked. Hundreds of short-lived workers expose the cost and danger of inheriting those conveniences.</p>
+<p><a href="https://openai.com/index/harness-engineering/">OpenAI's harness engineering account</a> describes one project where each Git worktree could boot the application with its own temporary logs, metrics and traces. An agent could inspect browser state. This makes feedback available while the worker still has the relevant context. It also makes an intermittent failure easier for someone else to investigate, provided the system exports enough evidence before teardown.</p>
+<figure class="post-figure">
+  <picture>
+    <source media="(max-width: 700px)" srcset="figures/stack.svg" />
+    <img src="figures/stack-desk.svg" alt="Five platform layers covering isolated execution, source and CI, evaluation, evidence and release." width="720" height="402" loading="lazy" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption>Infrastructure for concurrent attempts</figcaption>
+</figure>
+<p>Start with an identity per run. Issue short-lived capabilities scoped to a task. Constrain file access and network destinations, as in <a href="https://www.anthropic.com/research/claude-code-sandboxing">Anthropic's sandbox design</a>. Treat repository text and tool output as untrusted input. Keep release credentials outside the worker and require a separate service to attest which artifact passed which checks. A successful build of untrusted code should confer no additional authority on that code.</p>
+<p>Next, separate cheap reads from scarce writes. Cache immutable dependencies, bound concurrent builds per owner and cancel obsolete work. Test interacting patches together on the revision intended for deployment. If two changes independently pass against yesterday's base, one can still remove a field the other reads. A queue that batches compatible changes needs a way to isolate the offending combination when a batch fails.</p>
+<p>Finally, make the workflow replaceable. Anthropic's <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">early long-running harness</a> used an initializer, a feature list and progress records across sessions. A <a href="https://www.anthropic.com/research/harness-design-long-running-apps">later application experiment</a> exercised negotiated tests via Playwright. With a different model the team dropped sprints and used end-of-build QA rounds. A platform that permanently encodes yesterday's compensating steps may spend tomorrow's savings on redundant coordination.</p>
+<p>Multiple agents add failure modes of their own. <a href="https://arxiv.org/abs/2503.13657">Cemri and colleagues</a> classify failures involving coordination, verification and termination. A durable task record should identify who owns the next decision, what would terminate the run and which dependency is blocking it. Otherwise two workers can repeatedly hand each other the same unresolved question.</p>
+<h2>8. The economics of a verified change</h2>
+<p>Consider a deliberately simplified production model. Take one class of requests, with at most one live attempt per request. Assume enough demand, a fixed mix of first attempts and repairs, no losses after integration and no selective prioritization. Let G be generation capacity in attempts per day, V assessment capacity in decisions per day and I integration capacity in accepted changes per day. Each attempt takes one decision. A release service can expose at most R integrated changes per day.</p>
+<p>Let p be the fraction of attempts that genuinely meet the contract. Let a be the probability of accepting an incorrect attempt and b the probability of rejecting a correct one. Then the fraction accepted is</p>
+<p><code>q = p × (1 − b) + (1 − p) × a</code>.</p>
+<p>With positive q and admission control, the sustainable rate of assessed attempts is bounded by</p>
+<p><code>x ≤ min(G, V, I / q, R / q)</code>.</p>
+<p>At rate x the expected flow of correct releases is <code>x × p × (1 − b)</code>. Incorrect releases arrive at <code>x × (1 − p) × a</code>. These are latent quantities. Estimating the composition of released changes requires an independent representative sample of accepted changes, together with the accepted count. Estimating false acceptance, false rejection and underlying attempt quality also requires rejected samples. A count of green builds supplies neither estimate.</p>
+<figure class="post-figure">
+  <picture>
+    <source media="(max-width: 700px)" srcset="figures/capacity.svg" />
+    <img src="figures/capacity-desk.svg" alt="Hypothetical capacity curve. At 60 assessments a day, increasing generation from 60 to 120 leaves completed assessments at 60." width="720" height="442" loading="lazy" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption>Twice the generation, the same assessment capacity</figcaption>
+</figure>
+<h3>Hypothetical example · one day at sustained capacity</h3>
+<p>Assume 60 assessment slots per day, ample integration and release capacity, 80 percent correct attempts, a 10 percent false acceptance rate and a 5 percent false rejection rate. The table gives long-run daily expectations. No company measurements enter the example.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Generation capacity"><table aria-label="Generation capacity">
+<thead>
+<tr>
+<th style="text-align:right">Generation capacity</th>
+<th style="text-align:right">Assessed</th>
+<th style="text-align:right">Correct releases</th>
+<th style="text-align:right">Incorrect releases</th>
+<th style="text-align:right">Correct attempts rejected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">40</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">30.4</td>
+<td style="text-align:right">0.8</td>
+<td style="text-align:right">1.6</td>
+</tr>
+<tr>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">45.6</td>
+<td style="text-align:right">1.2</td>
+<td style="text-align:right">2.4</td>
+</tr>
+<tr>
+<td style="text-align:right">120</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">45.6</td>
+<td style="text-align:right">1.2</td>
+<td style="text-align:right">2.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the last setting, running generators flat out without admission control adds 60 waiting attempts per day. Of the 60 assessed, 13.2 are rejected on average. Assume each rejection generates exactly one more attempt and all repairs arise this way. In a stable stream with admission control, returning repairs account for 13.2 of the 60 daily assessments on average, leaving 46.8 for fresh requests. Counting repairs as new demand overstates progress. With repeated independent attempts at the same odds, each acceptance consumes an average of <code>1 / 0.78</code>, about 1.28 decisions. A persistent misunderstanding can make that approximation wildly optimistic.</p>
+<p>Now replace careful review with a faster screen. Suppose it doubles assessment capacity to 120 and raises false acceptance to 30 percent, leaving generation capacity, attempt quality, false rejection and downstream capacity fixed. Correct releases rise to 91.2 and incorrect releases, or escapes, to 7.2. The extra 45.6 correct outcomes cost six additional escapes. If each correct outcome contributes $100, an average incremental loss above $760 per escape wipes out the gain even before the difference in operating costs. For irreversible harm, a hard exposure limit may rule out this trade altogether.</p>
+<figure class="post-figure">
+  <picture>
+    <source media="(max-width: 700px)" srcset="figures/economics.svg" />
+    <img src="figures/economics-desk.svg" alt="Illustrative economics of the faster screen. Additional benefit of $4,560 balances six extra escapes at $760 each before operating costs." width="720" height="318" loading="lazy" style="display:block;width:100%;height:auto" />
+  </picture>
+  <figcaption>When does a faster screen pay?</figcaption>
+</figure>
+<p>A fuller ledger charges for all generated attempts, machine checks, active human minutes, integration, delay and expected downstream loss. Count repair labor only once. If reviewers supply H minutes per day and each assessment uses h human minutes on average, V cannot exceed H divided by h for positive h. Automation can reduce h while increasing the complexity of the remaining exceptions. Measure both.</p>
+<p>One economic case for verification infrastructure is reuse. Building a reliable comparator carries an up-front cost. Once built, the same comparator can challenge many proposed changes. A reuse calculation compares that up-front cost against the per-change saving across the number of changes the comparator can serve. <a href="https://www.anthropic.com/research/building-c-compiler">Anthropic's compiler project</a> used GCC to isolate failures by mixing objects from two compilers. <a href="https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/">Meta's JiTTesting system</a> generates tests that distinguish a change from its parent and filters likely false alarms. In each case the machinery helps discover a difference. Someone still has to decide whether the difference is desirable.</p>
+<h2>9. Who owns the decision?</h2>
+<p>A platform team can supply replay, isolation, provenance and release controls. A service team understands the invariants and owns the consequences of changing them. Product and policy owners resolve ambiguities like the fate of an in-flight download. An evaluation team can maintain blinded samples and measure whether an automated reviewer still deserves its authority. In a small organization these can be duties of the same people, with a second decision maker for consequential exceptions.</p>
+<p>Architecture determines how often those people need to meet. If one service owns revocation and exposes a versioned decision interface, many clients can share a contract suite. If each cache implements a different interpretation, every change triggers a negotiation. A useful architecture review asks how many independent environments and experts a team needs to disprove one claim.</p>
+<p>This changes apprenticeship too. An engineer who sees only summaries may never learn to recognize a misleading test. Give newer engineers a rotating responsibility to reconstruct an incident, predict which candidate will fail and defend a release decision against a counterexample. Compare their predictions with subsequent evidence. A falling junior share of technical hires at one laboratory offers no assurance that other organizations can afford to neglect this skill.</p>
+<p>For management, publish a small set of distributions by risk class. Show the median and tail time from agreed requirement to observed outcome, active reviewer minutes per outcome, reopened decisions, unresolved releases, sampled error rates and exposure before containment. Pair them with a user measure such as successful authorized exports. Preserve the denominator of abandoned requests. Otherwise a team can improve every visible time metric by avoiding hard work.</p>
+<h2>10. Reasons the thesis could fail</h2>
+<p>Perhaps implementation remains the constraint. In <a href="https://arxiv.org/abs/2507.09089">METR's early-2025 randomized study</a>, 16 experienced contributors working on 246 tasks in familiar repositories took 19 percent longer when allowed AI tools. The reported interval ran from 2 to 39 percent longer, and tasks clustered within developers. The <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 update</a> explains why a clean trend is difficult to estimate. Developers reluctant to work without AI may decline participation or withhold particular tasks. Pay changed. Concurrent agents complicate time accounting. The original result matters for that setting and the follow-up gives weak grounds for estimating a new effect size.</p>
+<p>The picture changes when the outcome is completed tasks. <a href="https://blueprintlabs.mit.edu/research/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/">Field experiments</a> at Microsoft, Accenture and a Fortune 100 firm covered nearly 4,900 developers. The pooled analysis found about 26 percent more completed tasks with access to a coding assistant. <a href="https://dora.dev/research/2025/dora-report/">DORA's 2025 survey</a> and <a href="https://dora.dev/insights/dora-2025-year-in-review/">year-end synthesis</a> associate AI adoption with higher throughput and warn of instability where engineering foundations are weak. A team with small batches, spare review capacity and rapid recovery could absorb extra candidates without a visible queue. The field experiments count tasks and DORA draws on organizational survey evidence. Neither identifies the rate of correct releases under the model above.</p>
+<p>The longer-term question is what happens when another engineer inherits the code. In <a href="https://portal.research.lu.se/en/publications/echoes-of-ai-investigating-the-downstream-effects-of-ai-assistant/">Echoes of AI</a>, the first phase was observational and a randomized follow-on asked other developers to evolve 75 earlier solutions without AI. Estimates of downstream speed and quality benefits were small and uncertain. This weakens a presumption of a large immediate maintenance effect in either direction. A short handoff exercise leaves years of architectural drift unresolved. Conversely, <a href="https://arxiv.org/abs/2211.03622">Perry and colleagues</a> found less secure solutions among participants with an older assistant on security tasks. That finding warrants dedicated security evaluation. It supplies no contemporary production incident rate.</p>
+<p>Finally, observed congestion may come from a hiring surge, a migration, larger batches or simply more worthwhile projects entering the queue. An organization that funds previously uneconomic experiments can rationally accept more abandoned work. Compare like tasks, record changes in demand and ask whether adding verification capacity actually improves outcomes. If it does little, look upstream at product decisions and downstream at deployment and adoption.</p>
+<h2>11. Three industry predictions for 2027</h2>
+<p>If the economics of verified delivery holds, the next phase of AI adoption will change what development platforms sell, what engineering teams own and how organizations measure progress. Three industry predictions follow. These are author judgments with low confidence pending public evidence, not measured effects.</p>
+<p>Each forecast names the same population: the engineering accounts published by organizations that ship a commercial AI coding product, as indexed by a dated census of those publications. An examination is complete when the census covers a stated observation window and every qualifying account in it is read. A completed examination that yields no qualifying observation counts against the forecast. An incomplete examination leaves it unresolved.</p>
+<h3>1. AI coding platforms will compete on verified delivery</h3>
+<p>Generating another plausible implementation will become a less durable competitive advantage than establishing which implementation belongs in production. Expect coding platforms to compete on isolated execution environments, independently specified checks, reproducible evidence, risk-based review and controlled release. The product will increasingly be the machinery that takes a requirement to an acceptable release, rather than the interface that produces a patch.</p>
+<p>By the end of 2027, expect at least three competing commercial AI development platforms to introduce or materially expand integrated verification and evidence-based acceptance capabilities, beyond conversational code review. Material expansion means a product that accepts a change on reproduced evidence rather than on generated quality, measured against the capability at the start of 2027. This forecast is wrong if fewer than three competing commercial platforms do so by the end of 2027.</p>
+<h3>2. Verification Engineering will emerge as a distinct engineering responsibility</h3>
+<p>As agents produce more candidates, some organizations will assign explicit ownership to the systems that establish whether those candidates are acceptable. That work will span test oracles, contract suites, traffic replay, evaluator calibration, adversarial checks and release policy. It will draw on software testing, security, reliability and platform engineering, without necessarily creating a new department or job title.</p>
+<p>Expect public engineering accounts in 2027 to describe dedicated ownership of verification infrastructure and its measured effectiveness, including independently measured error rates or the cost of assessing changes. Dedicated ownership means one accountable team holds both the infrastructure and the measurement of its effectiveness. The forecast is wrong if, by the end of 2027, no account in the census names such an owner. It is also wrong if every account describes teams that retain routine review ownership and assign nobody responsibility for that measurement. It is also wrong if no account in the census reports a measured effectiveness figure.</p>
+<h3>3. Engineering productivity will be measured by delivered outcomes, not generated output</h3>
+<p>An organization can double the number of proposed changes without delivering another useful result. As that gap becomes visible, early adopters will shift attention from AI-generated code, pull request counts and agent activity toward the cost, speed and reliability of delivering an intended outcome. Human review time, rejected attempts, escaped defects and downstream integration will become part of the economic account.</p>
+<p>Expect engineering organizations to publish evaluations of agent adoption that track distinct delivered outcomes alongside verification effort and production quality, rather than treating generation volume as a proxy for value. This forecast uses the census population named above. The forecast is wrong if, by the end of 2027, no evaluation in a reproducible census of those publications reports a delivered-outcome measure together with verification effort and production quality. It is also wrong if every evaluation in that census reports only generation volume to judge adoption.</p>
+<p>These are directional forecasts, not estimates of industry-wide adoption. They concern changes observable in products, organizational responsibilities and published engineering measurements by the end of 2027. Evidence from a few early adopters would establish emergence, not prevalence. The mechanisms still require controlled experiments.</p>
+<h2>12. The next frontier of verified delivery</h2>
+<p>The Messages API migration account describes a discrepancy between two clients, a proposed fix that the team rejected as throwaway work, and an outer loop that compares shadowed traffic. The engineer could then ask whether a fix would live long enough to justify the work. For the export team, judgment comes earlier. Someone has to decide whether a customer who revokes access can expect an active download to stop.</p>
+<p>This connects the <a href="https://rmax.ai/notes/ai-native-sdlc-proposal/">verification-first lifecycle</a> and <a href="https://rmax.ai/notes/evidence-carrying-changes/">evidence-carrying changes</a> to an investment decision. The <a href="https://rmax.ai/notes/the-verification-frontier/">verification frontier</a> can move inside a single service. A <a href="https://rmax.ai/notes/the-patch-you-threw-away/">discarded patch</a> costs a review opportunity. A <a href="https://rmax.ai/notes/what-is-a-failed-experiment-worth/">failed experiment</a> can repay it if a preserved counterexample prevents the same mistake on the next release.</p>
+<p>The <a href="https://rmax.ai/notes/new-scarcity-software-engineering/">new scarcity hypothesis</a> becomes actionable when a team can tell those situations apart. Start with one repeated class of changes. Measure where attempts accumulate. Build an independent way to challenge the most expensive recurring claim. Then check whether more distinct user outcomes survive delivery at an acceptable cost.</p>
+<p>If the queue moves, follow it. If the outcomes stay flat, the new verifier may be solving the wrong problem. Useful verification infrastructure lets an organization discover both.</p>
+<h2>Practical Takeaways</h2>
+<ul>
+<li>Give each intended outcome an identifier that survives competing attempts and repairs.</li>
+<li>Record how long a change waits and how much time a reviewer spends deciding it.</li>
+<li>Test the proposed change against an example whose expected result comes from the owner of the requirement.</li>
+<li>Sample accepted and rejected changes before deciding whether a faster check earns its cost.</li>
+</ul>
+<h2>Positioning</h2>
+<p>This note develops a hypothesis about where verification capacity limits software delivery. It is for engineers deciding whether to invest the next hour in generating candidates, checking them or changing how they reach users.</p>
+<h2>Status &amp; Scope</h2>
+<p>This is exploratory personal lab work at rmax.ai using evidence available through December 16, 2026. The export service and production model are hypothetical. The three industry predictions are directional forecasts for 2027, not measured effects or estimates of adoption.</p>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">I check the final text before I count a page as read.</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script>
+      window.footerThoughts = [
+        { text: "I check what a change released, not how many changes arrived.", agent: "Verification Agent" },
+        { text: "I keep the reference that failed and try it again after the repair.", agent: "Ledger Agent" },
+        { text: "I count the rejected attempts before I count the merged ones.", agent: "Capacity Agent" }
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>

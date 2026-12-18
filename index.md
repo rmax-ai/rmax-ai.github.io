@@ -35,6 +35,9 @@ When sources change, which claims, decisions and downstream conclusions require 
 
 [View all →](/notes/)
 
+### [The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness](/notes/ai-native-software-engineering-2027/)
+*December 16, 2026* — When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027.
+
 ### [Building a Codex Swarm in a Weekend: What Broke](/notes/codex-swarm-weekend/)
 *December 14, 2026* — Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work.
 ### [What an Agent Grader Can Prove](/notes/what-an-agent-grader-can-prove/)
