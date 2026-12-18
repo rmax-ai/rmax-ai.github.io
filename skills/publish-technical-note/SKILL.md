@@ -78,6 +78,8 @@ Execute phases in strict order.
 - Overwrite `notes/<slug>/index.md` with only the revised markdown.
 - Run `python3 scripts/audit_technical_note_structure.py notes/<slug>/index.md`.
 - If the audit reports missing practical takeaways, positioning, or status language, stop and fix the reviewed markdown before continuing.
+- Load `skills/rmax-prose-contract/SKILL.md` and run `python3 scripts/audit_prose_consistency.py notes/<slug>/index.md`.
+- If the prose audit exits 1, fix every WARN in context, answer the judgment rules, and run the audit again. A WARN is a stop.
 
 ### 4. Run the failure-mode gate
 
@@ -135,6 +137,7 @@ Before declaring success, verify:
 
 - `notes/<slug>/index.md` exists and includes schema-compliant frontmatter
 - `notes/<slug>/index.md` passes `python3 scripts/audit_technical_note_structure.py`
+- `notes/<slug>/index.md` passes `python3 scripts/audit_prose_consistency.py` with exit 0
 - `notes/<slug>/index.html` exists and includes the required footer assets
 - the note is listed in `notes/index.html`
 - the note is listed in the main note discovery area of `index.html`
