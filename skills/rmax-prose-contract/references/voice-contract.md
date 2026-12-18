@@ -40,6 +40,12 @@ zero.
 With the 36 staged drafts included, the run reports 904 WARN across 110 files.
 The median sentence length is 11 words in the notes and in the drafts.
 
+Update 2026-12-18: the M3 term scan skips URL targets, because a link path is an
+address and not a spelling choice. The full corpus run is now 542 WARN in 86
+notes. The 13 removed findings were term drift that lived only in a URL, mostly
+`harness-engineering` in the OpenAI report link. The remaining term findings are
+prose uses.
+
 ## M-rules: mechanical
 
 ### M1. Banned lexemes
@@ -79,7 +85,8 @@ automatic edits.
 ### M3. Terminology register
 
 One term, one spelling. The canonical form is the left column. The script counts
-the two forms, so drift shows as a mix.
+the two forms, so drift shows as a mix. A URL target does not count: a path such
+as `harness-engineering` or `/control-plane/` is an address, not a spelling choice.
 
 | Canonical | Not canonical |
 |---|---|

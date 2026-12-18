@@ -92,6 +92,16 @@ def strip_frontmatter(text: str) -> str:
     return FM_RE.sub("", text, count=1)
 
 
+def strip_urls(text: str) -> str:
+    """Remove URL targets so a slug in a link is not read as terminology drift.
+
+    The term register compares spellings of a term in prose. A URL path such as
+    `harness-engineering` or `/control-plane/` is an address, not a spelling
+    choice, so the register does not judge it.
+    """
+    return re.sub(r"https?://[^\s)\]<>'\"]+", "", text)
+
+
 def prose_units(text: str):
     """Yield (lineno, line) for prose lines; skip fences, tables, headings."""
     in_fence = False
@@ -220,7 +230,7 @@ def check_file(path: Path) -> tuple[list[str], list[str], dict]:
                 warns.append(f"PHRASE {phrase!r} -> {fix} (line {lineno})")
 
     # --- terminology drift ---
-    body_low = body.lower()
+    body_low = strip_urls(body).lower()
     for canon, variants in TERM_PAIRS:
         c_canon = body_low.count(canon)
         for v in variants:

@@ -86,6 +86,14 @@ def test_term_drift(tmp):
     assert "TERM" in out and "control plane" in out
 
 
+def test_term_in_url_is_not_drift(tmp):
+    # A URL path is an address, not a wording choice. Linking to
+    # https://openai.com/index/harness-engineering/ must not trip the register.
+    f = write(tmp, "See the [harness engineering account](https://openai.com/index/harness-engineering/).\n")
+    code, out = run(f)
+    assert "TERM" not in out, out
+
+
 def test_em_dash_density(tmp):
     body = " ".join(["Fact and claim — evidence." for _ in range(1)]) * 1
     words = " ".join(["word"] * 40)
