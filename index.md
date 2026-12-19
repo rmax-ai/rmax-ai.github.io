@@ -4,7 +4,7 @@
 
 ## Applied AI research
 
-[Notes](/notes/) | [Research](/research/) | [About](#about) | [Contact](#contact) | [LinkedIn](https://www.linkedin.com/in/rmaxespinoza/) | [X](https://x.com/rmaxdev)
+[Notes](/notes/) | [Research](/research/) | [About](#about) | [Contact](#contact) | [LinkedIn](https://www.linkedin.com/company/rmax-ai/) | [X](https://x.com/rmaxdev)
 
 ---
 
