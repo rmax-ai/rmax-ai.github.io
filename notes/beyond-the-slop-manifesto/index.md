@@ -91,7 +91,7 @@ When that evidence is unavailable, the team can hold ambiguous retries for recon
 
 Consider an illustrative budget for eight candidates. A maintainer spends six active minutes on each independent review. That costs 48 minutes. In a second workflow the maintainer spends 18 minutes preparing a shared replay, ten minutes reviewing one finalist and six minutes auditing a rejected candidate. The total is 34 minutes. The difference is 14 minutes for this incident.
 
-The arithmetic gives the team a break-even point. With ten minutes for the finalist and six for the audit, the shared replay can consume 32 minutes before the two workflows tie. If a specialist spends another 20 minutes correcting the fixture on top of the original 18, the second workflow costs 54 minutes. The team has moved six extra minutes of work onto someone else's calendar.
+The arithmetic gives the team a break-even point. With ten minutes for the finalist and six for the audit, the shared replay can consume 32 minutes before the two workflows tie. If a specialist spends another 20 minutes correcting the fixture on top of the original 18, the second workflow costs 54 minutes. The corrected workflow costs the team six more minutes overall, and 20 minutes of that workflow fall on the specialist.
 
 ![Three bars sum to 48, 34 and 54 active minutes. The shared workflow adds a 20-minute specialist correction.](figures/budget.svg)
 
