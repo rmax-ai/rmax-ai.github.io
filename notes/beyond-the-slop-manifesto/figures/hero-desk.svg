@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="378" viewBox="0 0 720 378" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Eight patches compete for one review decision.</title>
+<desc id="desc">Eight candidate patches surround a single incident with two import receipts.</desc>
+<rect x="0" y="0" width="720" height="378" rx="0" fill="#f1f5fa" stroke="none"/>
+<defs>
+<g id="slip">
+<rect x="-25" y="0" width="50" height="104" rx="5" fill="#ffffff" stroke="#152e49"/>
+<path d="M-16 13h8m-4 -4v8" stroke="#086553" stroke-width="2.5" fill="none" />
+<path d="M-1 13h16M-16 35h32M-16 42h20M-16 49h26" stroke="#93aabd" stroke-width="2" fill="none" />
+<path d="M-16 24h8" stroke="#924507" stroke-width="2.5" fill="none" />
+<path d="M-1 24h11" stroke="#93aabd" stroke-width="2" fill="none" />
+</g>
+</defs>
+<use href="#slip" transform="translate(115 101) rotate(-45.5) scale(1.43)"/>
+<use href="#slip" transform="translate(605 101) rotate(45.5) scale(1.43)"/>
+<use href="#slip" transform="translate(185 65) rotate(-32.5) scale(1.43)"/>
+<use href="#slip" transform="translate(535 65) rotate(32.5) scale(1.43)"/>
+<use href="#slip" transform="translate(255 41) rotate(-19.5) scale(1.43)"/>
+<use href="#slip" transform="translate(465 41) rotate(19.5) scale(1.43)"/>
+<use href="#slip" transform="translate(325 29) rotate(-6.5) scale(1.43)"/>
+<use href="#slip" transform="translate(395 29) rotate(6.5) scale(1.43)"/>
+<g transform="translate(360 211) scale(1.4)">
+<rect x="-100" y="76" width="200" height="12" rx="6" fill="#d7e2ee" stroke="none"/>
+<path d="M-104 68V-38Q-104-46-96-46H-44L-30-33H96Q104-33 104-25V68Z" stroke="#152e49" stroke-width="2" fill="#597b9b" />
+<g transform="translate(-76 -71)">
+<path d="M0 80V0l6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5V80Z" stroke="#924507" stroke-width="1.5" fill="#fff4d8" />
+<text x="36" y="26" font-size="14" fill="#924507" text-anchor="middle" font-weight="600">IMPORT</text>
+<path d="M11 37h50M11 44h36" stroke="#924507" stroke-width="2" fill="none" />
+<path d="M11 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+<path d="M16 54v12" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M19 54v12" stroke="#152e49" stroke-width="3" fill="none" />
+<path d="M25 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+<path d="M32 54v12" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M36 54v12" stroke="#152e49" stroke-width="3" fill="none" />
+<path d="M41 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+<path d="M48 54v12" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M53 54v12" stroke="#152e49" stroke-width="3" fill="none" />
+<path d="M60 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+</g>
+<g transform="translate(4 -71)">
+<path d="M0 80V0l6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5 6 5 6-5V80Z" stroke="#924507" stroke-width="1.5" fill="#fff4d8" />
+<text x="36" y="26" font-size="14" fill="#924507" text-anchor="middle" font-weight="600">IMPORT</text>
+<path d="M11 37h50M11 44h36" stroke="#924507" stroke-width="2" fill="none" />
+<path d="M11 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+<path d="M16 54v12" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M19 54v12" stroke="#152e49" stroke-width="3" fill="none" />
+<path d="M25 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+<path d="M32 54v12" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M36 54v12" stroke="#152e49" stroke-width="3" fill="none" />
+<path d="M41 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+<path d="M48 54v12" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M53 54v12" stroke="#152e49" stroke-width="3" fill="none" />
+<path d="M60 54v12" stroke="#152e49" stroke-width="1" fill="none" />
+</g>
+<path d="M-104 74L-115 0Q-116-8-108-8H108Q116-8 115 0L104 74Q103 81 95 81H-95Q-103 81-104 74Z" stroke="#152e49" stroke-width="2" fill="#152e49" />
+<rect x="-79" y="15" width="158" height="42" rx="4" fill="#ffffff" stroke="none"/>
+<text x="0" y="42" font-size="18" fill="#152e49" text-anchor="middle" font-weight="600">Export incident</text>
+</g>
+</svg>

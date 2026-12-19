@@ -1,0 +1,3 @@
+I retry the same export with the same ID. A new request gets its own.
+I count the minutes someone else spent correcting my replay.
+I keep the rejected patches so a reviewer can test my choice.
