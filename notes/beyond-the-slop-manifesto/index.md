@@ -8,20 +8,22 @@ section: notes
 type: essay
 status: published
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-23
 tags:
   - verification engineering
   - code review
   - coding agents
   - software testing
-reading_time: "8–9 min"
+reading_time: "9–10 min"
 canonical_url: "https://rmax.ai/notes/beyond-the-slop-manifesto/"
 license: "CC BY 4.0"
 ---
 
 # Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation
 
-A coding agent fixes a duplicate invoice export. Seven more agents produce seven alternatives. The team has one bug, eight patches and a reviewer with half an hour. Each patch passes the existing tests. The engineering decision is how much of that work deserves a place in the review queue. A team can keep the queue small by asking for evidence against a specific failure before a candidate reaches a human. The cost of the candidates that disappear still belongs on the bill.
+A coding agent fixes a duplicate invoice export. Seven more agents produce seven alternatives. The team has one bug, eight patches and a reviewer with half an hour. Each patch passes the existing tests. Suppose the agents come back with another eight. How many more minutes does the team owe them?
+
+A maintainer can reproduce the failure once and run the same replay against every patch. The saving depends on how often the next result makes someone stop and investigate. A queue with one entry can still hide sixteen investigations.
 
 ![Eight candidate patches surround a single incident with two import receipts.](figures/hero.svg)
 
@@ -87,7 +89,7 @@ When that evidence is unavailable, the team can hold ambiguous retries for recon
 
 [What an Agent Grader Can Prove](https://rmax.ai/notes/what-an-agent-grader-can-prove/) examines the limit imposed by missing observations. [The Patch You Threw Away](https://rmax.ai/notes/the-patch-you-threw-away/) examines the selection decision among candidates. The queue introduces a further question. How much work does the selection process pass to the next person, including the cost of finding a good patch that it discarded?
 
-## The cost of rejected work
+## What the next eight patches cost
 
 Consider an illustrative budget for eight candidates. A maintainer spends six active minutes on each independent review. That costs 48 minutes. In a second workflow the maintainer spends 18 minutes preparing a shared replay, ten minutes reviewing one finalist and six minutes auditing a rejected candidate. The total is 34 minutes. The difference is 14 minutes for this incident.
 
@@ -97,25 +99,41 @@ The arithmetic gives the team a break-even point. With ten minutes for the final
 
 *Illustrative labour per incident, including specialist time.*
 
-These figures are hypothetical. The comparison assumes the first workflow really would review all eight candidates. A team that normally asks for one patch and reviews it in six minutes has a much cheaper baseline. That team needs evidence that extra attempts improve outcomes enough to pay for them.
+Now let the audit grow with the pool. The maintainer spends the same 18 minutes preparing the replay and ten reviewing the finalist. For every eight rejected patches, or part thereof, the maintainer picks one at random and spends six minutes checking the rejection. With a single candidate there is nothing to audit. Assume each pool yields one finalist and the replay runs unattended.
+
+| Patches | Review every patch (min) | Rejections audited | Shared replay, review and audit (min) |
+| ---: | ---: | ---: | ---: |
+| 1 | 6 | 0 | 28 |
+| 4 | 24 | 1 | 34 |
+| 8 | 48 | 1 | 34 |
+| 16 | 96 | 2 | 40 |
+| 32 | 192 | 4 | 52 |
+
+Going from eight patches to sixteen costs another 48 minutes of independent review. The shared workflow adds six minutes for a second audit. The maintainer already did the hard part of arranging for the partner to accept a file and lose the acknowledgement. The next eight patches can all fail in exactly that spot without anyone having to reconstruct the incident.
+
+That leaves 42 minutes of room for surprises. If three of the extra patches hang in the fixture and each takes 15 minutes to diagnose, the next eight cost 51 minutes. The shared workflow still wins on the total at sixteen patches, 85 minutes against 96. On the last eight alone, it cost three extra minutes.
+
+The audit rule is a guess. A reviewer who samples two of fifteen rejections can easily miss the only working fix. And a team that usually reviews one patch in six minutes has little reason to celebrate spending 40 minutes on sixteen. What did those extra attempts fix?
 
 Machine costs belong in a separate column. Running an integration suite eight times can exhaust a shared runner pool and delay unrelated changes. A coordinator can run the incident replay first, reserve expensive checks for survivors and stop generating candidates when further attempts have little expected value. The team should record runner minutes and waiting time even if a subscription hides the marginal price of generation.
 
 ## A pilot that could reject the proposal
 
-A small lab could start with twelve historical bugs that have independent regression cases. A maintainer would freeze each repository before its fix and keep the original regression case out of the agents' context. The lab would allocate the same candidate pool to two review policies for each bug.
+Take twelve historical bugs with independent regression cases. For each bug, freeze the repository before the fix and withhold the regression case from agents, replay authors and reviewers. Generate sixteen patches, shuffle them once and keep the first one, the first eight and all sixteen as three pools. Every patch available at eight is still available at sixteen.
 
-Under the baseline policy, a reviewer follows the team's usual triage process and can stop early. Under the proposed policy, a reviewer receives a single selected patch, replay evidence and unresolved assumptions. Both policies can decline every candidate. A separate evaluator runs the withheld cases on each selected revision and on the discarded candidates.
+Give each pool to two reviewers. One follows the team's usual triage process and can stop early. The other gets one finalist, the replay evidence and any unresolved assumptions, then audits rejections under the sampling rule above. Either policy can decline every patch. Record how many patches each policy actually examines.
 
-Two reviewers could split the twelve bugs, each seeing a given bug under only one policy. The assignment would alternate across bugs so each reviewer uses both policies. With a twenty-minute cap on each of 24 review sessions, the review budget is eight person-hours. Fixture preparation, candidate generation, adjudication and follow-up are additional costs. A solo run could establish whether the instrumentation works, although memory of earlier patches would weaken a comparison of policies.
+Six reviewers can each see every bug once. Rotate the six assignments across bugs so each reviewer tries every combination twice. That makes 72 sessions. At an average of half an hour each, that would take 36 person-hours. Let the clock run on longer reviews so the budget estimate cannot hide the extra work.
 
-The lab would report the number of bugs resolved under the independent checks, total active minutes across contributors, and false acceptances. It would also count cases where a discarded patch passed after the selected patch failed. An abstention stays in the denominator. The lab would record time spent repairing a faulty replay against the policy that needed it.
+For each bug, add up active minutes across contributors at each pool size. Charge each shared workflow the full cost of preparing the replay once, even if the lab reuses it across sessions. Include fixture repairs and time spent investigating odd results. Keep the evaluator's research time separate.
 
-A policy that saves reviewer minutes by declining hard cases fails if fewer bugs get resolved. A policy that passes more broken patches fails the safety comparison. Twelve bugs can expose either failure. Even a clean pilot would leave considerable uncertainty about rare production incidents.
+An independent evaluator runs the withheld case on every patch. Report bugs resolved, broken patches accepted and missed fixes at each pool size. Count a missed fix whenever a pool contained a passing patch and the policy selected a failing one or declined them all.
+
+Compare the extra minutes each policy needed to go from eight patches to sixteen on the same bug. If the shared replay costs as much extra time as ordinary triage, the smaller queue bought no advantage on those eight. Then compare each policy with its own one-patch result. Even cheap extra attempts need to resolve more bugs to justify the work. Report any increase in false acceptances alongside those gains. Twelve bugs can expose a bad trade and still leave rare failures unseen.
 
 ## Practical takeaways
 
-- One review entry can represent an incident while retaining the complete candidate history for inspection.
+- Compare the time spent on the next eight patches with the number of additional bugs they resolve.
 - A replay gains diagnostic value when a second case defeats an easy but incorrect fix.
 - Active review time, queue delay and downstream repair work belong in separate measurements.
 - Auditing rejected candidates gives the team a chance to discover when its selection rule hides a working fix.
