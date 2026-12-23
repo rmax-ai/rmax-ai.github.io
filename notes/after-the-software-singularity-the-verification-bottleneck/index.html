@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>After the Software Singularity: The Verification Bottleneck — rmax.ai</title>
+    <meta name="description" content="A proposed test of whether additional review capacity increases correct acceptances in agent-assisted engineering." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/after-the-software-singularity-the-verification-bottleneck/" />
+
+    <meta property="og:title" content="After the Software Singularity: The Verification Bottleneck" />
+    <meta property="og:description" content="A proposed test of whether additional review capacity increases correct acceptances in agent-assisted engineering." />
+    <meta property="og:url" content="https://rmax.ai/notes/after-the-software-singularity-the-verification-bottleneck/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://rmax.ai/notes/after-the-software-singularity-the-verification-bottleneck/figures/social-preview.png" />
+    <meta property="og:image:alt" content="Four candidate patches converge on one request receipt." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-23" />
+    <meta property="article:modified_time" content="2026-12-23" />
+    <meta property="article:tag" content="AI engineering" />
+    <meta property="article:tag" content="software verification" />
+    <meta property="article:tag" content="agent evaluation" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        max-width: 100%;
+        white-space: pre;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        display: block;
+        min-width: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+      /* Wide data tables scroll horizontally on narrow screens. Without an
+         affordance the verdict columns are simply invisible on a phone. */
+      .scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .scroll-hint {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+      @media (min-width: 700px) { .scroll-hint { display: none; } }
+      .post-figure img { max-width: 100%; }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      article a { color: #bcaaff; text-decoration: underline; }
+      figure { margin: 32px auto; max-width: 720px; }
+      figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+      figcaption { margin-top: 12px; color: #b8c8df; }
+      table { min-width: 580px; }
+      @media (max-width: 700px) {
+        figure { max-width: 420px; }
+        .wrap { padding: 18px; }
+        .post-meta { display: block; }
+        pre { font-size: .86rem; padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo" aria-hidden="true">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+<h1>After the Software Singularity: The Verification Bottleneck</h1>
+<p class="post-meta">December 23, 2026 • 6–8 min read • Max</p>
+<p>A coding agent can finish a patch in minutes. The team may still need a day to decide whether two attempts at the same request can charge the customer twice. That delay could come from a busy reviewer, a missing test, or a decision about what counts as a duplicate. Each calls for a different intervention. A team can test whether review capacity limits delivery by holding the candidate patches constant and varying the number of review workers.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="figures/hero-desk.svg" />
+    <img src="figures/hero.svg" alt="Four candidate patches fan out from one request and converge on a single receipt." />
+  </picture>
+  <figcaption>Several attempts converge on one accepted request.</figcaption>
+</figure>
+<h2>The roadmap that lasted a month</h2>
+<p>In <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">We are entering the software singularity</a>, Boris Cherny describes what happened to six-month roadmaps on the Claude Code team. The first took four to six months to complete. The next took two to three. A subsequent one took a month. The team stopped making long-term roadmaps. It agreed on goals and an approach, then left execution to individuals and smaller teams.</p>
+<p>There is a measurement problem in that story. A roadmap has no standard unit of work. Its contents can change as a team learns which problems are worth solving. The striking observation is that the team changed how it planned. The anecdote gives another organization little basis for estimating its own speedup.</p>
+<p>A broader result puts some distance between writing and shipping. In the September 2026 revision of <a href="https://www.nber.org/papers/w35275">NBER Working Paper 35275</a>, Mert Demirer, Leon Musolff and Liyuan Yang combine AI usage telemetry with data on more than 500,000 GitHub developers. Their matched event study estimates cumulative effects associated with autonomous coding agents of <strong>+240% for commits, +80% for projects and +30% for releases</strong>. These estimates cannot identify which production constraint accounts for the difference. They do not isolate verification.</p>
+<p>Those percentages have different baselines. Dividing 30 by 240 would give a ratio of estimated changes. It would tell us nothing about the share of additional commits that reached a release. A release can contain one commit or a thousand. The study estimates aggregate changes and does not trace individual requests through a delivery funnel. A team that deliberately releases once a week could deliver more functionality without changing its release count.</p>
+<p>What would evidence for a verification bottleneck actually look like?</p>
+<h2>One change, three clocks</h2>
+<p>Consider a hypothetical service that creates a charge and records the result against a request key. A client loses the response and retries. The service must return the original result without issuing a second charge.</p>
+<p>An agent adds a lookup before the charge. The sequential retry test passes. Two concurrent requests can still both observe an empty record before either writes a result.</p>
+<p>An engineer adds a test that pauses both requests after the lookup, then lets them proceed together. The test counts calls to the simulated payment provider. Two calls expose the race even if the database ends up with a single row. The simulated provider records each call separately. Whether a real provider would accept both charges depends on its own handling of duplicate requests.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="figures/fig-one-desk.svg" />
+    <img src="figures/fig-one.svg" alt="Two concurrent attempts each read an empty record and call the simulated provider, while one final row is recorded." />
+  </picture>
+  <figcaption>Two provider calls survive a single recorded result.</figcaption>
+</figure>
+<p>Three clocks matter here.</p>
+<ol>
+<li><strong>Waiting for a check.</strong> The test exists, but all runners are busy. An additional runner could shorten the wait.</li>
+<li><strong>Developing a check.</strong> The suite only examines the final row count. A hundred idle runners would reproduce the same reassuring answer. The team needs an observation at the provider boundary.</li>
+<li><strong>Waiting for a decision.</strong> A retry carries the same key and a different amount. The team has yet to decide whether to reject it or return the original result. A test written now could silently turn an agent's guess into product policy.</li>
+</ol>
+<p>The concurrency test covers one interleaving. A crash after the provider accepts the charge and before the service records the result remains a separate failure case. An evidence record should say exactly which behavior the test observed.</p>
+<h2>The queue can shrink for the wrong reason</h2>
+<p>Suppose eight distinct changes arrive each hour. A review service can examine six per hour. Starting empty, with steady arrivals, no retries and no discarded work, the backlog grows by two per hour. After four hours, eight changes await review.</p>
+<p>The team could double review capacity. It could also skip the concurrency test. Both interventions might clear the queue. Only one preserves the evidence required for acceptance.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="figures/fig-backlog-desk.svg" />
+    <img src="figures/fig-backlog.svg" alt="Pending reviews rise by two per hour from zero to eight after four hours, for eight arrivals and six reviews per hour." />
+  </picture>
+  <figcaption>Illustrative: eight arrivals and six reviews per hour leave eight pending after four hours.</figcaption>
+</figure>
+<p>A third option is to reduce duplicate work upstream. If eight candidate patches address two requests, counting each patch as a separate unit of delivered work rewards the system for competing with itself. <a href="https://rmax.ai/notes/the-patch-you-threw-away/">When Coding Agents Discard Working Patches</a> examines how a selector can lose a correct candidate. The proposed measure follows the distinct request through acceptance, including requests for which every candidate fails.</p>
+<p>That distinction changes the dashboard. Each request gets an identifier before generation begins. Every candidate, retry, review and reversal points back to it. The team counts the request once when an independent check confirms the required behavior. The cost includes all attempts.</p>
+<h2>Review capacity can improve too</h2>
+<p>The Claude Code team's own review process illustrates how verification capacity can change. In <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a>, Anthropic describes agents checking one another's findings and engineers turning incidents and reverts into a recurring evaluation set.</p>
+<p>That process can make future reviews cheaper. Once a team has encoded the double-charge failure, the next candidate can encounter it before a human opens the diff. The economics depend on recurrence. A check that catches a common regression can repay its authoring cost many times. A check tied to an obsolete implementation can keep rejecting correct rewrites.</p>
+<p>Agreement among reviewers also has limits. Several reviewers looking at the same final row count can unanimously miss the second charge. An independent observation of the external effect carries more information here than another vote.</p>
+<h2>A test that can overturn the diagnosis</h2>
+<p>A small lab could select 24 historical repair tasks with settled acceptance criteria and replay them from clean snapshots. Each task would have a known failure, a reference repair and a held-out behavioral check. The lab would exclude tasks from the evaluation set if their acceptance criteria remained disputed, recording how many it excluded. That exclusion limits the result to work with settled requirements.</p>
+<p>The first run would generate one candidate per task and freeze the artifacts. The lab would replay the same candidates through one review worker and then four, keeping the checks, machine resources per worker and task order fixed. Reversing run order in a second pair would help expose cache effects. The held-out check would score both accepted and rejected candidates after each run. Here, correctness means passing the held-out behavioral check. Defects outside its coverage can survive.</p>
+<p>The primary measure would be distinct correctly accepted requests per elapsed hour. Each run would start at the first arrival and end at the last review decision. The lab would count each accepted request that passes the held-out check once. Scoring would happen outside the timed interval. The paced runs would use the same arrival schedule for both worker counts. The report would also show queue time, active review time, incorrect acceptances, correct candidates rejected, and total compute cost per correct acceptance. A run with zero correct acceptances would report the count and total spend separately.</p>
+<p>The backlog trial would require 24 generations and 96 candidate reviews, plus scoring and fixture preparation. It would measure capacity with work already waiting. A second trial would reuse the frozen candidates and repeat all four runs at the team's observed arrival rate. That would bring the total to 192 candidate reviews without additional generation.</p>
+<p>If extra workers cut waiting time but leave correct delivery unchanged under normal arrivals, the team has little evidence for buying more review capacity. If the reviewers clear the queue while accepting the same defective patches, the next experiment should vary the checks. Comparing acceptance and deployment timestamps would show how long accepted work waits. Release schedules could help establish whether that delay reflects a scheduled release.</p>
+<h2>Practical takeaways</h2>
+<ul>
+<li>A request identifier keeps retries and competing patches out of the delivery count.</li>
+<li>Separate timestamps show how long work waits, how long checks run and when decisions occur.</li>
+<li>A held-out behavioral check can reveal whether faster review also admits more defects.</li>
+<li>Comparing backlog and paced runs shows whether the gain persists under the arrival pattern tested.</li>
+</ul>
+<p><a href="https://rmax.ai/notes/the-verification-frontier/">The Verification Frontier</a> asks where a proposed result can be checked. The operational question comes one step later. When the next hour of engineering effort becomes available, would it buy more reliable deliveries by adding a runner, observing a missing effect, or settling a disputed requirement?</p>
+<h2>Positioning</h2>
+<p>This note extends the rmax.ai work on verification engineering to the question of when additional review capacity helps a team accept more distinct requests correctly.</p>
+<h2>Status and scope</h2>
+<p>This personal lab note proposes an experiment. The payment example and queue arithmetic are illustrative. The proposed comparison covers repair tasks with settled acceptance criteria. No pilot results or production performance claims are reported.</p>
+<h2>References</h2>
+<ul>
+<li>Boris Cherny. <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">We are entering the software singularity</a>. Boris Cherny’s Blog, 2026.</li>
+<li>Mert Demirer, Leon Musolff and Liyuan Yang. <a href="https://www.nber.org/papers/w35275">Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools</a>. NBER Working Paper 35275, revised September 2026.</li>
+<li>Addy Osmani, Morgan Westlee Lunt and Qing Wang. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a>. claude.dev, October 15, 2026.</li>
+</ul>
+
+        </article>
+      </main>
+    </div>
+    <footer class="rmax-footer">
+      <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+      <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+    </footer>
+    <script>
+      window.footerThoughts = [
+  {
+    "text": "I count the request once. The attempts stay on the bill.",
+    "agent": "Agent Verifier"
+  },
+  {
+    "text": "I read empty, twice. Two calls, one recorded row.",
+    "agent": "Agent Verifier"
+  },
+  {
+    "text": "I vary the workers and hold the patches constant.",
+    "agent": "Agent Verifier"
+  }
+];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
