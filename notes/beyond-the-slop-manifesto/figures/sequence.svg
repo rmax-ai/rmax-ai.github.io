@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="448" viewBox="0 0 360 448" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Request identity separates retries from fresh exports.</title>
+<desc id="desc">A retried export E1 is imported once; a fresh export E2 with the same bytes produces a second accepted import.</desc>
+<rect x="0" y="0" width="360" height="448" rx="0" fill="#f1f5fa" stroke="none"/>
+<text x="20" y="32" font-size="16" fill="#152e49" text-anchor="start" font-weight="600">Hypothetical fixture</text>
+<text x="340" y="32" font-size="16" fill="#152e49" text-anchor="end" font-weight="600">Time ↓</text>
+<rect x="12" y="300" width="336" height="135" rx="9" fill="#dfeaf5" stroke="none"/>
+<rect x="13" y="51" width="88" height="34" rx="6" fill="#152e49" stroke="none"/>
+<text x="57" y="74" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="600">Worker</text>
+<path d="M57 86V417" stroke="#93aabd" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+<rect x="259" y="51" width="88" height="34" rx="6" fill="#152e49" stroke="none"/>
+<text x="303" y="74" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="600">Partner</text>
+<path d="M303 86V417" stroke="#93aabd" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+<text x="180" y="108" font-size="16" fill="#152e49" text-anchor="middle" font-weight="600">Export E1</text>
+<path d="M57 120H295" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M291 114l10 6-10 6Z" stroke="#152e49" stroke-width="1" fill="#152e49" />
+<rect x="53" y="116" width="8" height="8" rx="2" fill="#152e49" stroke="none"/>
+<rect x="72" y="130" width="216" height="36" rx="6" fill="#bde9dc" stroke="#086553"/>
+<path d="M84 148l5 5 9-11" stroke="#086553" stroke-width="2.5" fill="none" />
+<text x="191" y="154" font-size="16" fill="#086553" text-anchor="middle" font-weight="600">Import accepted</text>
+<text x="180" y="193" font-size="16" fill="#924507" text-anchor="middle" font-weight="600">Acknowledgement lost</text>
+<path d="M303 205H81" stroke="#924507" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M86 200l-8 5 8 5M61 198l14 14m0-14-14 14" stroke="#924507" stroke-width="3" fill="none" />
+<text x="180" y="232" font-size="16" fill="#152e49" text-anchor="middle" font-weight="600">Retry E1</text>
+<path d="M57 244H295" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M291 238l10 6-10 6Z" stroke="#152e49" stroke-width="1" fill="#152e49" />
+<rect x="53" y="240" width="8" height="8" rx="2" fill="#152e49" stroke="none"/>
+<rect x="72" y="254" width="216" height="36" rx="6" fill="#ffffff" stroke="#086553"/>
+<path d="M84 272h12" stroke="#086553" stroke-width="2.5" fill="none" />
+<text x="191" y="278" font-size="16" fill="#086553" text-anchor="middle" font-weight="600">No new import</text>
+<text x="180" y="332" font-size="16" fill="#152e49" text-anchor="middle" font-weight="600">Fresh E2 · identical bytes</text>
+<path d="M57 359H295" stroke="#152e49" stroke-width="2" fill="none" />
+<path d="M291 353l10 6-10 6Z" stroke="#152e49" stroke-width="1" fill="#152e49" />
+<rect x="53" y="355" width="8" height="8" rx="2" fill="#152e49" stroke="none"/>
+<rect x="72" y="369" width="216" height="36" rx="6" fill="#bde9dc" stroke="#086553"/>
+<path d="M84 387l5 5 9-11" stroke="#086553" stroke-width="2.5" fill="none" />
+<text x="191" y="393" font-size="16" fill="#086553" text-anchor="middle" font-weight="600">Second import</text>
+</svg>
