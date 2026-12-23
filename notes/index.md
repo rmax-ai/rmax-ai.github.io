@@ -3,6 +3,9 @@
 
 Thoughts on software, AI, and systems.
 
+### [After the Software Singularity: The Verification Bottleneck](/notes/after-the-software-singularity-the-verification-bottleneck/)
+*December 23, 2026* — A proposed test of whether additional review capacity increases correct acceptances in agent-assisted engineering.
+
 ### [Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation](/notes/beyond-the-slop-manifesto/)
 *December 19, 2026* — A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.
 

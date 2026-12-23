@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="246" viewBox="0 0 720 246" role="img" aria-labelledby="f1Td f1Dd" font-family="Arial, sans-serif">
+<title id="f1Td">Two provider calls survive a single recorded result</title>
+<desc id="f1Dd">Two concurrent attempts at request R1 each read an empty record, then both call the simulated payment provider. The service records one final row despite two provider calls. A row-count check therefore sees a single recorded result although two provider calls happened.</desc>
+<rect x="0" y="0" width="720" height="246" fill="#f1f5fa"/>
+<rect x="24" y="18" width="672" height="76" rx="7" fill="#ffffff" stroke="#b0c1d6" stroke-width="1.5"/>
+<text x="40" y="44" font-size="16" fill="#374c65" text-anchor="start" font-weight="700">Lane A</text>
+<circle cx="126" cy="70" r="9" fill="#f1f5fa" stroke="#374c65" stroke-width="1.8"/>
+<text x="146" y="76" font-size="15" fill="#374c65" text-anchor="start" font-weight="400">read: empty</text>
+<path d="M 300 78 h 44" stroke="#b0c1d6" stroke-width="1.6" fill="none"/>
+<path d="M 338 74 l 7 4 l -7 4" stroke="#b0c1d6" stroke-width="1.6" fill="none"/>
+<rect x="366" y="62" width="18" height="18" rx="3" fill="#973b0a" stroke="#973b0a"/>
+<text x="394" y="76" font-size="15" fill="#973b0a" text-anchor="start" font-weight="600">call provider</text>
+<rect x="24" y="110" width="672" height="76" rx="7" fill="#ffffff" stroke="#b0c1d6" stroke-width="1.5"/>
+<text x="40" y="136" font-size="16" fill="#374c65" text-anchor="start" font-weight="700">Lane B</text>
+<circle cx="126" cy="162" r="9" fill="#f1f5fa" stroke="#374c65" stroke-width="1.8"/>
+<text x="146" y="168" font-size="15" fill="#374c65" text-anchor="start" font-weight="400">read: empty</text>
+<path d="M 300 170 h 44" stroke="#b0c1d6" stroke-width="1.6" fill="none"/>
+<path d="M 338 166 l 7 4 l -7 4" stroke="#b0c1d6" stroke-width="1.6" fill="none"/>
+<rect x="366" y="154" width="18" height="18" rx="3" fill="#973b0a" stroke="#973b0a"/>
+<text x="394" y="168" font-size="15" fill="#973b0a" text-anchor="start" font-weight="600">call provider</text>
+<rect x="24" y="204" width="672" height="34" rx="7" fill="#f1f5fa" stroke="#14243c" stroke-width="2"/>
+<text x="40" y="226" font-size="15" fill="#374c65" text-anchor="start" font-weight="400">recorded rows:</text>
+<text x="210" y="226" font-size="17" fill="#00654c" text-anchor="start" font-weight="700">1 × R1</text>
+<text x="350" y="226" font-size="15" fill="#973b0a" text-anchor="start" font-weight="600">2 provider calls</text>
+</svg>

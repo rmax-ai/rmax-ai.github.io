@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="heroTd heroDd" font-family="Arial, sans-serif">
+<title id="heroTd">Several attempts for one request</title>
+<desc id="heroDd">Four candidate patches fan out from one request and converge on a single receipt. Three candidates end without an effect. One carries an independent check and lands as the accepted change.</desc>
+<rect x="0" y="0" width="720" height="300" fill="#f1f5fa"/>
+<rect x="318" y="16" width="84" height="32" rx="6" fill="#ffffff" stroke="#14243c" stroke-width="2"/>
+<text x="360" y="38" font-size="18" fill="#14243c" text-anchor="middle" font-weight="700">R1</text>
+<path d="M 360 48 C 360 60 150 60 168 86" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<path d="M 360 48 C 360 114 164 114 168 140" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<path d="M 360 48 C 360 168 177 168 168 194" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<path d="M 360 48 C 360 222 190 222 168 248" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<rect x="86" y="72" width="82" height="28" rx="5" fill="#ffffff" stroke="#374c65" stroke-width="1.8"/>
+<text x="127" y="91" font-size="16" fill="#14243c" text-anchor="middle" font-weight="600">P1</text>
+<rect x="86" y="126" width="82" height="28" rx="5" fill="#ffffff" stroke="#374c65" stroke-width="1.8"/>
+<text x="127" y="145" font-size="16" fill="#14243c" text-anchor="middle" font-weight="600">P2</text>
+<rect x="86" y="180" width="82" height="28" rx="5" fill="#ffffff" stroke="#374c65" stroke-width="1.8"/>
+<text x="127" y="199" font-size="16" fill="#14243c" text-anchor="middle" font-weight="600">P3</text>
+<rect x="86" y="234" width="82" height="28" rx="5" fill="#ffffff" stroke="#374c65" stroke-width="1.8"/>
+<text x="127" y="253" font-size="16" fill="#14243c" text-anchor="middle" font-weight="600">P4</text>
+<path d="M 186 81 l 9 9 m 0 -9 l -9 9" stroke="#973b0a" stroke-width="2.4" fill="none"/>
+<path d="M 186 135 l 9 9 m 0 -9 l -9 9" stroke="#973b0a" stroke-width="2.4" fill="none"/>
+<path d="M 186 189 l 9 9 m 0 -9 l -9 9" stroke="#973b0a" stroke-width="2.4" fill="none"/>
+<path d="M 186 242 l 5 6 l 9 -12" stroke="#00654c" stroke-width="2.6" fill="none"/>
+<path d="M 214 87 C 390 87 500 148 542 158" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<path d="M 214 141 C 390 141 500 148 542 158" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<path d="M 214 195 C 390 195 500 148 542 158" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<path d="M 214 249 C 390 249 500 148 542 158" fill="none" stroke="#b0c1d6" stroke-width="1.8"/>
+<rect x="546" y="128" width="130" height="60" rx="6" fill="#ffffff" stroke="#14243c" stroke-width="2"/>
+<text x="611" y="154" font-size="16" fill="#14243c" text-anchor="middle" font-weight="600">one receipt</text>
+<text x="611" y="176" font-size="17" fill="#00654c" text-anchor="middle" font-weight="700">1 × R1</text>
+<text x="360" y="276" font-size="17" fill="#14243c" text-anchor="middle" font-weight="600">Four attempts, one accepted change</text>
+</svg>

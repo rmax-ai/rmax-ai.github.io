@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="316" viewBox="0 0 360 316" role="img" aria-labelledby="f2T f2D" font-family="Arial, sans-serif">
+<title id="f2T">Eight arrivals and six reviews per hour leave eight pending after four hours</title>
+<desc id="f2D">A chart of pending reviews over four hours for a hypothetical review service. Eight changes arrive each hour and six are reviewed each hour, so pending work rises by two per hour from zero to eight after four hours. Labelled hypothetical.</desc>
+<rect x="0" y="0" width="360" height="316" fill="#f1f5fa"/>
+<text x="180" y="26" font-size="16" fill="#14243c" text-anchor="middle" font-weight="700">Hypothetical backlog</text>
+<path d="M 58 232.0 h 278.0" stroke="#b0c1d6" stroke-width="1.2" fill="none"/>
+<text x="48" y="237.0" font-size="13" fill="#374c65" text-anchor="end" font-weight="400">0</text>
+<path d="M 58 193.0 h 278.0" stroke="#d8e5f4" stroke-width="1.2" fill="none"/>
+<text x="48" y="198.0" font-size="13" fill="#374c65" text-anchor="end" font-weight="400">2</text>
+<path d="M 58 154.0 h 278.0" stroke="#d8e5f4" stroke-width="1.2" fill="none"/>
+<text x="48" y="159.0" font-size="13" fill="#374c65" text-anchor="end" font-weight="400">4</text>
+<path d="M 58 115.0 h 278.0" stroke="#d8e5f4" stroke-width="1.2" fill="none"/>
+<text x="48" y="120.0" font-size="13" fill="#374c65" text-anchor="end" font-weight="400">6</text>
+<path d="M 58 76.0 h 278.0" stroke="#d8e5f4" stroke-width="1.2" fill="none"/>
+<text x="48" y="81.0" font-size="13" fill="#374c65" text-anchor="end" font-weight="400">8</text>
+<path d="M 58.0 232 v 6" stroke="#b0c1d6" stroke-width="1.2" fill="none"/>
+<text x="58.0" y="254" font-size="13" fill="#374c65" text-anchor="middle" font-weight="400">0</text>
+<path d="M 127.5 232 v 6" stroke="#b0c1d6" stroke-width="1.2" fill="none"/>
+<text x="127.5" y="254" font-size="13" fill="#374c65" text-anchor="middle" font-weight="400">1</text>
+<path d="M 197.0 232 v 6" stroke="#b0c1d6" stroke-width="1.2" fill="none"/>
+<text x="197.0" y="254" font-size="13" fill="#374c65" text-anchor="middle" font-weight="400">2</text>
+<path d="M 266.5 232 v 6" stroke="#b0c1d6" stroke-width="1.2" fill="none"/>
+<text x="266.5" y="254" font-size="13" fill="#374c65" text-anchor="middle" font-weight="400">3</text>
+<path d="M 336.0 232 v 6" stroke="#b0c1d6" stroke-width="1.2" fill="none"/>
+<text x="336.0" y="254" font-size="13" fill="#374c65" text-anchor="middle" font-weight="400">4</text>
+<text x="197.0" y="278" font-size="14" fill="#374c65" text-anchor="middle" font-weight="600">hours</text>
+<text x="50" y="58" font-size="14" fill="#374c65" text-anchor="start" font-weight="600">pending</text>
+<path d="M 58.0 232.0 L 127.5 193.0 L 197.0 154.0 L 266.5 115.0 L 336.0 76.0" stroke="#973b0a" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<circle cx="58.0" cy="232.0" r="5" fill="#973b0a" stroke="#973b0a"/>
+<circle cx="127.5" cy="193.0" r="5" fill="#973b0a" stroke="#973b0a"/>
+<circle cx="197.0" cy="154.0" r="5" fill="#973b0a" stroke="#973b0a"/>
+<circle cx="266.5" cy="115.0" r="5" fill="#973b0a" stroke="#973b0a"/>
+<circle cx="336.0" cy="76.0" r="5" fill="#973b0a" stroke="#973b0a"/>
+<text x="334" y="58.0" font-size="14" fill="#973b0a" text-anchor="end" font-weight="700">8 pending</text>
+</svg>
