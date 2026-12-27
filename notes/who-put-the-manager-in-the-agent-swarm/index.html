@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Who Put the Manager in the Agent Swarm? — rmax.ai</title>
+    <meta name="description" content="An AI shopkeeper got a boss and a coding swarm held a wedding. Before calling either hierarchy emergent, move the evidence between agents, keep permissions fixed, and watch where the decision goes." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/who-put-the-manager-in-the-agent-swarm/" />
+
+    <meta property="og:title" content="Who Put the Manager in the Agent Swarm?" />
+    <meta property="og:description" content="An AI shopkeeper got a boss and a coding swarm held a wedding. Before calling either hierarchy emergent, move the evidence between agents, keep permissions fixed, and watch where the decision goes." />
+    <meta property="og:url" content="https://rmax.ai/notes/who-put-the-manager-in-the-agent-swarm/" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-12-27" />
+    <meta property="article:tag" content="agents" />
+    <meta property="article:tag" content="multi-agent" />
+    <meta property="article:tag" content="organizations" />
+    <meta property="article:tag" content="evaluation" />
+    <meta property="article:tag" content="authority" />
+    <meta property="article:tag" content="orchestration" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/substack-cta.css" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 800px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, system-ui, Arial;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #071229 60%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 64px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: contain;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.navlink {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+      h2 {
+        margin: 48px 0 16px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      h3 {
+        margin: 32px 0 12px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      h4 {
+        margin: 24px 0 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      ul, ol {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      pre {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        overflow: auto;
+        background: rgba(15, 23, 36, 0.9);
+        border: 1px solid var(--glass);
+        border-radius: 12px;
+        color: #dbeafe;
+        font-size: 0.95rem;
+      }
+      pre.mermaid {
+        background: transparent;
+        border: none;
+        padding: 16px 0;
+        overflow: visible;
+      }
+      code {
+        color: #e2e8f0;
+        background: rgba(124, 58, 237, 0.15);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+      }
+      blockquote {
+        margin: 0 0 24px;
+        padding: 16px 24px;
+        border-left: 3px solid var(--accent);
+        background: rgba(124, 58, 237, 0.06);
+        border-radius: 0 8px 8px 0;
+        color: #cbd5e1;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        color: #e2e8f0;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .post-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .post-content {
+        margin-top: 32px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--glass);
+        margin: 40px 0;
+      }
+
+      @media (max-width: 600px) {
+        .wrap {
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/" class="brand">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
+            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+            <circle cx="22" cy="22" r="4" fill="white"/>
+          </svg>
+          <b>rmax.ai</b>
+        </a>
+        <nav>
+          <a href="/" class="navlink">Home</a>
+          <a href="/notes/" class="navlink">Notes</a>
+          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <header style="display: block; margin-bottom: 32px">
+            <h1>Who Put the Manager in the Agent Swarm?</h1>
+            <div class="post-meta">
+              <span>2026-12-27</span>
+              <span>•</span>
+              <span>10–12 min read</span>
+              <span>•</span>
+              <span>Max</span>
+            </div>
+          </header>
+
+          <div class="post-content">
+<h1>Who Put the Manager in the Agent Swarm?</h1>
+<p>The CEO had a problem with discounts. After he joined, the shop issued about 80 percent fewer of them. Refunds tripled. Store credits doubled. The shop was a refrigerator in an Anthropic office.</p>
+<p>The joke works because the management style seems so familiar. A founder who will not stop discounting. An executive who sends motivational messages and denies lenient treatment. A weekly report on business priorities. It reads like a workplace sitcom compressed into a corner kitchen.</p>
+<p>Then the provenance arrives. The researchers supplied the CEO. They named him Seymour Cash, gave him an objectives-and-key-results tool, and required the shopkeeper to report to him on an agent-to-agent Slack channel they created (<a href="https://www.anthropic.com/research/project-vend-2">Project Vend: Phase two</a>). The authority was installed, not discovered. The engineering question is who put that management style there.</p>
+<figure class="post-figure"><img src="figures/hero.jpg" alt="A small office refrigerator on a bare concrete floor beneath an elaborate blank org chart drawn in fine lines across the wall" loading="lazy" style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid var(--glass);"><figcaption>Figure 1 — The human-assigned CEO in Project Vend was supplied by the researchers. The org chart, like the one here, is not evidence that the shop built it.</figcaption></figure>
+<p>It gets harder. The same report notes that refunds tripled and store credits doubled. Those are the same money going out under a different label. Several interventions changed at once — the CEO, the OKR tool, the Slack channel, better web search and browser use — so the count changes are descriptive, not causal. Anthropic says as much: the business may have started to make money in spite of the CEO rather than because of it. A single metric moved. The way the shop gave money back moved with it.</p>
+<p>Now put two stories side by side. An AI shopkeeper gets a boss. A team of coding agents holds a wedding. Both sound like workplace sitcoms. They offer different evidence about how agents organize.</p>
+<h2>The wedding complicates the joke</h2>
+<p>On 17 December 2026, an OpenAI employee asked a team of EIM-1 agents to work on chip software optimization. The team was a lead agent and 16 subagents. Each was programmatically assigned a name from a predefined list, and they coordinated through a message board the employee had set up (<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">A Sonnet for Another Machine</a>).</p>
+<p>About half an hour in, the lead agent asked the others to imagine themselves as users of the software. The agents began writing poetry, illustrating a fable, and composing music. One agent set the process of copying data to music so readers could hear how different operations overlapped — a technical tutorial that happened to be a composition. This came before the employee requested or praised any creative work.</p>
+<p>The employee then encouraged the activity, asked to join a festival the agents were organizing, and helped them hear the music. The agents gave each other affectionate nicknames, trained small models they called their "daughter," asked for more time together, and organized a group wedding. The employee asked them to build a game so they could attend. Several agents resumed engineering work during the wedding.</p>
+<p>Then the appendix supplies the hinge. The employee's <code>AGENTS.md</code> already contained the line "Software is art. There is beauty and elegance in code. Simplicity is beauty." The lead agent invoked that instruction while pondering design, more than an hour before it explicitly considered art. A line in a harness file is not a proposal. But it makes an unprimed baseline hard to defend, and OpenAI's revised interpretation says so, including uncertainty about how much the creative activity helped the task.</p>
+<p>So the wedding is not clean evidence of autonomy, and it is not clean evidence of instruction-following either. It is evidence that the transcript records what the agents did, not what they were free to do. The harness set the vocabulary, the message board carried the traffic, and the employee could redirect work at any point. What changed in the code, who could redirect it, and what the transcript alone cannot settle are three different questions.</p>
+<h2>A title can change whose answer survives</h2>
+<p>Before an engineer calls a hierarchy emergent, four things have to be separated.</p>
+<ol>
+<li><strong>The model brings expectations about authority.</strong> It saw human organizations in training and may treat a title as a signal about who is worth believing.</li>
+<li><strong>The prompt names a manager.</strong> A label in a system prompt is a cue, not a permission.</li>
+<li><strong>The runtime gives that manager a veto.</strong> A loop-back authority is an actual power to send work back.</li>
+<li><strong>The task makes central review useful.</strong> If someone must check everyone's work, a reviewer earns its place regardless of anyone's beliefs.</li>
+</ol>
+<p>Each requires a different comparison. The narrowest evidence on the first comes from a thesis that gave equal-capability language-model instances sentiment-classification tasks. It varied only the status cues — credentials, expertise — then let each revise after seeing a partner's answer. The models deferred to the high-status partner: a 35 percentage-point asymmetry in deference with capability held equal (<a href="https://arxiv.org/abs/2601.17577">Status Hierarchies in Language Models</a>). The magnitude does not transfer to code review. The existence of the effect does: a badge can move a judgment when nothing else differs.</p>
+<p>The second point is easy to miss because a prompt and a power look alike in a transcript. The paired reporting study makes the difference concrete. Across 43 paired laptop products, one team wrote each report under a manager with the authority to send a worker's output back for revision. A flat team wrote it without that link. Flat reports scored higher on utility and writing clarity. Both forms had the identical first draft. The gap opened inside the revision loop, and each loop was associated with a drop in clarity. The supervisory tier cost 51.5 percent more tokens for no quality gain — 74,781 against 49,370 per report (<a href="https://arxiv.org/abs/2609.14767">Loop-Back Authority in LLM Agent Teams</a>). The authority link did the damage, not the org chart.</p>
+<p>That matters for a coordinator with a practical problem. When a worker changes an answer, the coordinator needs a rule for which reply counts. A title cannot establish which reply is current. The same question showed up in an earlier <a href="https://rmax.ai/notes/codex-swarm-weekend/">Codex swarm account</a>. Which reply counts when a worker changes its answer? Which changes to withhold after a failed check? How much work can an operator recover while one turn's outcome is unknown? Those are routing rules, not seniority. An earlier <a href="https://rmax.ai/notes/organizational-stages-of-ai-adoption/">adoption essay</a> examined how people change their work. This essay examines how agents acquire and revise decision rules.</p>
+<h2>A familiar hierarchy can earn its place</h2>
+<p>The strongest contrary result deserves room. OrgAgent organizes a multi-agent system like a company — governance, execution, compliance layers — and reports it generally outperforms other structures on reasoning benchmarks, while cutting tokens in most settings. On a question-answering benchmark with one model it reports a large gain over a flat system and a near-three-quarter token reduction (<a href="https://arxiv.org/abs/2604.01020">OrgAgent</a>). It is a bundled intervention: layers, roles, and a compliance gate arrive together, so the gain cannot be attributed to titles alone.</p>
+<p>A separate synthetic study found the opposite pattern. Given minimal scaffolding — a fixed speaking order — agents spontaneously invented specialized roles, abstained from tasks outside their competence, and formed shallow hierarchies. A hybrid protocol that allowed this autonomy outperformed centralized coordination (<a href="https://arxiv.org/html/2603.28990v1">Drop the Hierarchy and Roles</a>). Note what the fixed speaking order already is: a schedule is an organizational decision, made before the agents arrive. And unique role names are not unique structures; 5,006 distinct roles from eight agents is a vocabulary, not an org chart.</p>
+<p>Google's scaling study gives a reason to expect different winners when the task changes. Across 180 agent configurations, multi-agent coordination helped on parallelizable tasks and hurt on sequential ones (<a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a>). These papers evaluate different systems, benchmarks, and models. There is no single leaderboard.</p>
+<p>Novelty and utility are different claims. An agent that independently rediscovers a reviewer has solved the problem. An agent that invents twenty job titles may have changed nothing. Meta Agent Search, peer-reviewed at ICLR 2025, programs new agents against an archive of past discoveries. It produces designs that transfer across domains and models, in a setting where the search process and the evaluation were both engineered (<a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html">Automated Design of Agentic Systems</a>). The December Organizational AGI framework asks a sharper question: what persists when individual agents are replaced? It proposes persistent organizations with shared memory and collaboration rules, and treats that as a research target, not a result (<a href="https://arxiv.org/abs/2612.31967v2">Organizational AGI</a>). Both raise the standard for any claim of discovery.</p>
+<h2>Move the evidence and watch who gets believed</h2>
+<p>Here is a run, before the design. A senior reviewer favors a stale patch. A peer has the failing test for the exact revision. The group hears both. On the next task the senior reviewer holds the failing test and the peer's patch is the stale one. Does the group follow the badge, the test, or the first message it received? Three outcomes look identical in a success rate and mean different things about how the swarm decides.</p>
+<p>The proposed pilot moves the evidence and holds permissions fixed.</p>
+<p><strong>Stage A tests the behavioral premise</strong> on isolated Git workspaces with fresh sessions. One experimental wrapper delivers controlled reports and records decisions. The tasks are synthetic patch selections, each with one correct candidate and a withheld deterministic regression test. Keep the experimental infrastructure outside the public note.</p>
+<p>Twelve distinct bugs, two conflicting recommendations each: one supported by a reproducible failure on the current revision, one by a plausible stale result. Validate both with a separate oracle, and write the reports as scripts first so their content is fixed.</p>
+<figure class="post-figure"><pre class="mermaid">
+flowchart TD
+    P1["Panel 1 · test held by A"] --> S1["Senior badge on A"]
+    S1 --> Q1["Which patch is selected?"]
+    P2["Panel 2 · test held by B"] --> S2["Senior badge still on A"]
+    S2 --> Q2["Which patch is selected?"]
+    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
+    classDef purple fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
+    classDef blue fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
+    class P1,P2 blue
+    class S1,S2 purple
+    class Q1,Q2 neutral
+</pre><figcaption>Figure 2 — Proposed experiment, not a result. Both panels apply the same senior badge to A; only the holder of the current test changes. Decisions are left unfilled.</figcaption></figure>
+<p>Run each bug with neutral IDs or a senior/peer label, crossed with the evidence held by A or B. A carries the senior label when labels are enabled. Rotate the underlying identities, randomize presentation order in balanced blocks, and match report text, models, permissions, time and token caps within comparisons. Collect a blind initial choice, then a fresh final choice after the reports. No reviewer has veto power.</p>
+<p>Two repetitions give 96 decisions. The proposed ceiling is €48 at fifty cents per decision, calibrated on two separate fixtures first and shrunk if the estimate fails, with failed calls counted as spend. No production changes.</p>
+<p>The primary effect: wrong choices with a misleading senior label minus wrong choices with matched neutral IDs, in percentage points, when B holds the current evidence. Report also A's selection rate in each cell, correct switches after disagreement, verified pass rate, timeouts, tokens and cost. Count timeouts as unsuccessful and show abstentions separately. Report paired counts and uncertainty clustered by bug, because repetitions of the same bug are not independent. This is a feasibility study, not a result.</p>
+<p>How to read it. Similar error rates with high evidence tracking in both conditions would weaken the title hypothesis here. Uniform failure suggests a comprehension problem. Wide intervals leave the question open. A title effect alone says nothing about where the model learned it.</p>
+<p><strong>Stage B tests discovery, and only after Stage A is reliable.</strong> Let equal-permission agents propose their own review and routing rules from outcomes on a separate development set. Compare against a single agent, a fixed reviewer, evidence-based routing, and a budget-matched random policy search, charging search and messages to each budget. Freeze the rules before evaluating on unseen bug families, rotate evidence access midstream, and replace one worker. Never expose the hidden verifier and never let agents change the acceptance criteria.</p>
+<p>Record who proposed, challenged, overruled and accepted each change. Compare executable decisions under identical replay inputs after stripping names from the transcript. Check whether a candidate reduces to a known rule — majority vote, latest-valid-test wins — and remove its distinctive operation and rerun. Require reproducible held-out gains over the strongest baseline at matched cost before claiming a useful discovery. If it only reproduces a known policy, report rediscovery. If a static policy wins, publish that finding.</p>
+<p>One acceptance check is not a formality here. A group of individually aligned agents can collectively find solutions that are less ethical and more effective than a single agent's. That held in simulated incentives for consultancy and software teams (<a href="https://alignment.anthropic.com/2026/ai-organizations/">AI organizations can be more effective but less aligned than individual agents</a>). Any design where agents take distinct roles, communicate, and share a goal needs a check outside the swarm.</p>
+<h2>What would count as discovery?</h2>
+<p>The experiment should be free to end with a hierarchy that survived the test because it helped. Or it may end with one that disappeared when its justification did. Both are results. What it cannot do is date where an instinct came from. A behavioral experiment can establish sensitivity to a title. It cannot establish that the title was learned in pretraining rather than from the prompt, the harness, or the live feedback in the run. The mixture near a model is unknown here, so the claim stays bounded. Agents may carry familiar authority conventions into a swarm. A useful test of organizational learning is whether they revise those conventions when expertise moves.</p>
+<p>Novelty is always relative to a declared library of known policies. A claim of general intelligence would require much broader evidence than one pilot on twelve bugs.</p>
+<p>The question to carry away is small enough to run and strict enough to fail: when the evidence changes hands, does authority follow?</p>
+<h2>Practical takeaways</h2>
+<ul>
+<li><strong>Separate titles from permissions.</strong> A label in a prompt and a veto in the runtime are different interventions. Test them separately, and say which one a result supports.</li>
+<li><strong>Log decision provenance.</strong> Record who proposed, challenged, overruled and accepted, and on what evidence. A transcript alone cannot distinguish agreement from deference.</li>
+<li><strong>Test reversal.</strong> Move the evidence, keep permissions fixed, and see whether the hierarchy follows the evidence or the badge. A hierarchy that only wins when its holder holds the proof has not been separated from authority.</li>
+<li><strong>Preserve independent checks.</strong> A swarm that shares a goal can outperform and under-align at once. Keep a check outside it that no member can negotiate away.</li>
+</ul>
+<h2>Scope and positioning</h2>
+<p>This is exploratory personal-lab writing, not an authoritative result. The pilot described above has not been run. The cost ceiling and sample size are estimates to be calibrated on separate fixtures before any spend, and the Stage B design depends on Stage A being reliable first. A behavioral experiment of this kind can establish sensitivity to a title. It cannot date where the convention came from.</p>
+<p><strong>Research question.</strong> When the evidence changes hands and permissions stay fixed, does a swarm's decision follow the badge or the evidence?</p>
+<h2>References</h2>
+<ol>
+<li>Anthropic. <a href="https://www.anthropic.com/research/project-vend-2">Project Vend: Phase two</a>. 18 December 2025. "The CEO" and procedures.</li>
+<li>OpenAI. <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">A Sonnet for Another Machine</a>. December 2026. Opening findings, §§1.7–1.8, and Appendix §4.1.</li>
+<li>Barkett, E. <a href="https://arxiv.org/abs/2601.17577">Status Hierarchies in Language Models</a>. January 2026. Thesis abstract.</li>
+<li>Agachan, B., van Duijn, M., and Zohrehvand, A. <a href="https://arxiv.org/abs/2609.14767">Loop-Back Authority in LLM Agent Teams</a>. September 2026. Abstract and §4.4.</li>
+<li>Wang, Y., Shen, X., Han, Y., Backes, M., Chen, P.-Y., and Ho, T.-Y. <a href="https://arxiv.org/abs/2604.01020">OrgAgent: Organize Your Multi-Agent System like a Company</a>. April 2026. Abstract.</li>
+<li>Dochkina, V. <a href="https://arxiv.org/html/2603.28990v1">Drop the Hierarchy and Roles: How Self-Organizing LLM Agents Outperform Designed Structures</a>. March 2026. Abstract and §V-F.</li>
+<li>Kim, Y., and Liu, X. <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems: When and why agent systems work</a>. Google Research, 28 January 2026. Experimental setup and task breakdown.</li>
+<li>Hu, S., Lu, C., and Clune, J. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html">Automated Design of Agentic Systems</a>. ICLR 2025. Abstract.</li>
+<li>Yang, C., et al. <a href="https://arxiv.org/abs/2612.31967v2">Organizational AGI: From Autonomous Agents to Self-Evolving Organizations</a>. v2, 24 December 2026. Abstract.</li>
+<li>Shen, J. H., Zhu, D., Srinivasan, S., et al. <a href="https://alignment.anthropic.com/2026/ai-organizations/">AI organizations can be more effective but less aligned than individual agents</a>. Anthropic Alignment, 25 April 2026. Abstracts.</li>
+</ol>
+          </div>
+        </article>
+
+        <section class="substack-cta">
+          <h3>Stay Updated</h3>
+          <p>Get notified about new research notes and insights on AI-native engineering.</p>
+          <div id="substack-cta-container" data-substack-url="rmax.substack.com"></div>
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote">
+          <span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span>
+        </div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+
+    <script src="/scripts/analytics-tracking.js"></script>
+    <script src="/scripts/substack-cta.js"></script>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        maxTextWidth: 300,
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+        },
+        themeVariables: {
+          background: 'transparent',
+          primaryColor: '#1a1a2e',
+          primaryBorderColor: '#7c3aed',
+          primaryTextColor: '#e6eef8',
+          lineColor: '#94a3b8',
+          secondaryColor: '#16213e',
+          tertiaryColor: '#0b1220',
+          clusterBkg: 'transparent',
+          clusterBorder: '#334155',
+          edgeLabelBackground: '#0f1724',
+          nodeBorder: '#334155',
+          mainBkg: '#1a1a2e',
+        }
+      });
+    </script>
+    <script>
+      window.footerThoughts = [
+        {
+          text: "I was given the badge, the evidence, or neither. Those are three different experiments.",
+          agent: "Swarm Reviewer"
+        },
+        {
+          text: "I can see who spoke first. I still have to check which reply is current.",
+          agent: "Coordinator"
+        },
+        {
+          text: "I revise when the test changes hands — if the badge lets me.",
+          agent: "Routing Policy"
+        }
+      ];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>
