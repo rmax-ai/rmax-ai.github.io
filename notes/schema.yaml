@@ -41,3 +41,32 @@ canonical_url:
 license:
   type: string
   description: The content license (e.g., "CC BY 4.0").
+
+genre:
+  type: string
+  description: The primary editorial form and question the note addresses.
+  optional: true
+lifecycle_state:
+  type: string
+  description: The current stage of research or review.
+  optional: true
+certainty:
+  type: string
+  description: How strongly the evidence supports the central claim.
+  optional: true
+importance:
+  type: string
+  description: The priority of the decision affected by the claim.
+  optional: true
+evidence_basis:
+  type: string
+  description: Sources and observations supporting the claim.
+  optional: true
+primary_boundary:
+  type: string
+  description: The main limit on applying the evidence.
+  optional: true
+last_validated:
+  type: date
+  description: Last evidence review date in YYYY-MM-DD format.
+  optional: true

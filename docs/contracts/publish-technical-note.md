@@ -155,7 +155,7 @@ No content edits allowed here.
 **Hard invariants**
 
 * No missing required fields
-* No extra fields
+* No fields outside `notes/schema.yaml`. The seven research metadata fields (`genre`, `lifecycle_state`, `certainty`, `importance`, `evidence_basis`, `primary_boundary`, `last_validated`) supplement the original 14 fields.
 * Frontmatter precedes content
 * Slug consistency enforced
 

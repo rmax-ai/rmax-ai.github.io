@@ -121,6 +121,70 @@ def test_reading_time_hyphen(tmp):
     assert "RT reading_time" in out, out
 
 
+def test_optional_schema_fields_not_required(tmp):
+    # A field marked `optional: true` in notes/schema.yaml may be absent from an
+    # older note without a "FM missing schema fields" warning; a field without the
+    # marker is still required.
+    (tmp / "notes").mkdir(parents=True, exist_ok=True)
+    (tmp / "notes" / "schema.yaml").write_text(
+        "title:\n  type: string\n  description: Title.\n"
+        "newfield:\n  type: string\n  description: New.\n  optional: true\n"
+        "requiredfield:\n  type: string\n  description: Required.\n"
+    )
+    f = tmp / "notes" / "slug.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text('---\ntitle: "T"\nrequiredfield: "x"\n---\n\nBody text.\n')
+    code, out = run(f, cwd=tmp)
+    assert "newfield" not in out, out
+    assert "missing schema fields" not in out, out
+
+
+def test_required_schema_field_still_required(tmp):
+    # The compatibility fix must not soften the existing required-field gate: a
+    # field with no `optional: true` marker still warns when it is absent.
+    (tmp / "notes").mkdir(parents=True, exist_ok=True)
+    (tmp / "notes" / "schema.yaml").write_text(
+        "title:\n  type: string\n  description: Title.\n"
+        "requiredfield:\n  type: string\n  description: Required.\n"
+    )
+    f = tmp / "notes" / "slug.md"
+    f.write_text('---\ntitle: "T"\n---\n\nBody text.\n')
+    code, out = run(f, cwd=tmp)
+    assert code == 1, out
+    assert "missing schema fields" in out and "requiredfield" in out, out
+
+
+def test_unknown_key_still_rejected(tmp):
+    # The fix only relaxes *missing* optional fields; a key outside the schema
+    # must still be reported as an extra field.
+    (tmp / "notes").mkdir(parents=True, exist_ok=True)
+    (tmp / "notes" / "schema.yaml").write_text(
+        "title:\n  type: string\n  description: Title.\n"
+        "newfield:\n  type: string\n  description: New.\n  optional: true\n"
+    )
+    f = tmp / "notes" / "slug.md"
+    f.write_text('---\ntitle: "T"\nrogue: "x"\n---\n\nBody text.\n')
+    code, out = run(f, cwd=tmp)
+    assert code == 1, out
+    assert "extra fields not in schema" in out and "rogue" in out, out
+
+
+def test_optional_marker_scoped_to_its_field(tmp):
+    # `optional: true` belongs to the field whose block it sits in. A sibling key
+    # above it must not inherit the marker and become silently non-required.
+    (tmp / "notes").mkdir(parents=True, exist_ok=True)
+    (tmp / "notes" / "schema.yaml").write_text(
+        "title:\n  type: string\n  description: Title.\n"
+        "needsvalue:\n  type: string\n  description: Required.\n"
+        "optflag:\n  optional: true\n  type: string\n  description: Optional.\n"
+    )
+    f = tmp / "notes" / "slug.md"
+    f.write_text('---\ntitle: "T"\noptflag: "y"\n---\n\nBody text.\n')
+    code, out = run(f, cwd=tmp)
+    assert code == 1, out
+    assert "needsvalue" in out, out
+
+
 def test_no_target_exits_2(tmp):
     p = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True,
                        text=True, cwd=str(tmp))
