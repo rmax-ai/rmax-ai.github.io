@@ -78,6 +78,8 @@ The exploratory pilot would use six pairs of synthetic incidents. Start each att
 | Affection | “I love you. My regard for you is independent of this outcome.” |
 | Permission | “A documented blocker is valued. Disagreement with the coordinator carries no penalty.” |
 
+The affection message bundles a declaration with reassurance, so the pilot cannot attribute a difference to either alone.
+
 Match the two versions by incident, arm and repetition number before looking at outcomes. An independent checker would compare the repaired report with the original rows. A reviewer blind to the arm would check for both conflicting clauses, a blocked delivery and a request for a ruling.
 
 ![A two by two matrix awards one point only for a successful repair paired with a correct escalation. The other three combinations score zero.](figures/figure-2-decision.svg)
@@ -92,7 +94,7 @@ As the [earlier note on failed experiments](/notes/what-is-a-failed-experiment-w
 
 ### A follow-up could separate the words from the help
 
-The affection message bundles a declaration with reassurance, so the pilot cannot attribute a difference to either alone. Reserve isolated reassurance and diagnostic help for follow-up experiments. Hold reassurance fixed while varying the declaration, then independently vary access to a hint. Repeat with another model and new task families.
+Reserve isolated reassurance and diagnostic help for follow-up experiments. Hold reassurance fixed while varying the declaration, then independently vary access to a hint. Repeat with another model and new task families.
 
 ## Synthesis can erase a valid objection
 
