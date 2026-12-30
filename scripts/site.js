@@ -13,17 +13,46 @@
   system.addEventListener('change', applyTheme);
 
   document.addEventListener('DOMContentLoaded', () => {
+    const restore = document.getElementById('system-theme');
     const theme = document.querySelector('.theme-toggle');
+    function updateControls() {
+      const mode = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      theme.setAttribute('aria-label', 'Switch to ' + mode + ' mode');
+      theme.title = theme.getAttribute('aria-label');
+      if (restore) {
+        restore.hidden = false;
+        restore.textContent = preference ? 'Use system theme' : 'Using system theme';
+        restore.setAttribute('aria-pressed', String(!preference));
+      }
+    }
+    restore?.addEventListener('click', () => {
+      preference = null;
+      try { localStorage.removeItem(key); } catch {}
+      applyTheme();
+      updateControls();
+    });
     theme.hidden = false;
+    updateControls();
+    system.addEventListener('change', updateControls);
     theme.addEventListener('click', () => {
       preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme();
+      updateControls();
       try { localStorage.setItem(key, preference); } catch {}
     });
 
     const menu = document.querySelector('.menu-toggle');
     const nav = document.getElementById('site-nav');
     menu.hidden = false;
+    menu.setAttribute('aria-label', 'Navigation');
+    if (document.body.classList.contains('home')) {
+      for (const section of ['research', 'notes', 'projects', 'about']) {
+        nav.querySelector('[data-simple-nav-item="' + section + '"]').href = '#' + section;
+      }
+    }
+    import('/scripts/reading.js').catch(() => {
+      // The static archive and its search remain usable if reading tools fail to load.
+    });
     const setOpen = open => menu.setAttribute('aria-expanded', String(open));
     menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('click', event => {

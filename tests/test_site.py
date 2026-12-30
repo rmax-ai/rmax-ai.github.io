@@ -34,9 +34,25 @@ class SiteTest(unittest.TestCase):
         archive = note_links((ROOT / "notes/index.html").read_text())
         self.assertGreater(len(archive), 5)
         self.assertEqual(len(set(archive)), len(archive))
-        self.assertEqual(note_links(HOME), archive[:5])
+        self.assertEqual(note_links(HOME), archive[:4])
         for url in archive:
             self.assertTrue((ROOT / url.lstrip("/") / "index.html").is_file(), url)
+
+    def test_reading_catalog(self):
+        archive = (ROOT / "notes/index.html").read_text()
+        entries = re.findall(r'<a href="([^"]+)" class="note-item">(.*?)</a>', archive, re.S)
+        self.assertEqual(len(entries), len(note_links(archive)))
+        topics = set()
+        for url, body in entries:
+            with self.subTest(url=url):
+                self.assertRegex(url, r"^/notes/[a-z0-9-]+/$")
+                meta = re.search(r'class="note-meta" data-topic="(\w+)">([^<]+)', body)
+                self.assertIsNotNone(meta)
+                topics.add(meta[1])
+                self.assertRegex(meta[2], r"• \d+(?:[–-]\d+)? min read$")
+                for field in ("note-title", "note-desc"):
+                    self.assertIn(f'class="{field}"', body)
+        self.assertEqual(topics, {"agents", "verify", "knowledge"})
 
     def test_program_links_have_destinations(self):
         programs = re.findall(r'class="program [^"]+" href="/research/#([^"]+)"', HOME)
