@@ -6,7 +6,19 @@
   text-align: center;
   font-size: .9375rem;
 }
-.home .rmax-footer { background: var(--sky); margin: 0; }
+.home .rmax-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 20px;
+  background: var(--sky);
+  margin: 0;
+  padding-block: 20px;
+}
+.home .agent-quote { flex-basis: 100%; max-width: none; }
+.home #agent-thought { font-size: 1.125rem; }
+.home .footer-copy { margin: 0; }
 .agent-quote { max-width: 70ch; margin-inline: auto; }
 #agent-thought { font: italic 440 1.25rem/1.4 var(--font-display); color: var(--ink); }
 .agent-dash { margin-inline: .35rem; }

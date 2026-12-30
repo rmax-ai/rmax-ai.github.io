@@ -65,6 +65,9 @@ def index_html_files(root: Path) -> list[Path]:
             continue
         if any(parent.name in EXCLUDED_DIRS for parent in path.parents):
             continue
+        # Legacy redirect pages should only contribute their canonical destination.
+        if 'http-equiv="refresh"' in path.read_text(encoding="utf-8").lower():
+            continue
         files.append(path)
 
     return sorted(files)

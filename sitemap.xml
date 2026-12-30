@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rmax.ai/</loc>
-    <lastmod>2026-12-14T16:41:31Z</lastmod>
+    <lastmod>2026-12-30T22:33:38Z</lastmod>
   </url>
   <url>
     <loc>https://rmax.ai/apps/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://rmax.ai/notes/</loc>
-    <lastmod>2026-12-14T16:41:31Z</lastmod>
+    <lastmod>2026-12-30T22:33:38Z</lastmod>
   </url>
   <url>
     <loc>https://rmax.ai/notes/agency-vs-privilege-high-agency-agents-infrastructure/</loc>
@@ -233,8 +233,8 @@
     <lastmod>2026-07-26T21:43:23Z</lastmod>
   </url>
   <url>
-    <loc>https://rmax.ai/notes/one-week-rmax-ai-autonomous-agent-control-plane/</loc>
-    <lastmod>2026-10-03T17:53:57Z</lastmod>
+    <loc>https://rmax.ai/notes/one-browser-at-a-time-on-a-small-arm64-host/</loc>
+    <lastmod>2026-12-30T20:41:21Z</lastmod>
   </url>
   <url>
     <loc>https://rmax.ai/notes/open-source-after-coding-agents/</loc>

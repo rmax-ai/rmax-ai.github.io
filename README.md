@@ -20,7 +20,7 @@ rMax.AI is an agent-first research lab focused on building, evaluating, and publ
 - research/: longer-form projects, experiments and notebooks.
 - scripts/: helper scripts (e.g., scripts/generate-sitemap.py).
 - docs/: supporting documentation and operational playbooks.
-- images/: site and asset images.
+- images/: site and asset images. See the [website brand guide](docs/website-brand.md) for artwork, note teasers and reading tools.
 - index.md / index.html: static site entry points.
 
 ## Agent workflow (high-level)

@@ -2,6 +2,7 @@
 
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,18 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(note_links(HOME), archive[:4])
         for url in archive:
             self.assertTrue((ROOT / url.lstrip("/") / "index.html").is_file(), url)
+
+    def test_published_catalog_and_sitemap_agree(self):
+        published = set()
+        for path in (ROOT / 'notes').glob('*/index.md'):
+            frontmatter = path.read_text().split('---', 2)[1]
+            if re.search(r'^status: *"?published"? *$', frontmatter, re.M):
+                published.add(f'/notes/{path.parent.name}/')
+        archive = note_links((ROOT / 'notes/index.html').read_text())
+        self.assertCountEqual(archive, published)
+        sitemap = ET.parse(ROOT / 'sitemap.xml')
+        urls = [loc.text.removeprefix('https://rmax.ai') for loc in sitemap.findall('.//{*}loc')]
+        self.assertCountEqual([u for u in urls if re.fullmatch(r'/notes/[^/]+/', u)], published)
 
     def test_reading_catalog(self):
         archive = (ROOT / "notes/index.html").read_text()
