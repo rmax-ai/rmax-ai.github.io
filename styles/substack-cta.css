@@ -2,9 +2,9 @@
 .substack-cta {
   margin: 3rem 0 2rem;
   padding: 2rem;
-  background: rgba(124, 58, 237, 0.08);
-  border: 1px solid rgba(124, 58, 237, 0.2);
-  border-radius: 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   text-align: center;
 }
 
@@ -12,12 +12,12 @@
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .substack-cta p {
   margin: 0 0 1.5rem;
-  color: #cbd5e1;
+  color: var(--muted);
   font-size: 1rem;
 }
 
@@ -40,6 +40,6 @@
   }
   
   .substack-cta p {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 }

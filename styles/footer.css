@@ -1,38 +1,15 @@
-/* rmax.ai — footer styles */
 .rmax-footer {
+  border-top: 1px solid var(--line);
+  margin: 64px auto 0;
+  padding: 40px 5%;
+  color: var(--muted);
   text-align: center;
-  color: #666666; /* slightly lighter */
-  margin-top: 2.0rem;
-  font-size: 0.95rem;
-  line-height: 1.35;
+  font-size: .9375rem;
 }
-.rmax-footer .agent-quote {
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
-.rmax-footer .agent-name {
-  font-style: italic;
-  color: #555555;
-  margin-left: 0.25rem;
-}
-.rmax-footer .footer-copy {
-  color: #9b9b9b;
-  font-size: 0.85rem;
-  margin-top: 0.25rem;
-}
-.rmax-footer .agent-dash {
-  margin: 0 0.4rem;
-}
-.rmax-footer .analytics-badge {
-  display: inline-block;
-  margin-top: 0.75rem;
-}
-.rmax-footer .analytics-badge img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-@media (prefers-color-scheme: dark) {
-  .rmax-footer { color: #bfbfbf; }
-  .rmax-footer .footer-copy { color: #949494; }
-}
+.home .rmax-footer { background: var(--sky); margin: 0; }
+.agent-quote { max-width: 70ch; margin-inline: auto; }
+#agent-thought { font: italic 440 1.25rem/1.4 var(--font-display); color: var(--ink); }
+.agent-dash { margin-inline: .35rem; }
+.footer-copy { font-size: .875rem; margin-block: 12px; }
+.analytics-badge { display: inline-block; }
+.analytics-badge img { display: block; max-width: 100%; height: auto; }

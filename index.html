@@ -3,557 +3,148 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>rmax.ai — Applied AI research</title>
-    <meta name="description" content="Independent research on agent verification and evaluation, reliable multi-agent coordination and evidence engineering at rMax.ai." />
+    <title>RMax.ai — Applied AI research</title>
+    <meta name="description" content="Independent research on agent verification and evaluation, reliable multi-agent coordination and evidence engineering at RMax.ai." />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/footer.css">
-    <style>
-      :root{
-        --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass:rgba(255,255,255,0.04);
-        --maxw:1100px; color-scheme: dark;
-      }
-      *{box-sizing:border-box}
-      html,body{height:100%}
-      body{font-family:Inter,system-ui,Arial; margin:0; background:linear-gradient(180deg,#071028 0%,#071229 60%); color:#e6eef8; -webkit-font-smoothing:antialiased}
-      .wrap{max-width:var(--maxw); margin:40px auto; padding:24px}
-      header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-      .logo{width:44px;height:44px;border-radius:10px;object-fit:contain}
-      header .logo{opacity:0;transition:opacity 0.3s ease;pointer-events:none} 
-      nav{display:flex;gap:14px;align-items:center}
-      a.navlink{color:var(--muted);text-decoration:none;font-weight:600}
-      a.cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
-
-      .hero{display:grid;grid-template-columns:auto 1fr;gap:48px;margin:64px 0;align-items:center}
-      .hero-logo{width:120px;height:120px;object-fit:contain;border-radius:24px}
-      .hero-inner{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
-      h1{margin:0;font-size:clamp(26px,4.6vw,44px);line-height:1.03}
-      p.lead{color:var(--muted);margin:12px 0 0}
-      .actions{margin-top:18px;display:flex;gap:12px}
-
-      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-      .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
-      .muted{color:var(--muted);font-size:0.95rem}
-
-      section{margin-top:44px}
-      footer{margin-top:48px;color:var(--muted);font-size:0.95rem;padding:28px 0;text-align:center}
-
-      header,nav{flex-wrap:wrap}
-      nav{row-gap:10px}
-      @media(max-width:900px){header{flex-direction:column;align-items:flex-start}}
-      @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-      @media(max-width:760px){
-        .grid,.hero{grid-template-columns:1fr}
-        .hero{text-align:center;gap:16px;margin:32px 0}
-        .hero-logo{margin:0 auto;width:80px;height:80px}
-      }
-
-      /* small utilities */
-      .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600}
-      .tags{display:flex;gap:8px;flex-wrap:wrap}
-
-      /* subtle animation */
-      .logo, .card{transition:transform .18s ease, box-shadow .18s ease}
-      .logo:hover{transform:translateY(-3px)}
-      .card:hover{transform:translateY(-6px)}
-
-      .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-      .lines a{display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none;padding:22px;border:1px solid #47366f;background:linear-gradient(145deg,#211b44,#101a33);border-radius:16px}
-      .lines .charter-card{background:#292154;border-color:#9678ee}
-      .lines a:hover,.lines a:focus-visible{border-color:#c4b5fd}
-      .lines h3{margin:0;font-size:1.28rem;line-height:1.2;text-wrap:balance}
-      .lines p{margin:0;color:#cbd5e1;line-height:1.55}
-      .lines span,.entry a{color:#c4b5fd;font-weight:600}
-      .lines span{margin-top:auto}
-      .entry{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px}
-      @media(max-width:680px){.lines{grid-template-columns:1fr}}
-    </style>
     <!-- 100% privacy-first analytics -->
     <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
-    <script>
-      // Reveal header logo when hero logo is scrolled out of view
-      window.addEventListener('scroll', () => {
-        const headerLogo = document.querySelector('header .logo');
-        const heroLogo = document.querySelector('.hero-logo');
-        if (headerLogo && heroLogo) {
-          const heroRect = heroLogo.getBoundingClientRect();
-          if (heroRect.bottom < 0) {
-            headerLogo.style.opacity = '1';
-            headerLogo.style.pointerEvents = 'auto';
-          } else {
-            headerLogo.style.opacity = '0';
-            headerLogo.style.pointerEvents = 'none';
-          }
-        }
-      });
-    </script>
+    <link rel="icon" href="/images/brand/rmax-avatar.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/site.css">
+    <script src="/scripts/site.js"></script>
   </head>
-  <body>
-    <div class="wrap">
-      <header>
-        <!-- HEADER -->
-        <a href="/" class="brand">
-          <img src="/images/logo_dark.png" alt="rMax.ai logo" class="logo">
-          <div>
-            <div style="font-weight:800">rMax.ai</div>
-            <div class="muted" style="font-size:0.9rem">Applied AI research</div>
-          </div>
-        </a>
-        <nav aria-label="Main navigation">
-          <a class="navlink" href="/research/charter/" data-simple-event="click_nav" data-simple-nav-item="charter">Charter</a>
-          <a class="navlink" href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
-          <a class="navlink" href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
-          <a class="navlink" href="#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
-          <a class="navlink" href="#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
-          <a class="navlink" href="https://www.linkedin.com/company/rmax-ai/" target="_blank" rel="noopener" aria-label="LinkedIn" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="linkedin.com">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          </a>
-          <a class="navlink" href="https://rmax.substack.com" target="_blank" rel="noopener" aria-label="Substack" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="substack.com">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m40.0248,10.0817v-4.5814c-.3229,0-.7411-.0004-1.6553-.0004l-28.9669.0004c-.9142,0-1.318,0-1.6553,0v4.5814c.2164,0,.7411.0005,1.6553.0005l28.9669-.0005c.9142,0,1.4122,0,1.6553,0Z"/>
-              <path d="m40.0248,18.3503v-4.5814H9.4025c-.9142,0-1.3777,0-1.6553,0v4.5814c.2646,0,.7411,0,1.6553,0h30.6223Z"/>
-              <path d="m40.2557,42.4999v-20.1821c0-.1633-.9724-.1077-1.8866-.1077H9.4022c-.9142,0-1.6553-.0555-1.6553.1077v19.8878c.2814-.1622,15.3415-8.2118,16.1691-8.5978.5156.2972,13.6461,7.3385,16.3406,8.8914l-.0008.0007Z"/>
-            </svg>
-          </a>
-          <a class="navlink" href="https://x.com/rmaxdev" target="_blank" rel="noopener" aria-label="X" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="x.com">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.742 21.75l-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714H2.359l7.29 10.776L2.25 21.75h2.456l6.035-7.118 4.818 7.118h6.191-.008zM7.739 3.818L18.81 20.182h-2.447L5.29 3.818h2.447z"></path></svg>
-          </a>
-          <a class="navlink" href="https://github.com/rmax-ai" target="_blank" rel="noopener" aria-label="GitHub" style="display:flex;align-items:center" data-simple-event="click_outbound" data-simple-outbound-host="github.com">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
+  <body class="home">
+    <header class="site-header">
+      <div class="frame toolbar">
+        <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
+          <a href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
+          <a href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
+          <a href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
+          <a href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
+          <a href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
         </nav>
-      </header>
-
-      <main>
-        <section class="hero">
-          <!-- HERO -->
-          <img src="/images/logo_hero.png" alt="rMax.ai logo" class="hero-logo">
-          <div class="hero-inner">
-            <h1>How can we tell when an AI agent has done its job?</h1>
-            <p class="lead">Independent research on methods for building and checking AI agents across fields.</p>
-          </div>
-        </section>
-
-        <section id="research" aria-labelledby="lines-title">
-          <h2 id="lines-title">Three active research programs</h2>
-          <p class="muted">Focused applied research: verify agent results, engineer reliable coordination, and maintain the evidence behind decisions.</p>
-          <div class="lines">
-            <a href="/research/#verification-and-evaluation-engineering" data-simple-event="click_cta" data-simple-cta-id="verification-and-evaluation-engineering">
-              <h3>Verification &amp; Evaluation Engineering</h3>
-              <p>How can independent checks distinguish agent success from plausible but incorrect evidence?</p>
-              <span>Explore the work →</span>
-            </a>
-            <a href="/research/#agent-systems-and-coordination-engineering" data-simple-event="click_cta" data-simple-cta-id="agent-systems-and-coordination-engineering">
-              <h3>Agent Systems &amp; Coordination Engineering</h3>
-              <p>When do agent teams outperform solo work, and how can their organization adapt safely?</p>
-              <span>Explore the work →</span>
-            </a>
-            <a href="/research/#knowledge-and-evidence-engineering" data-simple-event="click_cta" data-simple-cta-id="knowledge-and-evidence-engineering">
-              <h3>Knowledge &amp; Evidence Engineering</h3>
-              <p>When sources change, which decisions and conclusions should be reconsidered?</p>
-              <span>Explore the work →</span>
-            </a>
-            <a href="/research/charter/" class="charter-card" data-simple-event="click_cta" data-simple-cta-id="research_charter">
-              <h3>Research charter</h3>
-              <p>Three active programs, one line on hold, and a proposed quarterly experimental roadmap.</p>
-              <span>Read the 2027 roadmap →</span>
+        <button class="theme-toggle" type="button" hidden>
+          <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>Dark mode</span>
+          <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="frame intro">
+          <p class="kicker">Independent applied AI research</p>
+          <h1>How do we know<br>an AI agent has<br><em>done its job?</em></h1>
+          <div class="actions">
+            <a class="primary" href="#research" data-simple-event="click_cta" data-simple-cta-id="explore_research">Explore research</a>
+            <a class="secondary" href="/notes/" data-simple-event="click_cta" data-simple-cta-id="read_notes">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>
+              Read notes
             </a>
           </div>
-          <div class="entry">
-            <a href="/research/" data-simple-event="click_cta" data-simple-cta-id="research_view_all">All research →</a>
-            <a href="/research/#on-hold">On-hold research</a>
-            <a id="projects" href="/projects/">Projects</a>
+        </div>
+      </section>
+      <div class="frame">
+        <section id="research" class="band">
+          <div class="section-title">
+            <h2 id="lines-title">Research programs</h2>
+            <a href="/research/charter/" data-simple-event="click_cta" data-simple-cta-id="research_charter">Research charter</a>
+          </div>
+          <div class="programs">
+            <a class="program verify" href="/research/#verification-and-evaluation-engineering" data-simple-event="click_cta" data-simple-cta-id="verification-and-evaluation-engineering">
+              <svg viewBox="0 0 130 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><g transform="translate(66 41) rotate(-23)"><ellipse rx="16" ry="35" transform="rotate(0)" opacity="0.45"></ellipse><ellipse rx="18.35" ry="34.12" transform="rotate(10)" opacity="0.5"></ellipse><ellipse rx="20.7" ry="33.24" transform="rotate(20)" opacity="0.55"></ellipse><ellipse rx="23.05" ry="32.36" transform="rotate(30)" opacity="0.6"></ellipse><ellipse rx="25.4" ry="31.48" transform="rotate(40)" opacity="0.65"></ellipse><ellipse rx="27.75" ry="30.6" transform="rotate(50)" opacity="0.7"></ellipse><ellipse rx="30.1" ry="29.72" transform="rotate(60)" opacity="0.75"></ellipse><ellipse rx="32.45" ry="28.84" transform="rotate(70)" opacity="0.8"></ellipse><ellipse rx="34.8" ry="27.96" transform="rotate(80)" opacity="0.85"></ellipse><ellipse rx="37.15" ry="27.08" transform="rotate(90)" opacity="0.9"></ellipse><ellipse rx="39.5" ry="26.2" transform="rotate(100)" opacity="0.95"></ellipse><circle r="4" fill="currentColor"></circle></g></svg>
+              <h3>Verification &amp; Evaluation</h3>
+              <p>How do we know an agent’s work is correct, complete and reproducible?</p>
+              <span>Explore program</span>
+            </a>
+            <a class="program agents" href="/research/#agent-systems-and-coordination-engineering" data-simple-event="click_cta" data-simple-cta-id="agent-systems-and-coordination-engineering">
+              <svg viewBox="0 0 130 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><g transform="translate(65 41)"><g transform="rotate(0)"><ellipse rx="39" ry="15" opacity=".8"></ellipse><circle cx="39" r="3.3" fill="currentColor"></circle><circle cx="-39" r="2" fill="currentColor"></circle></g><g transform="rotate(60)"><ellipse rx="39" ry="15" opacity=".8"></ellipse><circle cx="39" r="3.3" fill="currentColor"></circle><circle cx="-39" r="2" fill="currentColor"></circle></g><g transform="rotate(120)"><ellipse rx="39" ry="15" opacity=".8"></ellipse><circle cx="39" r="3.3" fill="currentColor"></circle><circle cx="-39" r="2" fill="currentColor"></circle></g><circle r="6" fill="currentColor"></circle><circle r="29" stroke-dasharray="1 4"></circle></g></svg>
+              <h3>Agent Systems &amp; Coordination</h3>
+              <p>How can multiple agents share work without losing context or control?</p>
+              <span>Explore program</span>
+            </a>
+            <a class="program knowledge" href="/research/#knowledge-and-evidence-engineering" data-simple-event="click_cta" data-simple-cta-id="knowledge-and-evidence-engineering">
+              <svg viewBox="0 0 130 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><g><path opacity="0.38" d="M65 4l42 18-42 17-42-17Z"></path><path opacity="0.44" d="M65 7.9l42 18-42 17-42-17Z"></path><path opacity="0.5" d="M65 11.8l42 18-42 17-42-17Z"></path><path opacity="0.56" d="M65 15.7l42 18-42 17-42-17Z"></path><path opacity="0.62" d="M65 19.6l42 18-42 17-42-17Z"></path><path opacity="0.68" d="M65 23.5l42 18-42 17-42-17Z"></path><path opacity="0.74" d="M65 27.4l42 18-42 17-42-17Z"></path><path opacity="0.8" d="M65 31.3l42 18-42 17-42-17Z"></path><path opacity="0.86" d="M65 35.2l42 18-42 17-42-17Z"></path><path opacity="0.92" d="M65 39.1l42 18-42 17-42-17Z"></path><path opacity="0.98" d="M65 43l42 18-42 17-42-17Z"></path></g></svg>
+              <h3>Knowledge &amp; Evidence</h3>
+              <p>When a source changes, which decisions should we reconsider?</p>
+              <span>Explore program</span>
+            </a>
+          </div>
+          <div class="link-row">
+            <a href="/research/" data-simple-event="click_cta" data-simple-cta-id="research_view_all">All research</a>
+            <a href="/research/charter/#roadmap">2027 roadmap</a>
             <a id="studies" href="/research/#studies">Studies</a>
-            <a id="apps" href="/apps/">Apps</a>
+            <a href="/research/#on-hold">On-hold research</a>
           </div>
         </section>
 
-        <section id="notes">
-          <!-- NOTES -->
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
-            <h2 style="margin:0;display:flex;align-items:center;gap:10px">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              Notes
-            </h2>
-            <a href="/notes/" class="muted" style="text-decoration:none" data-simple-event="click_cta" data-simple-cta-id="notes_view_all">View all →</a>
+        <section id="notes" class="band">
+          <div class="section-title">
+            <h2>Latest notes</h2>
+            <a href="/notes/" data-simple-event="click_cta" data-simple-cta-id="notes_view_all">View all notes</a>
           </div>
-          <div class="grid" style="grid-template-columns: 1fr;">
-            <a href="/notes/beyond-the-slop-manifesto/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation</div>
-              <div class="muted" style="margin-top:8px">A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.</div>
-            </a>
-            <a href="/notes/ai-native-software-engineering-2027/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness</div>
-              <div class="muted" style="margin-top:8px">When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027.</div>
-            </a>
-            <a href="/notes/codex-swarm-weekend/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Building a Codex Swarm in a Weekend: What Broke</div>
-              <div class="muted" style="margin-top:8px">Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work.</div>
-            <a href="/notes/what-an-agent-grader-can-prove/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">What an Agent Grader Can Prove</div>
-              <div class="muted" style="margin-top:8px">Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision.</div>
-            </a>
-            <a href="/notes/what-is-a-failed-experiment-worth/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">What Is a Failed Experiment Worth?</div>
-              <div class="muted" style="margin-top:8px">A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next.</div>
-            </a>
-            <a href="/notes/the-patch-you-threw-away/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Patch You Threw Away</div>
-              <div class="muted" style="margin-top:8px">How to tell whether a coding agent failed to generate a working patch, filtered it out, or discarded it for a worse one.</div>
-            </a>
-            <a href="/notes/the-verification-frontier/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Verification Frontier</div>
-              <div class="muted" style="margin-top:8px">What a failed Collatz campaign, a working C compiler and a perovskite solar cell tell us about where AI can accelerate discovery.</div>
-            </a>
-            <a href="/notes/personality-and-ai-adoption-in-specialized-work/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Who Tries AI, Who Comes Back, and When Experts Trust It</div>
-              <div class="muted" style="margin-top:8px">Evidence on openness, curiosity, trust, and professional identity across AI trial, repeat use, and expert decisions, with a field guide and a proposed code-review study.</div>
-            </a>
-            <a href="/notes/rmax-ai-year-one-from-agents-to-verified-work/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">RMax AI, Year One: From Agents to Verified Work</div>
-              <div class="muted" style="margin-top:8px">A first-year field report from a personal agent lab: 1,078 delegated tasks, 77 published notes, and the gap between recorded success and verified work.</div>
-            </a>
-            <a href="/notes/the-assistant-that-killed-its-own-optimizations/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Assistant That Killed Its Own Optimizations</div>
-              <div class="muted" style="margin-top:8px">One measured selection run on 177 frames: a cheap screen that kept 52% of the top 50, a ranking layer that could honestly only return one plateau, and the harness that let an assistant prove its own optimizations wrong.</div>
-            </a>
-            <a href="/notes/specialized-inference-is-not-a-smaller-llm/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Specialized Inference Is Not a Smaller LLM</div>
-              <div class="muted" style="margin-top:8px">Specialized inference models are differently shaped from generative models, so benchmarks must measure output contracts, denominators, and provenance.</div>
-            </a>
-            <a href="/notes/jev-vs-clef-launch-week-stress-test/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Jev vs Clef: What a Launch-Week Stress Test Found</div>
-              <div class="muted" style="margin-top:8px">A 32-case launch-week stress test of Cloudflare’s Clef models against TypeSafe’s Jev measures accuracy, latency, state-format sensitivity, and wire compatibility — and shows when a decision-model swap is safe.</div>
-            </a>
-            <a href="/notes/read-the-whole-paper-ai-research-pipelines/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Read the Whole Paper: Lessons from Benchmarking AI Research Pipelines</div>
-              <div class="muted" style="margin-top:8px">A benchmark-driven field report on evidence loss in selective reading and model handoffs, and a measured full-text verification path.</div>
-            </a>
-            <a href="/notes/system-one-decision-models-agent-infrastructure/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">System One Decision Models as Agent Infrastructure</div>
-              <div class="muted" style="margin-top:8px">A systems argument for a semantic decision layer between deterministic policy and generative reasoning, with probability calibration, authority boundaries, and workflow composition treated as empirical requirements.</div>
-            </a>
-            <a href="/notes/from-feature-ownership-to-system-ownership/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">From Feature Ownership to System Ownership</div>
-              <div class="muted" style="margin-top:8px">A practitioner analysis of what engineers own when coding agents make implementation capacity programmable, with evidence on verification, coordination, and the limits of organizational conclusions.</div>
-            </a>
-            <a href="/notes/from-human-orchestrated-agent-to-autonomous-control-plane/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">From Human-Orchestrated Agent to Autonomous Control Plane: Lessons from rmax.ai</div>
-              <div class="muted" style="margin-top:8px">An engineering field report on the first week of autonomy and control-plane hardening in a personal agent system that had already operated for roughly four months, where durable state, explicit ownership, and verified transitions proved more important than making agents act.</div>
-            </a>
-            <a href="/notes/jev-vs-generative-models-for-typed-software-decisions/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Jev vs. Generative Models for Typed Software Decisions</div>
-              <div class="muted" style="margin-top:8px">A five-ticket comparison of Jev, DeepSeek Flash, and GPT-5.6 Luna shows distinct latency, cost, and typed-decision trade-offs without establishing a quality ranking.</div>
-            </a>
-            <a href="/notes/bm25-machine-queries-and-agent-workspaces/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">BM25 Did Not Come Back. The Query Changed.</div>
-              <div class="muted" style="margin-top:8px">Why machine-generated queries and navigable workspaces may change the balance between lexical and dense retrieval — and the experiment being built to test it.</div>
-            </a>
-            <a href="/notes/skill-lifecycle-platform-primitive/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Skill Lifecycle Is the Missing Enterprise AI Platform Primitive</div>
-              <div class="muted" style="margin-top:8px">Agent skills are becoming the standard packaging for procedural knowledge in AI systems. The harder problem is lifecycle: provenance, evaluation, promotion gates, versioning, observability, and retirement — the missing enterprise platform primitive.</div>
-            </a>
-            <a href="/notes/recursive-self-improvement-engineering-problem/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Recursive Self-Improvement Is Becoming an Engineering Problem</div>
-              <div class="muted" style="margin-top:8px">From Turing's child machine to automated AI research: a grounded timeline of recursive self-improvement, where the field stands in 2026, and what builders should prepare for next.</div>
-            </a>
-            <a href="/notes/when-ai-use-becomes-infrastructure/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">When AI Use Becomes Infrastructure: 128 Days Inside a Personal Agent System</div>
-              <div class="muted" style="margin-top:8px">A 128-day operational trace of one personal agent system: what 6.6 billion tokens, 70,941 tool calls, 2,645 autonomous runs, and 244 skills reveal about the transition from using AI assistants to operating personal AI infrastructure.</div>
-            </a>
-            <a href="/notes/fde-intake-like-a-technical-leader/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">How to Run an FDE Intake Like a Technical Leader</div>
-              <div class="muted" style="margin-top:8px">A stage-by-stage operating model for FDE intake — turning ambiguous business requests into decisions the organization can defend, grounded in decision research.</div>
-            </a>
-            <a href="/notes/everyone-build-ai-expert-role/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">When Everyone Can Build: How AI Changes the Role of the Expert</div>
-              <div class="muted" style="margin-top:8px">How falling AI implementation costs shift expert leverage toward experimentation, platforms, evaluation, and safe operational boundaries.</div>
-            </a>
-            <a href="/notes/watch-later-as-a-knowledge-pipeline/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">From Watch Later to a Knowledge Pipeline</div>
-              <div class="muted" style="margin-top:8px">How a git-backed YouTube watch-later pipeline turns videos into structured, searchable knowledge artifacts with provenance, failure visibility, and a static explorer.</div>
-            </a>
-            <a href="/notes/the-change-is-the-unit-of-assurance/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Change Is the Unit of Assurance</div>
-              <div class="muted" style="margin-top:8px">AI-generated software needs a persistent evidence model that survives the pull request: the change itself as the unit of assurance, with claims, evidence, risk, and runtime observations linked across its lifecycle.</div>
-            </a>
-            <a href="/notes/the-harness-is-becoming-the-runtime/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Harness Is Becoming the Runtime</div>
-              <div class="muted" style="margin-top:8px">DeepSeek Harness points to a new abstraction boundary: the harness as a programmable runtime, where models, tools, loops, and policies become swappable plugins and agent engineering converges with systems engineering.</div>
-            </a>
-            <a href="/notes/beyond-evals-assurance-model/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Beyond Evals: A Practical Assurance Model for Agentic Systems</div>
-              <div class="muted" style="margin-top:8px">Agent evals answer how a system behaves across tested situations. Production agent systems force harder questions — about evidence, controls, verification, validation, and recovery.</div>
-            </a>
-            <a href="/notes/stop-evaluating-ai-one-response-at-a-time/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Stop Evaluating AI One Response at a Time</div>
-              <div class="muted" style="margin-top:8px">Why workflow-level convergence, not response-level accuracy, is the right abstraction for evaluating expert–AI collaboration.</div>
-            </a>
-            <a href="/notes/verification-first-software-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Verification-First Software Engineering: Durable Specifications and Regenerable Code</div>
-              <div class="muted" style="margin-top:8px">How explicit specifications, independent verification, and risk-based evidence make software implementations more regenerable in the age of coding agents.</div>
-            </a>
-            <a href="/notes/new-scarcity-software-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The New Scarcity of Software Engineering in the AI Era</div>
-              <div class="muted" style="margin-top:8px">AI makes code generation cheaper, shifting software engineering's scarce work to judgment, system comprehension, verification, and the controls that make agent-driven changes trustworthy.</div>
-            </a>
-            <a href="/notes/harness-gap/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Harness Gap: Measuring Model–Harness Fit in Coding Agents</div>
-              <div class="muted" style="margin-top:8px">A technical note on why coding-agent evaluations should measure model–harness fit, not model capability in isolation.</div>
-            </a>
-            <a href="/notes/organizational-stages-of-ai-adoption/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Organizational Stages of AI Adoption</div>
-              <div class="muted" style="margin-top:8px">AI-native engineering is primarily an organizational transition, not a model transition. Examines Anthropic's five-stage framework through the lens of organizational delegation, from gated access to AI-native execution.</div>
-            </a>
-            <a href="/notes/prompts-as-contracts-gpt-5-6-agent-design/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Prompts Are Contracts, Not Programs: What GPT-5.6 Changes About Agent Design</div>
-              <div class="muted" style="margin-top:8px">GPT-5.6's prompting guidance reflects a deeper architectural shift: prompts are becoming contracts that govern adaptive runtimes, not programs that prescribe every step — with implications for authorization, tool design, and evaluation.</div>
-            </a>
-            <a href="/notes/evidence-carrying-changes/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Evidence-Carrying Changes: From AI Code Production to Verifiable Software Delivery</div>
-              <div class="muted" style="margin-top:8px">AI coding systems produce implementations faster than delivery processes can evaluate them. This article proposes evidence-carrying changes: structured claims about intended behavior, independently generated verification evidence, provenance, residual uncertainty, and risk-calibrated policy decisions.</div>
-            </a>
-            <a href="/notes/deterministic-runtimes/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Deterministic Runtimes for Long-Horizon AI Agents</div>
-              <div class="muted" style="margin-top:8px">Why long-horizon AI agent reliability requires compiling stochastic model proposals into deterministic, durable, verifiable execution — not a longer tool loop.</div>
-            </a>
-            <a href="/notes/first-class-agent-identities/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Building First-Class Identities for Enterprise AI Agents</div>
-              <div class="muted" style="margin-top:8px">Why enterprise AI agents need first-class identities, combining runtime attestation, delegated authority, ABAC policy, MCP enforcement, and audits.</div>
-            </a>
-            <a href="/notes/workflow-agent-deployment/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Workflow-Centered Agent Deployment: What Uber's Agentic Pods Reveal About Enterprise AI Adoption</div>
-              <div class="muted" style="margin-top:8px">An analysis of Uber's Agentic Pods and what workflow-centered agent deployment, MCP, governance, and forward-deployed engineering reveal about enterprise AI adoption.</div>
-            </a>
-            <a href="/notes/fde-principles-production-ai/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Forward Deployed Engineering Principles for Production AI Systems</div>
-              <div class="muted" style="margin-top:8px">Twelve field-tested principles for forward deployed engineers building production AI systems — from owning outcomes over artifacts to converting field work into platform leverage.</div>
-            </a>
-            <a href="/notes/personas-skills-agents-harnesses/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Personas, Skills, Agents, and Harnesses in AI System Design</div>
-              <div class="muted" style="margin-top:8px">A technical note arguing that persona prompting belongs in the UX layer, while reliable AI systems need explicit lenses, skills, agents, and harnesses.</div>
-            </a>
-            <a href="/notes/recursive-execution-missing-layer/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Recursive Execution Is the Missing Layer for Long-Running Agents</div>
-              <div class="muted" style="margin-top:8px">A technical essay arguing that long-running agents need recursive execution over externalized state, durable workflows, policy gates, and traceable verification instead of ever-larger chat context.</div>
-            </a>
-            <a href="/notes/automatic-harness-synthesis/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Automatic Harness Synthesis for Enterprise Agents</div>
-              <div class="muted" style="margin-top:8px">An essay on automatic harness synthesis for enterprise agents, explaining how LLM-generated control layers can improve reliability in structured workflows without becoming the source of business authority.</div>
-            </a>
-            <a href="/notes/ai-fde-organizational-learning-systems/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Why AI FDE Teams Must Become Organizational Learning Systems</div>
-              <div class="muted" style="margin-top:8px">Why AI Forward Deployed Engineering teams should operate as organizational learning systems that turn field deployments into reusable platform capabilities, patterns, and operational leverage.</div>
-            </a>
-            <a href="/notes/ai-native-workflow-redesign/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">From Task Automation to AI-Native Workflows: A Practical Redesign Framework</div>
-              <div class="muted" style="margin-top:8px">A practical framework for redesigning enterprise workflows when AI can handle information processing, judgment, and software execution.</div>
-            </a>
-            <a href="/notes/enterprise-ai-workflow-redesign/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Enterprise AI Adoption Is a Workflow Redesign Problem</div>
-              <div class="muted" style="margin-top:8px">Why durable enterprise AI value comes from redesigning workflows, validation, authority, and ownership, not merely deploying copilots and agents.</div>
-            </a>
-            <a href="/notes/build-systems-not-prompts/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Build Systems, Not Prompts: Software Engineering for Agentic AI</div>
-              <div class="muted" style="margin-top:8px">A practical essay on why reliable agentic AI depends more on workflow design, state, verification, and approval boundaries than on increasingly elaborate prompts.</div>
-            </a>
-            <a href="/notes/deep-research-evidence-workflow/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Deep Research Is an Evidence Workflow, Not a Long-Running Agent</div>
-              <div class="muted" style="margin-top:8px">Part 3 of the series: why serious deep research systems need durable questions, evidence, claims, contradictions, and checkpoints instead of a single opaque browsing trajectory.</div>
-            </a>
-            <a href="/notes/loop-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Loop Engineering: The Control System Around the Agent</div>
-              <div class="muted" style="margin-top:8px">Part 2 of the series: how deterministic control around models, tools, state, verification, and stopping rules turns agent demos into bounded, governable systems.</div>
-            </a>
-            <a href="/notes/cloudflare-temporary-accounts-ai-agents/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Temporary Accounts for AI Agents: How Cloudflare Removes Friction Without Removing Control</div>
-              <div class="muted" style="margin-top:8px">A technical note on Cloudflare temporary accounts for AI agents, and why bounded, expiring capability is a practical onboarding pattern for agent-native platforms.</div>
-            </a>
-            <a href="/notes/why-agentic-systems-fail-demo-to-production/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Why Agentic Systems Fail Between the Demo and Production</div>
-              <div class="muted" style="margin-top:8px">Demos prove a model can complete a task under ideal conditions. Production demands the system survive variable inputs, dependency failures, ambiguous state, and consequential actions.</div>
-            </a>
-            <a href="/notes/ai-fde-operating-model/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">AI FDE Operating Model: Exploration, Pilot, and Production</div>
-              <div class="muted" style="margin-top:8px">A technical note on how AI forward deployed engineering teams should move workflows from exploration to pilot to production using evidence-gated controls, risk-based governance, and explicit ownership.</div>
-            </a>
-            <a href="/notes/agents-repeating-service-complexity-crisis/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Agents Are Repeating the Service Complexity Crisis</div>
-              <div class="muted" style="margin-top:8px">A technical note on why enterprise agent platforms are replaying the earlier service complexity crisis through fragmented tool surfaces, and why durable systems need both semantic capability design and a governed execution control plane.</div>
-            </a>
-            <a href="/notes/knowledge-as-source-code/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Beyond RAG Memory: Treat Knowledge as Source Code and Retrieval as Compilation</div>
-              <div class="muted" style="margin-top:8px">Why durable AI-agent knowledge should remain human-readable, version-controlled and reproducible—while vector indexes, search engines and graphs become disposable compiled artifacts.</div>
-            </a>
-            <a href="/notes/mcp-design-best-practices-for-agents/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">MCP Design Best Practices for Agents: From API Wrappers to Agent-Native Interfaces</div>
-              <div class="muted" style="margin-top:8px">A technical note on designing MCP servers as agent-native interfaces with workflow semantics, recoverable errors, observability, and governed execution boundaries.</div>
-            </a>
-            <a href="/notes/fde-playbook-governed-agentic-adoption/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">FDE Playbook for Governed Agentic Adoption</div>
-              <div class="muted" style="margin-top:8px">A technical note on how forward deployed engineering teams should design, govern, evaluate, and scale agentic workflows without turning into an internal AI service desk.</div>
-            </a>
-            <a href="/notes/microsoft-iq-enterprise-agent-context-layer/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Microsoft IQ and the Rise of the Enterprise Agent Context Layer</div>
-              <div class="muted" style="margin-top:8px">An analysis of Microsoft IQ as a governed context fabric for enterprise agents, and what it implies for identity, semantic modeling, retrieval planning, policy enforcement, and tenant-bound memory.</div>
-            </a>
-            <a href="/notes/forward-deployed-engineer-enterprise-ai/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Forward Deployed Engineer in Enterprise AI: From Integration Specialist to Agentic Control-Plane Builder</div>
-              <div class="muted" style="margin-top:8px">A technical note on why forward deployed engineers in enterprise AI create durable value by turning local deployment friction into reusable control-plane infrastructure for governed agent execution.</div>
-            </a>
-            <a href="/notes/enterprise-ai-agents-knowledge-layer-beyond-rag/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">What Glean’s Knowledge Graph Approach Reveals About Enterprise AI Search</div>
-              <div class="muted" style="margin-top:8px">An analysis of Glean’s knowledge graph approach to enterprise AI search, and what it reveals about retrieval, permissions, relationships, approvals, and operational state beyond vector RAG.</div>
-            </a>
-            <a href="/notes/stateful-enterprise-cognition/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Stateful Enterprise Cognition: Why Enterprise AI Requires a Governed Knowledge Layer</div>
-              <div class="muted" style="margin-top:8px">A technical note arguing that enterprise agents need a governed knowledge layer to externalize identity, provenance, relationships, and temporal state before autonomy can be trusted.</div>
-            </a>
-            <a href="/notes/enterprise-ai-needs-harness-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Enterprise AI Needs Harness Engineering, Not Better Chatbots</div>
-              <div class="muted" style="margin-top:8px">A technical note arguing that enterprise AI advantage will come less from better chatbots and more from harness engineering: governed execution, shared state, verification, approvals, and auditable traces.</div>
-            </a>
-            <a href="/notes/docs-vs-skills-agent-context-delivery/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Agent-Optimized Docs vs Skills: What Actually Improves Coding Agent Performance</div>
-              <div class="muted" style="margin-top:8px">An evidence-backed note on when passive agent-optimized docs outperform skills, why activation reliability matters, and how to structure context delivery for coding agents.</div>
-            </a>
-            <a href="/notes/mlops-agent-harness-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">From MLOps to Agent Harness Engineering: Why the Model Is the Small Box and the System Is the Product</div>
-              <div class="muted" style="margin-top:8px">An essay arguing that reliable agent systems depend less on the model alone and more on the surrounding harness: context assembly, tool interfaces, verification, observability, and execution control.</div>
-            </a>
-            <a href="/notes/from-task-automation-to-goal-driven-systems/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Designing Harnesses for Goal-Driven Autonomous Agents</div>
-              <div class="muted" style="margin-top:8px">A technical note arguing that goal-driven autonomous agents depend less on prompts alone and more on harnesses that expose state, constrain actions, validate changes, and verify outcomes.</div>
-            </a>
-            <a href="/notes/building-an-autonomous-development-loop/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Building an Autonomous Development Loop on GitHub</div>
-              <div class="muted" style="margin-top:8px">A technical note on running software development as a controlled GitHub production loop using issues, draft pull requests, labels, CI checks, and isolated worktrees.</div>
-            </a>
-            <a href="/notes/ai-native-sdlc-proposal/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">AI-Native SDLC: A Verification-First Lifecycle for Agent-Generated Code</div>
-              <div class="muted" style="margin-top:8px">A blueprint for an AI-native SDLC built on intent-first specs, multi-agent competitive generation, deterministic guardrails, adversarial verification, and continuous validation.</div>
-            </a>
-            <a href="/notes/agent-oriented-clis-teach-themselves/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Designing Agent-Oriented CLIs That Teach Themselves</div>
-              <div class="muted" style="margin-top:8px">A guide to agent-oriented CLIs: versioned command contracts, safe validate/plan/apply, deterministic JSON outputs, stable error codes, and replayable provenance.</div>
-            </a>
-            <a href="/notes/harness-new-model-agent-systems-2026/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Harness Engineering Is the Primary Lever for Agent Reliability in 2025–2026</div>
-              <div class="muted" style="margin-top:8px">Why agent reliability in 2025–2026 is often driven more by harness engineering—tool gating, verification, retries, termination rules, and tracing—than by marginal base model upgrades.</div>
-            </a>
-            <a href="/notes/rx-lean-agent-kernels-beat-general-coding-frameworks/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">rx: Why Lean Agent Kernels Beat General Coding Frameworks</div>
-              <div class="muted" style="margin-top:8px">Why agent infrastructure benefits from a lean microkernel: an explicit control loop, narrow tool contracts, append-only event state, and replaceable transport for predictable cost and behavior.</div>
-            </a>
-            <a href="/notes/tests-not-silver-bullet-resilience-first-observability/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Tests Aren’t the Primary Safety System in High-Velocity, AI-Assisted Codebases</div>
-              <div class="muted" style="margin-top:8px">In AI-assisted, high-velocity codebases, tests stay necessary but cannot be the primary safety system; survivability comes from observability, constraints, and recovery.</div>
-            </a>
-            <a href="/notes/agency-vs-privilege-high-agency-agents-infrastructure/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Decoupling Agency and Privilege for High-Agency AI Agents on Real Infrastructure</div>
-              <div class="muted" style="margin-top:8px">An operator-focused case for separating an agent’s autonomy from its permissions and secrets to limit blast radius under prompt injection and model variability.</div>
-            </a>
-            <a href="/notes/trust-patience-craft-working-modern-agentic-ai/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Trust, Patience, and the Craft of Working With Modern Agentic AI</div>
-              <div class="muted" style="margin-top:8px">An operator-focused guide to earning trust in agentic AI through constraints, instrumentation, and iterative verification loops.</div>
-            </a>
-            <a href="/notes/human-loop-orientation/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Human Loop: Orientation in the Age of Autonomous Agents</div>
-              <div class="muted" style="margin-top:8px">Software engineering is shifting from 'Human-in-the-loop' execution to 'Human-on-the-loop' orientation, where humans manage system dynamics and context in a Joint Cognitive System with autonomous agents.</div>
-            </a>
-            <a href="/notes/personal-software-factory/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Personal Software Factories: Individual-Scale Production Lines for Software</div>
-              <div class="muted" style="margin-top:8px">An operator model for turning intent into deployed software via repeatable pipelines and agentized execution.</div>
-            </a>
-            <a href="/notes/from-prompting-to-cultivation/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Designing Agent Workflows as Environments, Not Prompts</div>
-              <div class="muted" style="margin-top:8px">Prompting treats agents as step-by-step trainees; cultivation treats them as actors embedded in environments where tools, constraints, and feedback loops drive reliability.</div>
-            </a>
-            <a href="/notes/personal-operating-systems-micro-apps/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Personal Operating Systems and Micro-Apps</div>
-              <div class="muted" style="margin-top:8px">Multi-agent coding assistants have reduced software creation costs enough that individuals can now build personal operating systems—control layers that encode decision rules and execution mechanisms into custom micro-apps, shifting knowledge work from passive memory toward active execution.</div>
-            </a>
-            <a href="/notes/open-source-after-coding-agents/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Open Source After Coding Agents: From Labor to Judgment</div>
-              <div class="muted" style="margin-top:8px">Why open source must shift from maximizing contribution volume to enforcing strict curation as coding agents drive the cost of code to zero.</div>
-            </a>
-            <a href="/notes/evolution-of-ai-coding-agents-autocomplete-to-autonomous-sdlc/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Evolution of AI Coding Agents: From Autocomplete to Autonomous SDLC</div>
-              <div class="muted" style="margin-top:8px">A milestone timeline (2013–2026) showing how AI coding tools evolved from autocomplete into terminal-native agents with tool use, planning, and verification loops.</div>
-            </a>
-            <a href="/notes/code-is-the-new-assembly/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Code as a Compilation Target: The New Assembly</div>
-              <div class="muted" style="margin-top:8px">An exploration of how AI agents shift source code from a human artifact to a compilation target, requiring a move from syntax-based review to intent-based validation.</div>
-            </a>
-            <a href="/notes/the-software-replacement-age/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">The Software Replacement Age: Architecting for a Low-Cost Generation World</div>
-              <div class="muted" style="margin-top:8px">In an era where regeneration is cheaper than comprehension, replaceability becomes the primary architectural virtue.</div>
-            </a>
-            <a href="/notes/github-copilot-model-selection-guidelines/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">GitHub Copilot Model Selection Guidelines</div>
-              <div class="muted" style="margin-top:8px">A systems design approach to selecting the optimal LLM tier within GitHub Copilot to maximize research throughput and minimize cognitive waste.</div>
-            </a>
-            <a href="/notes/ai-native-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">AI-Native Engineering: From Autocomplete to Agent Orchestration</div>
-              <div class="muted" style="margin-top:8px">Exploring the shift from AI-augmented to AI-native engineering, the context stack, and the systemic verification crisis.</div>
-            </a>
-            <a href="/notes/authority-first-agent-architecture/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Authority-First Agent Architecture</div>
-              <div class="muted" style="margin-top:8px">Decoupling permission logic from reasoning loops to build safer, more predictable agentic systems.</div>
-            </a>
-            <a href="/notes/failure-oriented-orchestration/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Failure-Oriented Agent Orchestration</div>
-              <div class="muted" style="margin-top:8px">A governance-first approach to agent orchestration prioritizing predictability, containment, and recoverability over raw productivity.</div>
-            </a>
-            <a href="/notes/earned-agent-autonomy/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Earned Agent Autonomy: A Governance Model for AI Systems</div>
-              <div class="muted" style="margin-top:8px">A risk-mitigated governance framework for integrating AI agents into production software engineering workflows through a staged autonomy ladder.</div>
-            </a>
-            <a href="/notes/agent-execution-contracts/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Agent Execution Contracts: Unifying Specification, Testing, and Labor</div>
-              <div class="muted" style="margin-top:8px">How specifications, tests, and agents collapse into a single machine-readable contract that governs autonomous labor.</div>
-            </a>
-            <a href="/notes/agent-first-software-engineering/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Agent-First Software Engineering</div>
-              <div class="muted" style="margin-top:8px">A practical description of an agent-first workflow where engineering shifts from typing code to designing boundaries.</div>
-            </a>
-            <a href="/notes/typing-code-is-solved/" class="card" style="text-decoration:none;color:inherit;display:block">
-              <div style="font-weight:700">Typing Code Is Solved</div>
-              <div class="muted" style="margin-top:8px">Why the bottleneck in software engineering is no longer typing code, but context and judgment.</div>
+          <div class="note-list">
+            <a href="/notes/beyond-the-slop-manifesto/" class="note-item">
+              <div class="note-title">Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation</div>
+              <div class="note-meta">December 19, 2026 • 8–9 min read</div>
+              <div class="note-desc">A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.</div>
+            </a>
+            <a href="/notes/ai-native-software-engineering-2027/" class="note-item">
+              <div class="note-title">The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness</div>
+              <div class="note-meta">December 16, 2026 • 20–24 min read</div>
+              <div class="note-desc">When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027.</div>
+            </a>
+            <a href="/notes/codex-swarm-weekend/" class="note-item">
+              <div class="note-title">Building a Codex Swarm in a Weekend: What Broke</div>
+              <div class="note-meta">December 14, 2026 • 5–7 min read</div>
+              <div class="note-desc">Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work.</div>
+            </a>
+            <a href="/notes/what-an-agent-grader-can-prove/" class="note-item">
+              <div class="note-title">What an Agent Grader Can Prove</div>
+              <div class="note-meta">December 13, 2026 • 10–12 min read</div>
+              <div class="note-desc">Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision.</div>
+            </a>
+            <a href="/notes/what-is-a-failed-experiment-worth/" class="note-item">
+              <div class="note-title">What Is a Failed Experiment Worth?</div>
+              <div class="note-meta">December 12, 2026 • 7–9 min read</div>
+              <div class="note-desc">A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next.</div>
             </a>
           </div>
         </section>
 
-        <section id="about">
-          <!-- ABOUT -->
-          <h2 style="margin:0 0 12px;display:flex;align-items:center;gap:10px">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            About
-          </h2>
-          <p class="muted">I’m Max, a software engineer focused on data-intensive systems, cloud platforms, and agent-assisted development. I work on problems where scale, constraints, and decision-making matter more than code volume. Increasingly, my focus is on how humans and AI agents collaborate: humans define intent and boundaries; agents execute within them. This site is where I publish technical notes, essays, and experiments on software engineering, systems thinking, and applied AI—written to clarify thinking, not to chase trends.</p>
-        </section>
-
-        <section id="contact">
-          <!-- CONTACT -->
-          <h2 style="margin:0 0 12px;display:flex;align-items:center;gap:10px">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            Contact
-          </h2>
-          <p class="muted">Interested in collaborating? Email at <a href="mailto:hello@rmax.ai" style="color:inherit;text-decoration:underline" data-simple-event="click_contact_email" data-simple-contact-email-address="hello@rmax.ai">hello@rmax.ai</a>.</p>
-        </section>
-
-      </main>
+        <div class="bio">
+          <section id="about">
+            <h2>About</h2>
+            <p>I’m Max, a software engineer working on data-intensive systems, cloud platforms and AI agents. I run RMax.ai as an independent research lab.</p>
+            <p>I study how people set goals for agents, how agents share work and how we can check the results. I publish experiments, tools and technical notes here.</p>
+            <div class="link-row">
+              <a href="/start-here/">Start here</a>
+              <a id="projects" href="/projects/">Projects</a>
+              <a id="apps" href="/apps/">Apps</a>
+            </div>
+          </section>
+          <section id="contact">
+            <h2>Contact</h2>
+            <p>Have a question or an experiment in mind? Write to <a href="mailto:hello@rmax.ai" data-simple-event="click_contact_email" data-simple-contact-email-address="hello@rmax.ai">hello@rmax.ai</a>.</p>
+            <div class="link-row">
+              <a href="https://github.com/rmax-ai" data-simple-event="click_outbound" data-simple-outbound-host="github.com">GitHub</a>
+              <a href="https://www.linkedin.com/company/rmax-ai/" data-simple-event="click_outbound" data-simple-outbound-host="linkedin.com">LinkedIn</a>
+              <a href="https://rmax.substack.com" data-simple-event="click_outbound" data-simple-outbound-host="substack.com">Substack</a>
+              <a href="https://x.com/rmaxdev" data-simple-event="click_outbound" data-simple-outbound-host="x.com">X</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
 
     <footer class="rmax-footer">
       <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
-      <div class="footer-copy">&copy; <span id="year"></span> rmax.ai | <a href="/token/" style="color:inherit;text-decoration:none; opacity:0.7;">token</a></div>
+      <div class="footer-copy">&copy; <span id="year"></span> rmax.ai | <a href="/token/">token</a></div>
       <a class="analytics-badge" href="https://www.simpleanalytics.com?utm_source=rmax.ai&amp;utm_content=badge" referrerpolicy="origin" target="_blank" rel="noopener"><img src="/images/simple-analytics-badge.svg" alt="Analytics by Simple Analytics" width="168" height="40"></a>
     </footer>
-  </div>
 
     <script src="/scripts/analytics-tracking.js"></script>
 
@@ -565,5 +156,6 @@
       ];
     </script>
     <script src="/scripts/footer.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
   </body>
 </html>

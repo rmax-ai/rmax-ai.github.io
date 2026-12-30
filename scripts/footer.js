@@ -53,6 +53,8 @@
       if (nameEl) nameEl.textContent = sel.agent || 'Agent';
     }
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     // Small visual reveal
     thoughtEl.style.opacity = '0';
     thoughtEl.style.transition = 'opacity 320ms ease-in-out';
