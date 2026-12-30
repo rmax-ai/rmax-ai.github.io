@@ -208,8 +208,20 @@ def check_file(path: Path) -> tuple[list[str], list[str], dict]:
             keys = set(re.findall(r"(?m)^([a-z_]+):", fm.group(1)))
             schema_file = Path("notes/schema.yaml")
             if schema_file.exists():
-                schema = set(re.findall(r"(?m)^([a-z_]+):", schema_file.read_text()))
-                missing = schema - keys
+                schema_text = schema_file.read_text()
+                schema = set(re.findall(r"(?m)^([a-z_]+):", schema_text))
+                # Fields marked `optional: true` are allowed but not required, so a
+                # schema extension stays backward-compatible with the existing corpus.
+                # Match only the top-level block of each field: the block stops at the
+                # next non-indented line, so one field's `optional` marker can never be
+                # attributed to a sibling key above it.
+                optional = set()
+                for name, block in re.findall(
+                    r"(?ms)^([a-z_]+):\n((?:[ \t]+[^\n]*\n|[ \t]*\n)*)", schema_text
+                ):
+                    if re.search(r"(?m)^[ \t]+optional:\s*true\b", block):
+                        optional.add(name)
+                missing = schema - keys - optional
                 if missing:
                     warns.append(f"FM missing schema fields: {', '.join(sorted(missing))}")
                 extra = keys - schema

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rmax.ai/</loc>
-    <lastmod>2026-12-14T16:41:31Z</lastmod>
+    <lastmod>2026-12-27T00:00:00Z</lastmod>
   </url>
   <url>
     <loc>https://rmax.ai/apps/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://rmax.ai/notes/</loc>
-    <lastmod>2026-12-14T16:41:31Z</lastmod>
+    <lastmod>2026-12-27T00:00:00Z</lastmod>
   </url>
   <url>
     <loc>https://rmax.ai/notes/agency-vs-privilege-high-agency-agents-infrastructure/</loc>
@@ -375,6 +375,14 @@
   <url>
     <loc>https://rmax.ai/notes/when-ai-use-becomes-infrastructure/</loc>
     <lastmod>2026-09-15T17:13:02Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rmax.ai/notes/when-an-agent-should-disagree/</loc>
+    <lastmod>2026-12-30T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rmax.ai/notes/who-put-the-manager-in-the-agent-swarm/</loc>
+    <lastmod>2026-12-30T00:00:00Z</lastmod>
   </url>
   <url>
     <loc>https://rmax.ai/notes/why-agentic-systems-fail-demo-to-production/</loc>
