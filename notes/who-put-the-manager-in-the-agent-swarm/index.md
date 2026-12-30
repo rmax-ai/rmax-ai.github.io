@@ -127,7 +127,7 @@ On separate development bugs, let workers propose routing rules. Charge search a
 
 **Conclusion**
 
-A useful reviewer can earn a place without revealing where the hierarchy came from. When expertise moves, the decision should follow the evidence. [Agent Leadership 2/2](/notes/when-an-agent-should-disagree/) asks what happens when the worker who spots a conflict contradicts the coordinator.
+A useful reviewer can earn a place without revealing where the hierarchy came from. When expertise moves, the decision should follow the evidence. Agent Leadership 2/2 asks what happens when the worker who spots a conflict contradicts the coordinator.
 
 ## References
 
