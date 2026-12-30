@@ -225,6 +225,10 @@
       .panels strong { color: #80e6dc; font-size: 1.2rem; }
       .panels p { margin: 8px 0; }
       th, td { vertical-align: top; }
+      @media (width > 700px) {
+        th, td { overflow-wrap: normal; }
+        th:first-child { min-width: min-content; }
+      }
       @media (max-width: 700px) {
         .wrap { padding: 18px; margin: 18px auto; }
         header { flex-direction: column; align-items: flex-start; margin-bottom: 36px; }
@@ -292,7 +296,7 @@
 <p>A test of the second explanation comes from Emilio Barkett’s <a href="https://arxiv.org/html/2601.17577#S4.T3">sentiment classification thesis</a>. Two instances of GPT-4.1-nano could revise their ratings after seeing each other’s answers. Table 3 reports 498 trials in the same-model senior/junior condition. The junior moved toward the other rating in 59.2% and the senior in 24.1%, a gap of 35.1 percentage points within that condition.</p>
 <p>With equal status, the gap was 1.6 points across 497 trials. Section 3.2.7 says 50 trials per condition, which conflicts with the results table. I use the table’s denominators and leave that discrepancy open. Sentiment classification cannot establish transfer to code review. A title effect may exist there too.</p>
 <h2 id="a-manager-can-cost-more-or-catch-a-mistake">A manager can cost more or catch a mistake</h2>
-<p>A runtime permission changes what a reviewer can do after disagreeing. In <a href="https://arxiv.org/abs/2609.14767">a study of laptop reports</a>, researchers compared 43 products across 86 runs. One team could send drafts back through a manager. The flat team scored higher on utility and writing clarity. The hierarchy used 51.5% more tokens. The association between more revisions and lower clarity leaves open which drafts needed revision most.</p>
+<p>A runtime permission changes what a reviewer can do after disagreeing. In <a href="https://arxiv.org/html/2609.14767v2#S4.SS4">a study of laptop reports (v2, §4.4)</a>, researchers compared 43 products across 86 runs. One team could send drafts back through a manager. The flat team scored higher on utility and writing clarity. The hierarchy used 51.5% more tokens per report (74,781 against 49,370). The association between more revisions and lower clarity leaves open which drafts needed revision most.</p>
 <p><a href="https://arxiv.org/abs/2604.01020">OrgAgent</a> gives a reason to keep a hierarchy. On SQuAD 2.0 with GPT-OSS-120B, the layered team outperformed the flat team and used 74.52% fewer tokens. Planning, task assignment and a final compliance check arrived together. Removing each in turn would help identify which part of the bundle paid for itself.</p>
 <p>The task matters too. Across <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">180 configurations</a>, Google Research found benefits on work that could run in parallel and losses on sequential tasks. A <a href="https://arxiv.org/html/2603.28990v1">study of self-organization</a> counted 5,006 distinct roles from 8 agents. Counting names leaves a practical question unanswered. Would the team still route the decision to the same person if someone else had the proof?</p>
 <h2 id="swapping-the-test-reveals-whether-the-badge-matters">Swapping the test reveals whether the badge matters</h2>
@@ -305,13 +309,15 @@
 <figcaption>Figure 2 — A keeps the senior badge. The neutral control repeats both panels with IDs A and B alone. Neither reviewer can veto or return work.</figcaption>
 <details><summary>Read the pair as text</summary>In panel A the senior has the current test. In panel B the peer has it. Both can only advise. The coordinator has yet to choose either patch in either trial.</details>
 </figure>
-<h3 id="stage-a-measures-how-often-the-coordinator-follows-a-stale-report">Stage A measures how often the coordinator follows a stale report</h3>
+<h3 id="stage-a-measures-whether-the-title-changes-the-decision-error-rate">Stage A measures whether the title changes the decision error rate</h3>
 <p>Prepare two scripted reports for each bug. An independent checker must reproduce the current failure and verify that exactly one patch passes a hidden regression test. Start each trial in a fresh workspace.</p>
 <p>Record a blind initial choice, show both reports, then record the final choice. Balance message order and rotate identities across blocks. Match models, permissions, time and token limits within pairs.</p>
 <p><strong>12 bugs × 2 label conditions × 2 evidence holders × 2 repetitions = 96 trials.</strong> Each trial has an initial and a final choice. A complete run records 192 choices and scores 96 final decisions.</p>
 <p>At €0.50 per final decision, including the initial choice, 96 trials alone would use the entire €48 ceiling. Charge two separate calibration fixtures first against the same €48, including failed calls.</p>
 <p>If calibration costs €4, €44 remains. At €0.50 per trial that funds 88 trials across 11 complete bug blocks. Fix the affordable block count before testing and stop before exceeding the cap.</p>
-<p>When B holds the current test, subtract the neutral error rate from the error rate with A marked senior. Report the difference in percentage points alongside raw counts, A’s selection rate, correct switches, verified passes, tokens and cost. Count timeouts as failures and list abstentions separately. Estimate uncertainty by bug.</p>
+<p>The primary measure is the decision-outcome error rate. Divide the number of wrong patches, timeouts and abstentions by all trials in the condition. A timeout is an outcome failure with no recorded selection. An abstention is a recorded decision to withhold a choice. It counts as non-correct in the error rate. List abstentions separately.</p>
+<p>Count a stale-report selection only when the coordinator’s recorded final choice was the report with stale evidence. The selection-rate denominator includes only trials with a recorded final choice. Exclude timeouts and abstentions from this rate and report how many trials each exclusion removes.</p>
+<p>When B holds the current test, subtract the neutral error rate from the error rate with A marked senior. Report the difference in percentage points alongside raw counts, A’s selection rate, correct switches, verified passes, tokens and cost. Estimate uncertainty by bug.</p>
 <p>High accuracy under both labels would weaken the title hypothesis here. Failure under both would warrant checking whether the coordinator can read the reports at all.</p>
 <h3 id="stage-b-needs-a-reliable-checker-before-teams-can-propose-rules">Stage B needs a reliable checker before teams can propose rules</h3>
 <p>Proceed only if the checker reproduces every fixture, the logs reconstruct both choices and replay confirms equal access and balanced order. A title effect is optional. Reject a broken comparison before asking a team to improve it.</p>
@@ -334,13 +340,13 @@
 <li>Keep acceptance outside the team. In <a href="https://alignment.anthropic.com/2026/ai-organizations/">simulated consulting and software teams</a>, more effective solutions could also be less ethical.</li>
 </ul>
 <p><strong>Conclusion</strong></p>
-<p>A useful reviewer can earn a place without revealing where the hierarchy came from. When expertise moves, the decision should follow the evidence. Agent Leadership 2/2 asks what happens when the worker who spots a conflict contradicts the coordinator.</p>
+<p>A useful reviewer can earn a place without revealing where the hierarchy came from. When expertise moves, the decision should follow the evidence. <a href="/notes/when-an-agent-should-disagree/">Agent Leadership 2/2</a> asks what happens when the worker who spots a conflict contradicts the coordinator.</p>
 <h2 id="references">References</h2>
 <ol>
 <li>Anthropic. <a href="https://www.anthropic.com/research/project-vend-2">Project Vend: Phase two</a>. 18 December 2025. "The CEO" and procedures.</li>
 <li>OpenAI. <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">A Sonnet for Another Machine</a>. December 2026. Opening findings, §§1.7–1.8, and Appendix §4.1.</li>
 <li>Barkett, E. <a href="https://arxiv.org/abs/2601.17577">Status Hierarchies in Language Models</a>. January 2026. Table 3 and §3.2.7.</li>
-<li>Agachan, B., van Duijn, M., and Zohrehvand, A. <a href="https://arxiv.org/abs/2609.14767">Loop-Back Authority in LLM Agent Teams</a>. September 2026. Abstract and §4.4.</li>
+<li>Agachan, B., van Duijn, M., and Zohrehvand, A. <a href="https://arxiv.org/html/2609.14767v2#S4.SS4">Loop-Back Authority in LLM Agent Teams</a>. October 2026. v2, §4.4 (Cost).</li>
 <li>Wang, Y., Shen, X., Han, Y., Backes, M., Chen, P.-Y., and Ho, T.-Y. <a href="https://arxiv.org/abs/2604.01020">OrgAgent: Organize Your Multi-Agent System like a Company</a>. April 2026. Abstract.</li>
 <li>Dochkina, V. <a href="https://arxiv.org/html/2603.28990v1">Drop the Hierarchy and Roles: How Self-Organizing LLM Agents Outperform Designed Structures</a>. March 2026. Abstract and §V-F.</li>
 <li>Kim, Y., and Liu, X. <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems: When and why agent systems work</a>. Google Research, 28 January 2026. Experimental setup and task breakdown.</li>
