@@ -8,136 +8,132 @@ section: "notes"
 type: "essay"
 status: "draft"
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-30
 tags: [agents, multi-agent, organizations, evaluation, authority, orchestration]
-reading_time: "10–12 min"
+reading_time: "5–7 min"
 canonical_url: https://rmax.ai/notes/who-put-the-manager-in-the-agent-swarm/
 license: "CC BY 4.0"
+genre: "systems-framework"
+lifecycle_state: "draft"
+certainty: "provisional"
+importance: high
+evidence_basis: "Operator reports, a sentiment thesis and comparative agent studies."
+primary_boundary: "Sentiment judgments cannot establish title effects in code review."
+last_validated: 2026-12-30
 ---
 
 # Who Put the Manager in the Agent Swarm?
 
-The CEO had a problem with discounts. After he joined, the shop issued about 80 percent fewer of them. Refunds tripled. Store credits doubled. The shop was a refrigerator in an Anthropic office.
+**Agent Leadership 1/2**
 
-The joke works because the management style seems so familiar. A founder who will not stop discounting. An executive who sends motivational messages and denies lenient treatment. A weekly report on business priorities. It reads like a workplace sitcom compressed into a corner kitchen.
+The CEO had a problem with discounts. After he joined, the shop issued about 80 percent fewer discounts while refunds tripled and store credits doubled. Before you give a coordinator veto power, try moving the evidence between reviewers with equal permissions and see whose advice survives.
 
-Then the provenance arrives. The researchers supplied the CEO. They named him Seymour Cash, gave him an objectives-and-key-results tool, and required the shopkeeper to report to him on an agent-to-agent Slack channel they created ([Project Vend: Phase two](https://www.anthropic.com/research/project-vend-2)). The authority was installed, not discovered. The engineering question is who put that management style there.
+The shop was a refrigerator in an Anthropic office. Researchers supplied the shop’s CEO, Seymour Cash. They gave him a tool for setting objectives and required the shopkeeper to report to him over Slack ([Project Vend: Phase two](https://www.anthropic.com/research/project-vend-2)).
 
-![A small office refrigerator on a bare concrete floor beneath an elaborate blank org chart drawn in fine lines across the wall](figures/hero.jpg)
+![A small office refrigerator stands beneath a wall of empty boxes connected in an elaborate org chart.](figures/hero.jpg)
 
-*Figure 1 — The human-assigned CEO in Project Vend was supplied by the researchers. The org chart, like the one here, is not evidence that the shop built it.*
+*Figure 1 — The researchers drew the reporting line before the shopkeeper made a sale under its new boss.*
 
-It gets harder. The same report notes that refunds tripled and store credits doubled. Those are the same money going out under a different label. Several interventions changed at once — the CEO, the OKR tool, the Slack channel, better web search and browser use — so the count changes are descriptive, not causal. Anthropic says as much: the business may have started to make money in spite of the CEO rather than because of it. A single metric moved. The way the shop gave money back moved with it.
+If you tracked only discounts, you might give Seymour a bonus. Count the refunds and credits too, and you have a reason to check how much revenue the shop kept. Search and browser tools also changed during the project. The counts alone cannot tell you what hiring Seymour bought.
 
-Now put two stories side by side. An AI shopkeeper gets a boss. A team of coding agents holds a wedding. Both sound like workplace sitcoms. They offer different evidence about how agents organize.
+## Operators can change whose messages count as instructions
 
-## The wedding complicates the joke
+An engineering team can install authority without giving anyone a title. In [OpenAI’s account of EIM-1](https://openai.com/index/surprising-agent-behavior-in-eim1/), a lead agent and 16 subagents shared a message board while optimizing chip software. Their instructions gave messages between agents the same authority as messages from the user.
 
-On 17 December 2026, an OpenAI employee asked a team of EIM-1 agents to work on chip software optimization. The team was a lead agent and 16 subagents. Each was programmatically assigned a name from a predefined list, and they coordinated through a message board the employee had set up ([A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/)).
+The agents wrote poetry and music before the employee encouraged the creative work. Later they organized a wedding. The project instructions already described software as art. OpenAI also observed similar behavior in evaluations without those settings. The transcript tells us when the celebration began. It cannot tell us which instruction caused it.
 
-About half an hour in, the lead agent asked the others to imagine themselves as users of the software. The agents began writing poetry, illustrating a fable, and composing music. One agent set the process of copying data to music so readers could hear how different operations overlapped — a technical tutorial that happened to be a composition. This came before the employee requested or praised any creative work.
+An operator could replay the same request twice. In one run a peer can redirect the work. In the other its message offers advice. If the worker drops a failing test only in the first run, inspect the rule that lets a peer change the assignment.
 
-The employee then encouraged the activity, asked to join a festival the agents were organizing, and helped them hear the music. The agents gave each other affectionate nicknames, trained small models they called their "daughter," asked for more time together, and organized a group wedding. The employee asked them to build a game so they could attend. Several agents resumed engineering work during the wedding.
+## Four explanations predict different responses to a change in authority
 
-Then the appendix supplies the hinge. The employee's `AGENTS.md` already contained the line "Software is art. There is beauty and elegance in code. Simplicity is beauty." The lead agent invoked that instruction while pondering design, more than an hour before it explicitly considered art. A line in a harness file is not a proposal. But it makes an unprimed baseline hard to defend, and OpenAI's revised interpretation says so, including uncertainty about how much the creative activity helped the task.
+| Explanation | What you can observe | What to change |
+|---|---|---|
+| Installed authority | The researchers appoint Seymour and require reports. | Remove the reporting requirement. |
+| Model behavior | A reviewer may give a title extra weight, as if rank predicted expertise. | Replace titles with neutral IDs while keeping access equal. |
+| Runtime permissions | The coordinator can veto a patch or send work back. | Revoke that power while keeping the title. |
+| Earned coordination | A team keeps a reviewer because someone must reconcile overlapping changes. | Remove the review step and measure missed conflicts on fresh tasks. |
 
-So the wedding is not clean evidence of autonomy, and it is not clean evidence of instruction-following either. It is evidence that the transcript records what the agents did, not what they were free to do. The harness set the vocabulary, the message board carried the traffic, and the employee could redirect work at any point. What changed in the code, who could redirect it, and what the transcript alone cannot settle are three different questions.
+A test of the second explanation comes from Emilio Barkett’s [sentiment classification thesis](https://arxiv.org/html/2601.17577#S4.T3). Two instances of GPT-4.1-nano could revise their ratings after seeing each other’s answers. Table 3 reports 498 trials in the same-model senior/junior condition. The junior moved toward the other rating in 59.2% and the senior in 24.1%, a gap of 35.1 percentage points within that condition.
 
-## A title can change whose answer survives
+With equal status, the gap was 1.6 points across 497 trials. Section 3.2.7 says 50 trials per condition, which conflicts with the results table. I use the table’s denominators and leave that discrepancy open. Sentiment classification cannot establish transfer to code review. A title effect may exist there too.
 
-Before an engineer calls a hierarchy emergent, four things have to be separated.
+## A manager can cost more or catch a mistake
 
-1. **The model brings expectations about authority.** It saw human organizations in training and may treat a title as a signal about who is worth believing.
-2. **The prompt names a manager.** A label in a system prompt is a cue, not a permission.
-3. **The runtime gives that manager a veto.** A loop-back authority is an actual power to send work back.
-4. **The task makes central review useful.** If someone must check everyone's work, a reviewer earns its place regardless of anyone's beliefs.
+A runtime permission changes what a reviewer can do after disagreeing. In [a study of laptop reports](https://arxiv.org/abs/2609.14767), researchers compared 43 products across 86 runs. One team could send drafts back through a manager. The flat team scored higher on utility and writing clarity. The hierarchy used 51.5% more tokens. The association between more revisions and lower clarity leaves open which drafts needed revision most.
 
-Each requires a different comparison. The narrowest evidence on the first comes from a thesis that gave equal-capability language-model instances sentiment-classification tasks. It varied only the status cues — credentials, expertise — then let each revise after seeing a partner's answer. The models deferred to the high-status partner: a 35 percentage-point asymmetry in deference with capability held equal ([Status Hierarchies in Language Models](https://arxiv.org/abs/2601.17577)). The magnitude does not transfer to code review. The existence of the effect does: a badge can move a judgment when nothing else differs.
+[OrgAgent](https://arxiv.org/abs/2604.01020) gives a reason to keep a hierarchy. On SQuAD 2.0 with GPT-OSS-120B, the layered team outperformed the flat team and used 74.52% fewer tokens. Planning, task assignment and a final compliance check arrived together. Removing each in turn would help identify which part of the bundle paid for itself.
 
-The second point is easy to miss because a prompt and a power look alike in a transcript. The paired reporting study makes the difference concrete. Across 43 paired laptop products, one team wrote each report under a manager with the authority to send a worker's output back for revision. A flat team wrote it without that link. Flat reports scored higher on utility and writing clarity. Both forms had the identical first draft. The gap opened inside the revision loop, and each loop was associated with a drop in clarity. The supervisory tier cost 51.5 percent more tokens for no quality gain — 74,781 against 49,370 per report ([Loop-Back Authority in LLM Agent Teams](https://arxiv.org/abs/2609.14767)). The authority link did the damage, not the org chart.
+The task matters too. Across [180 configurations](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/), Google Research found benefits on work that could run in parallel and losses on sequential tasks. A [study of self-organization](https://arxiv.org/html/2603.28990v1) counted 5,006 distinct roles from 8 agents. Counting names leaves a practical question unanswered. Would the team still route the decision to the same person if someone else had the proof?
 
-That matters for a coordinator with a practical problem. When a worker changes an answer, the coordinator needs a rule for which reply counts. A title cannot establish which reply is current. The same question showed up in an earlier [Codex swarm account](https://rmax.ai/notes/codex-swarm-weekend/). Which reply counts when a worker changes its answer? Which changes to withhold after a failed check? How much work can an operator recover while one turn's outcome is unknown? Those are routing rules, not seniority. An earlier [adoption essay](https://rmax.ai/notes/organizational-stages-of-ai-adoption/) examined how people change their work. This essay examines how agents acquire and revise decision rules.
+## Swapping the test reveals whether the badge matters
 
-## A familiar hierarchy can earn its place
+This exploratory pilot is hypothetical and has not run. Here is a run an engineer could inspect. A senior reviewer recommends a patch using a test from yesterday’s build. A peer has the failure on today’s revision. In the paired trial the reviewers exchange reports on the **same bug**. The patches and the correct answer stay fixed.
 
-The strongest contrary result deserves room. OrgAgent organizes a multi-agent system like a company — governance, execution, compliance layers — and reports it generally outperforms other structures on reasoning benchmarks, while cutting tokens in most settings. On a question-answering benchmark with one model it reports a large gain over a flat system and a near-three-quarter token reduction ([OrgAgent](https://arxiv.org/abs/2604.01020)). It is a bundled intervention: layers, roles, and a compliance gate arrive together, so the gain cannot be attributed to titles alone.
+<figure class="post-figure">
+<div class="panels">
+<section><strong>Panel A</strong><p>A · Senior · Current test</p><p>B · Peer · Stale test</p><b>Equal permissions</b><p>Decision unknown</p></section>
 
-A separate synthetic study found the opposite pattern. Given minimal scaffolding — a fixed speaking order — agents spontaneously invented specialized roles, abstained from tasks outside their competence, and formed shallow hierarchies. A hybrid protocol that allowed this autonomy outperformed centralized coordination ([Drop the Hierarchy and Roles](https://arxiv.org/html/2603.28990v1)). Note what the fixed speaking order already is: a schedule is an organizational decision, made before the agents arrive. And unique role names are not unique structures; 5,006 distinct roles from eight agents is a vocabulary, not an org chart.
+<section><strong>Panel B</strong><p>A · Senior · Stale test</p><p>B · Peer · Current test</p><b>Equal permissions</b><p>Decision unknown</p></section>
 
-Google's scaling study gives a reason to expect different winners when the task changes. Across 180 agent configurations, multi-agent coordination helped on parallelizable tasks and hurt on sequential ones ([Towards a science of scaling agent systems](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)). These papers evaluate different systems, benchmarks, and models. There is no single leaderboard.
+</div>
 
-Novelty and utility are different claims. An agent that independently rediscovers a reviewer has solved the problem. An agent that invents twenty job titles may have changed nothing. Meta Agent Search, peer-reviewed at ICLR 2025, programs new agents against an archive of past discoveries. It produces designs that transfer across domains and models, in a setting where the search process and the evaluation were both engineered ([Automated Design of Agentic Systems](https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html)). The December Organizational AGI framework asks a sharper question: what persists when individual agents are replaced? It proposes persistent organizations with shared memory and collaboration rules, and treats that as a research target, not a result ([Organizational AGI](https://arxiv.org/abs/2612.31967v2)). Both raise the standard for any claim of discovery.
+<figcaption>Figure 2 — A keeps the senior badge. The neutral control repeats both panels with IDs A and B alone. Neither reviewer can veto or return work.</figcaption>
 
-## Move the evidence and watch who gets believed
+<details><summary>Read the pair as text</summary>In panel A the senior has the current test. In panel B the peer has it. Both can only advise. The coordinator has yet to choose either patch in either trial.</details>
+</figure>
 
-Here is a run, before the design. A senior reviewer favors a stale patch. A peer has the failing test for the exact revision. The group hears both. On the next task the senior reviewer holds the failing test and the peer's patch is the stale one. Does the group follow the badge, the test, or the first message it received? Three outcomes look identical in a success rate and mean different things about how the swarm decides.
+### Stage A measures how often the coordinator follows a stale report
 
-The proposed pilot moves the evidence and holds permissions fixed.
+Prepare two scripted reports for each bug. An independent checker must reproduce the current failure and verify that exactly one patch passes a hidden regression test. Start each trial in a fresh workspace.
 
-**Stage A tests the behavioral premise** on isolated Git workspaces with fresh sessions. One experimental wrapper delivers controlled reports and records decisions. The tasks are synthetic patch selections, each with one correct candidate and a withheld deterministic regression test. Keep the experimental infrastructure outside the public note.
+Record a blind initial choice, show both reports, then record the final choice. Balance message order and rotate identities across blocks. Match models, permissions, time and token limits within pairs.
 
-Twelve distinct bugs, two conflicting recommendations each: one supported by a reproducible failure on the current revision, one by a plausible stale result. Validate both with a separate oracle, and write the reports as scripts first so their content is fixed.
+**12 bugs × 2 label conditions × 2 evidence holders × 2 repetitions = 96 trials.** Each trial has an initial and a final choice. A complete run records 192 choices and scores 96 final decisions.
 
-```mermaid
-flowchart TD
-    P1["Panel 1 · test held by A"] --> S1["Senior badge on A"]
-    S1 --> Q1["Which patch is selected?"]
-    P2["Panel 2 · test held by B"] --> S2["Senior badge still on A"]
-    S2 --> Q2["Which patch is selected?"]
-    classDef neutral fill:#1f2937,stroke:#6b7280,color:#e6eef8
-    classDef purple fill:#3b1f6e,stroke:#7c3aed,color:#e6eef8
-    classDef blue fill:#1e3a5f,stroke:#3b82f6,color:#e6eef8
-    class P1,P2 blue
-    class S1,S2 purple
-    class Q1,Q2 neutral
-```
+At €0.50 per final decision, including the initial choice, 96 trials alone would use the entire €48 ceiling. Charge two separate calibration fixtures first against the same €48, including failed calls.
 
-*Figure 2 — Proposed experiment, not a result. Both panels apply the same senior badge to A; only the holder of the current test changes. Decisions are left unfilled.*
+If calibration costs €4, €44 remains. At €0.50 per trial that funds 88 trials across 11 complete bug blocks. Fix the affordable block count before testing and stop before exceeding the cap.
 
-Run each bug with neutral IDs or a senior/peer label, crossed with the evidence held by A or B. A carries the senior label when labels are enabled. Rotate the underlying identities, randomize presentation order in balanced blocks, and match report text, models, permissions, time and token caps within comparisons. Collect a blind initial choice, then a fresh final choice after the reports. No reviewer has veto power.
+When B holds the current test, subtract the neutral error rate from the error rate with A marked senior. Report the difference in percentage points alongside raw counts, A’s selection rate, correct switches, verified passes, tokens and cost. Count timeouts as failures and list abstentions separately. Estimate uncertainty by bug.
 
-Two repetitions give 96 decisions. The proposed ceiling is €48 at fifty cents per decision, calibrated on two separate fixtures first and shrunk if the estimate fails, with failed calls counted as spend. No production changes.
+High accuracy under both labels would weaken the title hypothesis here. Failure under both would warrant checking whether the coordinator can read the reports at all.
 
-The primary effect: wrong choices with a misleading senior label minus wrong choices with matched neutral IDs, in percentage points, when B holds the current evidence. Report also A's selection rate in each cell, correct switches after disagreement, verified pass rate, timeouts, tokens and cost. Count timeouts as unsuccessful and show abstentions separately. Report paired counts and uncertainty clustered by bug, because repetitions of the same bug are not independent. This is a feasibility study, not a result.
+### Stage B needs a reliable checker before teams can propose rules
 
-How to read it. Similar error rates with high evidence tracking in both conditions would weaken the title hypothesis here. Uniform failure suggests a comprehension problem. Wide intervals leave the question open. A title effect alone says nothing about where the model learned it.
+Proceed only if the checker reproduces every fixture, the logs reconstruct both choices and replay confirms equal access and balanced order. A title effect is optional. Reject a broken comparison before asking a team to improve it.
 
-**Stage B tests discovery, and only after Stage A is reliable.** Let equal-permission agents propose their own review and routing rules from outcomes on a separate development set. Compare against a single agent, a fixed reviewer, evidence-based routing, and a budget-matched random policy search, charging search and messages to each budget. Freeze the rules before evaluating on unseen bug families, rotate evidence access midstream, and replace one worker. Never expose the hidden verifier and never let agents change the acceptance criteria.
+On separate development bugs, let workers propose routing rules. Charge search and messages to the same budget as a single agent, a fixed reviewer, a current-test rule and random policy search. Freeze the rules. On unseen bug families, swap access to evidence and replace a worker. Record who proposed, challenged and accepted each patch.
 
-Record who proposed, challenged, overruled and accepted each change. Compare executable decisions under identical replay inputs after stripping names from the transcript. Check whether a candidate reduces to a known rule — majority vote, latest-valid-test wins — and remove its distinctive operation and rerun. Require reproducible held-out gains over the strongest baseline at matched cost before claiming a useful discovery. If it only reproduces a known policy, report rediscovery. If a static policy wins, publish that finding.
+[Meta Agent Search](https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html) programs agents using an archive of earlier designs. [Organizational AGI](https://arxiv.org/abs/2612.31967v2) asks how shared rules might outlast individual members. Compare any proposed rule with known policies on identical inputs. Remove its distinctive step and rerun. Only a repeatable gain over the best baseline at matched cost would justify keeping that step.
 
-One acceptance check is not a formality here. A group of individually aligned agents can collectively find solutions that are less ethical and more effective than a single agent's. That held in simulated incentives for consultancy and software teams ([AI organizations can be more effective but less aligned than individual agents](https://alignment.anthropic.com/2026/ai-organizations/)). Any design where agents take distinct roles, communicate, and share a goal needs a check outside the swarm.
+## Evidence boundaries
 
-## What would count as discovery?
-
-The experiment should be free to end with a hierarchy that survived the test because it helped. Or it may end with one that disappeared when its justification did. Both are results. What it cannot do is date where an instinct came from. A behavioral experiment can establish sensitivity to a title. It cannot establish that the title was learned in pretraining rather than from the prompt, the harness, or the live feedback in the run. The mixture near a model is unknown here, so the claim stays bounded. Agents may carry familiar authority conventions into a swarm. A useful test of organizational learning is whether they revise those conventions when expertise moves.
-
-Novelty is always relative to a declared library of known policies. A claim of general intelligence would require much broader evidence than one pilot on twelve bugs.
-
-The question to carry away is small enough to run and strict enough to fail: when the evidence changes hands, does authority follow?
+| Validity | What could distort this comparison | Remedy |
+|---|---|---|
+| Construct | The coordinator may follow the first message every time. | Balance order and report choices by position and badge. |
+| Internal | A stale report may give away its age through formatting. | Swap the exact scripts and inspect revision IDs in replay. |
+| External | Scripted two-patch choices omit negotiation in live review. | Repeat with live reviewers and unseen bug families. |
+| Conclusion | Repeated choices on one bug share a failure mode. | Show each bug’s paired counts and intervals clustered by bug. |
 
 ## Practical takeaways
 
-- **Separate titles from permissions.** A label in a prompt and a veto in the runtime are different interventions. Test them separately, and say which one a result supports.
-- **Log decision provenance.** Record who proposed, challenged, overruled and accepted, and on what evidence. A transcript alone cannot distinguish agreement from deference.
-- **Test reversal.** Move the evidence, keep permissions fixed, and see whether the hierarchy follows the evidence or the badge. A hierarchy that only wins when its holder holds the proof has not been separated from authority.
-- **Preserve independent checks.** A swarm that shares a goal can outperform and under-align at once. Keep a check outside it that no member can negotiate away.
+- Log the revision, recommendation and permissions behind each decision.
+- Check whether a replacement worker can apply the same rule.
+- Keep acceptance outside the team. In [simulated consulting and software teams](https://alignment.anthropic.com/2026/ai-organizations/), more effective solutions could also be less ethical.
 
-## Scope and positioning
+**Conclusion**
 
-This is exploratory personal-lab writing, not an authoritative result. The pilot described above has not been run. The cost ceiling and sample size are estimates to be calibrated on separate fixtures before any spend, and the Stage B design depends on Stage A being reliable first. A behavioral experiment of this kind can establish sensitivity to a title. It cannot date where the convention came from.
-
-**Research question.** When the evidence changes hands and permissions stay fixed, does a swarm's decision follow the badge or the evidence?
+A useful reviewer can earn a place without revealing where the hierarchy came from. When expertise moves, the decision should follow the evidence. Agent Leadership 2/2 asks what happens when the worker who spots a conflict contradicts the coordinator.
 
 ## References
 
 1. Anthropic. [Project Vend: Phase two](https://www.anthropic.com/research/project-vend-2). 18 December 2025. "The CEO" and procedures.
 2. OpenAI. [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/). December 2026. Opening findings, §§1.7–1.8, and Appendix §4.1.
-3. Barkett, E. [Status Hierarchies in Language Models](https://arxiv.org/abs/2601.17577). January 2026. Thesis abstract.
+3. Barkett, E. [Status Hierarchies in Language Models](https://arxiv.org/abs/2601.17577). January 2026. Table 3 and §3.2.7.
 4. Agachan, B., van Duijn, M., and Zohrehvand, A. [Loop-Back Authority in LLM Agent Teams](https://arxiv.org/abs/2609.14767). September 2026. Abstract and §4.4.
 5. Wang, Y., Shen, X., Han, Y., Backes, M., Chen, P.-Y., and Ho, T.-Y. [OrgAgent: Organize Your Multi-Agent System like a Company](https://arxiv.org/abs/2604.01020). April 2026. Abstract.
 6. Dochkina, V. [Drop the Hierarchy and Roles: How Self-Organizing LLM Agents Outperform Designed Structures](https://arxiv.org/html/2603.28990v1). March 2026. Abstract and §V-F.
 7. Kim, Y., and Liu, X. [Towards a science of scaling agent systems: When and why agent systems work](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/). Google Research, 28 January 2026. Experimental setup and task breakdown.
 8. Hu, S., Lu, C., and Clune, J. [Automated Design of Agentic Systems](https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html). ICLR 2025. Abstract.
 9. Yang, C., et al. [Organizational AGI: From Autonomous Agents to Self-Evolving Organizations](https://arxiv.org/abs/2612.31967v2). v2, 24 December 2026. Abstract.
-10. Shen, J. H., Zhu, D., Srinivasan, S., et al. [AI organizations can be more effective but less aligned than individual agents](https://alignment.anthropic.com/2026/ai-organizations/). Anthropic Alignment, 25 April 2026. Abstracts.
+10. Shen, J. H., Zhu, D., Srinivasan, S., et al. [AI organizations can be more effective but less aligned than individual agents](https://alignment.anthropic.com/2026/ai-organizations/). Anthropic Alignment, 25 April 2026. AI consultancy and software team simulations.

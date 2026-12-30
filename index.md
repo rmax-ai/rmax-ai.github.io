@@ -35,7 +35,7 @@ When sources change, which claims, decisions and downstream conclusions require 
 
 [View all →](/notes/)
 
-### [Who Put the Manager in the Agent Swarm?](/notes/who-put-the-manager-in-the-agent-swarm/)
+### [Agent Leadership 1/2 · Who Put the Manager in the Agent Swarm?](/notes/who-put-the-manager-in-the-agent-swarm/)
 *December 27, 2026* — An AI shopkeeper got a boss and a coding swarm held a wedding. Before calling either hierarchy emergent, move the evidence between agents, keep permissions fixed, and watch where the decision goes.
 
 ### [Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation](/notes/beyond-the-slop-manifesto/)
