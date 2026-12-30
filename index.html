@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="/styles/site.css">
     <script src="/scripts/site.js"></script>
   </head>
-  <body class="home">
+  <body class="home" id="home">
     <header class="site-header">
       <div class="frame toolbar">
         <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
@@ -36,10 +36,16 @@
     <main>
       <section class="hero">
         <div class="frame intro">
-          <p class="kicker">Independent applied AI research</p>
-          <h1>How do we know<br>an AI agent has<br><em>done its job?</em></h1>
+          <p class="kicker">Applied AI research</p>
+          <h1>How can we tell when<br>an AI agent has<br><em>done its job?</em></h1>
           <div class="actions">
-            <a class="primary" href="#research" data-simple-event="click_cta" data-simple-cta-id="explore_research">Explore research</a>
+            <a class="primary" href="#research" data-simple-event="click_cta" data-simple-cta-id="explore_research">Explore research
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+            <button type="button" class="secondary" id="reading-path" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg>
+              Find a reading path
+            </button>
             <a class="secondary" href="/notes/" data-simple-event="click_cta" data-simple-cta-id="read_notes">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>
               Read notes
@@ -51,40 +57,36 @@
         <section id="research" class="band">
           <div class="section-title">
             <h2 id="lines-title">Research programs</h2>
-            <a href="/research/charter/" data-simple-event="click_cta" data-simple-cta-id="research_charter">Research charter</a>
+            <a href="/research/charter/" data-simple-event="click_cta" data-simple-cta-id="research_charter">Research charter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
           <div class="programs">
             <a class="program verify" href="/research/#verification-and-evaluation-engineering" data-simple-event="click_cta" data-simple-cta-id="verification-and-evaluation-engineering">
+              <span class="program-number" aria-hidden="true">01</span>
               <svg viewBox="0 0 130 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><g transform="translate(66 41) rotate(-23)"><ellipse rx="16" ry="35" transform="rotate(0)" opacity="0.45"></ellipse><ellipse rx="18.35" ry="34.12" transform="rotate(10)" opacity="0.5"></ellipse><ellipse rx="20.7" ry="33.24" transform="rotate(20)" opacity="0.55"></ellipse><ellipse rx="23.05" ry="32.36" transform="rotate(30)" opacity="0.6"></ellipse><ellipse rx="25.4" ry="31.48" transform="rotate(40)" opacity="0.65"></ellipse><ellipse rx="27.75" ry="30.6" transform="rotate(50)" opacity="0.7"></ellipse><ellipse rx="30.1" ry="29.72" transform="rotate(60)" opacity="0.75"></ellipse><ellipse rx="32.45" ry="28.84" transform="rotate(70)" opacity="0.8"></ellipse><ellipse rx="34.8" ry="27.96" transform="rotate(80)" opacity="0.85"></ellipse><ellipse rx="37.15" ry="27.08" transform="rotate(90)" opacity="0.9"></ellipse><ellipse rx="39.5" ry="26.2" transform="rotate(100)" opacity="0.95"></ellipse><circle r="4" fill="currentColor"></circle></g></svg>
               <h3>Verification &amp; Evaluation</h3>
               <p>How do we know an agent’s work is correct, complete and reproducible?</p>
-              <span>Explore program</span>
+              <span class="more">Explore program <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
             </a>
             <a class="program agents" href="/research/#agent-systems-and-coordination-engineering" data-simple-event="click_cta" data-simple-cta-id="agent-systems-and-coordination-engineering">
+              <span class="program-number" aria-hidden="true">02</span>
               <svg viewBox="0 0 130 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><g transform="translate(65 41)"><g transform="rotate(0)"><ellipse rx="39" ry="15" opacity=".8"></ellipse><circle cx="39" r="3.3" fill="currentColor"></circle><circle cx="-39" r="2" fill="currentColor"></circle></g><g transform="rotate(60)"><ellipse rx="39" ry="15" opacity=".8"></ellipse><circle cx="39" r="3.3" fill="currentColor"></circle><circle cx="-39" r="2" fill="currentColor"></circle></g><g transform="rotate(120)"><ellipse rx="39" ry="15" opacity=".8"></ellipse><circle cx="39" r="3.3" fill="currentColor"></circle><circle cx="-39" r="2" fill="currentColor"></circle></g><circle r="6" fill="currentColor"></circle><circle r="29" stroke-dasharray="1 4"></circle></g></svg>
               <h3>Agent Systems &amp; Coordination</h3>
               <p>How can multiple agents share work without losing context or control?</p>
-              <span>Explore program</span>
+              <span class="more">Explore program <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
             </a>
             <a class="program knowledge" href="/research/#knowledge-and-evidence-engineering" data-simple-event="click_cta" data-simple-cta-id="knowledge-and-evidence-engineering">
+              <span class="program-number" aria-hidden="true">03</span>
               <svg viewBox="0 0 130 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><g><path opacity="0.38" d="M65 4l42 18-42 17-42-17Z"></path><path opacity="0.44" d="M65 7.9l42 18-42 17-42-17Z"></path><path opacity="0.5" d="M65 11.8l42 18-42 17-42-17Z"></path><path opacity="0.56" d="M65 15.7l42 18-42 17-42-17Z"></path><path opacity="0.62" d="M65 19.6l42 18-42 17-42-17Z"></path><path opacity="0.68" d="M65 23.5l42 18-42 17-42-17Z"></path><path opacity="0.74" d="M65 27.4l42 18-42 17-42-17Z"></path><path opacity="0.8" d="M65 31.3l42 18-42 17-42-17Z"></path><path opacity="0.86" d="M65 35.2l42 18-42 17-42-17Z"></path><path opacity="0.92" d="M65 39.1l42 18-42 17-42-17Z"></path><path opacity="0.98" d="M65 43l42 18-42 17-42-17Z"></path></g></svg>
               <h3>Knowledge &amp; Evidence</h3>
-              <p>When a source changes, which decisions should we reconsider?</p>
-              <span>Explore program</span>
+              <p>What should agents remember, and what evidence should they leave behind?</p>
+              <span class="more">Explore program <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
             </a>
-          </div>
-          <div class="link-row">
-            <a href="/research/" data-simple-event="click_cta" data-simple-cta-id="research_view_all">All research</a>
-            <a href="/research/charter/#roadmap">2027 roadmap</a>
-            <a id="studies" href="/research/#studies">Studies</a>
-            <a href="/research/#on-hold">On-hold research</a>
           </div>
         </section>
 
         <section id="notes" class="band">
           <div class="section-title">
-            <h2>Latest notes</h2>
-            <a href="/notes/" data-simple-event="click_cta" data-simple-cta-id="notes_view_all">View all notes</a>
+            <h2>Research notes</h2>
           </div>
           <div class="note-list">
             <a href="/notes/beyond-the-slop-manifesto/" class="note-item">
@@ -107,26 +109,51 @@
               <div class="note-meta">December 13, 2026 • 10–12 min read</div>
               <div class="note-desc">Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision.</div>
             </a>
-            <a href="/notes/what-is-a-failed-experiment-worth/" class="note-item">
-              <div class="note-title">What Is a Failed Experiment Worth?</div>
-              <div class="note-meta">December 12, 2026 • 7–9 min read</div>
-              <div class="note-desc">A pagination bug shows how to measure what a failed test rules out, what shrinking leaves unresolved and which experiment should come next.</div>
-            </a>
           </div>
+          <a class="archive-link" data-simple-event="click_cta" data-simple-cta-id="notes_view_all" href="/notes/">Browse the archive</a>
         </section>
 
-        <div class="bio">
-          <section id="about">
-            <h2>About</h2>
+        <section id="projects" class="band">
+          <div class="section-title">
+            <h2>Selected projects</h2>
+            <a href="/projects/">All projects</a>
+          </div>
+          <details name="project">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7v6q0 3-4 3 4 0 4 3v6h2m6 0h2v-6q0-3 4-3-4 0-4-3V3h-2"/></svg>
+              <strong>MCP-Hurl</strong>
+              <span>Contract tests for MCP servers</span>
+            </summary>
+            <p>Write one test file and run it against servers over standard input or Streamable HTTP. Compare the tools they expose, the inputs they accept and the errors they return. <a href="https://github.com/rmax-ai/mcph">Open MCP-Hurl</a></p>
+          </details>
+          <details name="project">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6 10v5q0 3 3 3h5"/></svg>
+              <strong>ADK Agentic Patterns</strong>
+              <span>Runnable examples of agent coordination</span>
+            </summary>
+            <p>Explore 23 examples built with Google ADK. Run a planning, reflection or multi-agent pattern on its own to see how agents divide the work. <a href="https://github.com/rmax-ai/adk-agentic-patterns">Open ADK Agentic Patterns</a></p>
+          </details>
+          <details name="project">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>
+              <strong>Deep Research Assistant</strong>
+              <span>Trace claims back to their sources</span>
+            </summary>
+            <p>Follow a research question through evidence collection, verification and review. Inspect the sources behind individual claims before approving a report. <a href="https://github.com/rmax-ai/deep-research-assistant">Open Deep Research Assistant</a></p>
+          </details>
+        </section>
+
+        <section id="about" class="band about">
+          <h2>About RMax.ai</h2>
+          <div>
             <p>I’m Max, a software engineer working on data-intensive systems, cloud platforms and AI agents. I run RMax.ai as an independent research lab.</p>
             <p>I study how people set goals for agents, how agents share work and how we can check the results. I publish experiments, tools and technical notes here.</p>
-            <div class="link-row">
-              <a href="/start-here/">Start here</a>
-              <a id="projects" href="/projects/">Projects</a>
-              <a id="apps" href="/apps/">Apps</a>
-            </div>
-          </section>
-          <section id="contact">
+            <a href="/research/charter/">Read the charter</a>
+          </div>
+        </section>
+        <section id="contact" class="contact">
+          <div>
             <h2>Contact</h2>
             <p>Have a question or an experiment in mind? Write to <a href="mailto:hello@rmax.ai" data-simple-event="click_contact_email" data-simple-contact-email-address="hello@rmax.ai">hello@rmax.ai</a>.</p>
             <div class="link-row">
@@ -135,7 +162,26 @@
               <a href="https://rmax.substack.com" data-simple-event="click_outbound" data-simple-outbound-host="substack.com">Substack</a>
               <a href="https://x.com/rmaxdev" data-simple-event="click_outbound" data-simple-outbound-host="x.com">X</a>
             </div>
-          </section>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <div class="link-row">
+              <a href="/research/" data-simple-event="click_cta" data-simple-cta-id="research_view_all">All research</a>
+              <a href="/research/charter/#roadmap">2027 roadmap</a>
+              <a id="studies" href="/research/#studies">Studies</a>
+              <a href="/research/#on-hold">On-hold research</a>
+            </div>
+            <div class="link-row">
+              <a href="/start-here/">Start here</a>
+              <a href="/notes/">Notes archive</a>
+              <a id="apps" href="/apps/">Apps</a>
+            </div>
+          </div>
+        </section>
+        <div class="endbar">
+          <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
+          <button type="button" id="system-theme" hidden>Use system theme</button>
+          <a href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
         </div>
       </div>
     </main>
