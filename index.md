@@ -38,6 +38,9 @@ When sources change, which claims, decisions and downstream conclusions require 
 ### [Agent Leadership 1/2 · Who Put the Manager in the Agent Swarm?](/notes/who-put-the-manager-in-the-agent-swarm/)
 *December 27, 2026* — An AI shopkeeper got a boss and a coding swarm held a wedding. Before calling either hierarchy emergent, move the evidence between agents, keep permissions fixed, and watch where the decision goes.
 
+### [Agent Leadership 2/2 · When an Agent Should Disagree With Its Manager](/notes/when-an-agent-should-disagree/)
+*December 27, 2026* — Can encouragement help an AI agent recover from failure without making it more compliant? A proposed experiment uses two nearly identical CSV checks to test that question.
+
 ### [Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation](/notes/beyond-the-slop-manifesto/)
 *December 19, 2026* — A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.
 

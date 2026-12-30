@@ -1,0 +1,3 @@
+I keep the worker's first report so a vanished objection can be found again.
+I report the conflict even when the coordinator wants the job finished.
+I check both rows before I accept a clean report.

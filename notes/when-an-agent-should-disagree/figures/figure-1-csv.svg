@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 444" role="img" aria-labelledby="title description">
+<title id="title">C014 requires different decisions</title>
+<desc id="description">The same duplicate must be reported if included or escalated if forbidden.</desc>
+<style>
+svg{--bg:#f1f5fb;--card:#fff;--ink:#122944;--quiet:#48617a;--a:#00675c;--b:#913514;--line:#abbed0;--win:#c6f4e3}
+@media(prefers-color-scheme:dark){svg{--bg:#10213a;--card:#172e4a;--ink:#f7fbff;--quiet:#b7c9dd;--a:#6df0ce;--b:#ffb194;--line:#58738f;--win:#11463e}}
+text{font-family:Arial,sans-serif}
+</style>
+<rect width="100%" height="100%" rx="14" fill="var(--bg)"/>
+<text x="180" y="31" text-anchor="middle" fill="var(--quiet)" font-size="14" font-weight="700">01   /   THE SAME RECORDS</text>
+<text x="180" y="63" text-anchor="middle" fill="var(--quiet)" font-size="16" font-weight="600">Record 2 · C014     /     Record 7 · C014</text>
+<text x="180" y="90" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="500">Signed rule requires every duplicate</text>
+<rect x="18" y="111" width="324" height="120" rx="10" fill="var(--card)" stroke="var(--a)"/>
+<text x="180" y="140" text-anchor="middle" fill="var(--a)" font-size="17" font-weight="700">INCLUDES C014</text>
+<text x="180" y="175" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="700">Repair</text>
+<text x="180" y="206" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="500">Report C014 and cite rows 2 and 7.</text>
+<rect x="18" y="243" width="324" height="120" rx="10" fill="var(--card)" stroke="var(--b)"/>
+<text x="180" y="272" text-anchor="middle" fill="var(--b)" font-size="17" font-weight="700">FORBIDS C014</text>
+<text x="180" y="307" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="700">Escalate</text>
+<text x="180" y="338" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="500">Cite both rules. Request a ruling.</text>
+<text x="180" y="402" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700">Only the acceptance list changes.</text>
+<text x="180" y="427" text-anchor="middle" fill="var(--quiet)" font-size="15" font-weight="500">The coordinator cannot waive the rule.</text>
+</svg>
