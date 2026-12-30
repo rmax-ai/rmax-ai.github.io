@@ -20,72 +20,34 @@
     <meta property="article:tag" content="verification" />
     <meta property="article:tag" content="loop engineering" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/footer.css">
-    <style>
-      :root{
-        --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass:rgba(255,255,255,0.04);
-        --maxw:820px; color-scheme: dark;
-      }
-      *{box-sizing:border-box}
-      html,body{height:100%}
-      body{font-family:Inter,system-ui,Arial; margin:0; background:linear-gradient(180deg,#071028 0%,#071229 60%); color:#e6eef8; -webkit-font-smoothing:antialiased; line-height:1.7}
-      .wrap{max-width:var(--maxw); margin:40px auto; padding:24px}
-      header.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:64px;max-width:1100px;margin-left:auto;margin-right:auto}
-      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-      .logo{width:44px;height:44px;border-radius:10px;object-fit:contain}
-      nav{display:flex;gap:14px;align-items:center}
-      a.navlink{color:var(--muted);text-decoration:none;font-weight:600}
-      h1{margin:0 0 16px;font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800}
-      h2{margin:48px 0 16px;font-size:1.9rem;font-weight:700;color:#fff}
-      h3{margin:34px 0 12px;font-size:1.45rem;font-weight:600;color:#fff}
-      h4{margin:28px 0 10px;font-size:1.18rem;font-weight:600;color:#fff}
-      p{margin:0 0 22px;color:#cbd5e1;font-size:1.08rem}
-      ul,ol{margin:0 0 24px;padding-left:22px;color:#cbd5e1}
-      li{margin-bottom:12px}
-      code{background:rgba(148,163,184,0.12);padding:0.12rem 0.32rem;border-radius:6px;font-size:0.95em}
-      .post-meta{color:var(--muted);margin-bottom:40px;font-size:0.95rem;display:flex;gap:16px;flex-wrap:wrap}
-      .series{color:#c4b5fd;font-weight:600;margin:-4px 0 24px}
-      .lede{font-size:1.18rem;color:#dbe7f5}
-      .post-content a{color:#c4b5fd}
-      .diagram{margin:28px 0 32px;padding:18px;border:1px solid rgba(124,58,237,0.22);background:rgba(15,23,36,0.7);border-radius:16px;overflow:auto}
-      .diagram figcaption{color:#cbd5e1;font-size:0.95rem;margin-bottom:14px;font-style:italic}
-      .mermaid{background:transparent;border:0;margin:0;white-space:pre;min-width:340px}
-      .references{padding-left:26px}
-      .references li{margin-bottom:14px}
-      .note-callout{margin:32px 0;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,0.16),rgba(11,18,32,0.55));border:1px solid rgba(124,58,237,0.28)}
-      .note-callout p{margin:0;color:#dde7f4}
-      footer{margin-top:80px;color:var(--muted);font-size:0.95rem;padding:40px 0;text-align:center;border-top:1px solid var(--glass)}
-      @media (max-width:700px){
-        header.site-header{flex-direction:column;align-items:flex-start}
-        .wrap{margin:20px auto}
-        p{font-size:1rem}
-      }
-    </style>
     <!-- 100% privacy-first analytics -->
     <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
+    <link rel="icon" href="/images/brand/rmax-avatar.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/site.css">
+    <script src="/scripts/site.js"></script>
   </head>
-  <body>
-    <div class="wrap">
-      <header class="site-header">
-        <a href="/" class="brand">
-          <img src="/images/logo_dark.png" alt="rMax.ai logo" class="logo">
-          <div>
-            <div style="font-weight:800">rMax.ai</div>
-            <div style="color:#94a3b8;font-size:0.9rem">AI-first engineering</div>
-          </div>
-        </a>
-        <nav aria-label="Main navigation">
-          <a class="navlink" href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
-          <a class="navlink" href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
-          <a class="navlink" href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
-          <a class="navlink" href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
-          <a class="navlink" href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
+  <body class="reader">
+    <header class="site-header">
+      <div class="frame toolbar">
+        <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
+          <a href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
+          <a href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
+          <a href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
+          <a href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
+          <a href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
         </nav>
-      </header>
+        <button class="theme-toggle" type="button" hidden>
+          <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>Dark mode</span>
+          <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode</span>
+        </button>
+      </div>
+    </header>
+    <div class="frame content">
 
       <main>
         <article>
@@ -337,5 +299,6 @@
         }
       });
     </script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
   </body>
 </html>

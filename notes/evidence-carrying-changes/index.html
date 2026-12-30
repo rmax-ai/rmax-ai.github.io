@@ -24,220 +24,34 @@
     <meta property="article:tag" content="supply-chain" />
     <meta property="article:tag" content="code-review" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles/footer.css" />
     <link rel="stylesheet" href="/styles/substack-cta.css" />
-    <style>
-      :root {
-        --bg: #0f1724;
-        --card: #0b1220;
-        --muted: #94a3b8;
-        --accent: #7c3aed;
-        --glass: rgba(255, 255, 255, 0.04);
-        --maxw: 800px;
-        color-scheme: dark;
-      }
-      * { box-sizing: border-box; }
-      html, body { height: 100%; }
-      body {
-        font-family: Inter, system-ui, Arial;
-        margin: 0;
-        background: linear-gradient(180deg, #071028 0%, #071229 60%);
-        color: #e6eef8;
-        -webkit-font-smoothing: antialiased;
-        line-height: 1.6;
-      }
-      .wrap {
-        max-width: var(--maxw);
-        margin: 40px auto;
-        padding: 24px;
-      }
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 64px;
-        max-width: 1100px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-        color: inherit;
-      }
-      .logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        object-fit: contain;
-      }
-      nav {
-        display: flex;
-        gap: 14px;
-        align-items: center;
-      }
-      a.navlink {
-        color: var(--muted);
-        text-decoration: none;
-        font-weight: 600;
-      }
-      h1 {
-        margin: 0 0 16px;
-        font-size: clamp(32px, 5vw, 52px);
-        line-height: 1.1;
-        font-weight: 800;
-      }
-      h2 {
-        margin: 48px 0 16px;
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: #fff;
-      }
-      h3 {
-        margin: 32px 0 12px;
-        font-size: 1.4rem;
-        font-weight: 600;
-        color: #fff;
-      }
-      h4 {
-        margin: 24px 0 10px;
-        font-size: 1.2rem;
-        font-weight: 600;
-        color: #e2e8f0;
-      }
-      p {
-        margin: 0 0 24px;
-        color: #cbd5e1;
-        font-size: 1.1rem;
-      }
-      ul, ol {
-        margin: 0 0 24px;
-        padding-left: 20px;
-        color: #cbd5e1;
-      }
-      li {
-        margin-bottom: 12px;
-      }
-      pre {
-        margin: 0 0 24px;
-        padding: 18px 20px;
-        overflow: auto;
-        background: rgba(15, 23, 36, 0.9);
-        border: 1px solid var(--glass);
-        border-radius: 12px;
-        color: #dbeafe;
-        font-size: 0.95rem;
-      }
-      pre.mermaid {
-        background: transparent;
-        border: none;
-        padding: 16px 0;
-        overflow: visible;
-      }
-      code {
-        color: #e2e8f0;
-        background: rgba(124, 58, 237, 0.15);
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-size: 0.95em;
-      }
-      pre code {
-        background: transparent;
-        padding: 0;
-        border-radius: 0;
-        font-size: inherit;
-      }
-      blockquote {
-        margin: 0 0 24px;
-        padding: 16px 24px;
-        border-left: 3px solid var(--accent);
-        background: rgba(124, 58, 237, 0.06);
-        border-radius: 0 8px 8px 0;
-        color: #cbd5e1;
-      }
-      blockquote p {
-        margin: 0;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 0 0 24px;
-        font-size: 0.95rem;
-        color: #cbd5e1;
-      }
-      th, td {
-        padding: 10px 14px;
-        text-align: left;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-      }
-      th {
-        color: #e2e8f0;
-        font-weight: 600;
-        border-bottom: 2px solid rgba(124, 58, 237, 0.3);
-      }
-      a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      .post-meta {
-        color: var(--muted);
-        font-size: 0.95rem;
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      .post-content {
-        margin-top: 32px;
-      }
-      hr {
-        border: none;
-        border-top: 1px solid var(--glass);
-        margin: 40px 0;
-      }
-
-      @media (max-width: 600px) {
-        .wrap {
-          margin: 20px auto;
-        }
-        header {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-      }
-    </style>
     <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+    <link rel="icon" href="/images/brand/rmax-avatar.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/site.css">
+    <script src="/scripts/site.js"></script>
   </head>
-  <body>
-    <div class="wrap">
-      <header>
-        <a href="/" class="brand">
-          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
-            <rect width="44" height="44" rx="10" fill="#7c3aed"/>
-            <path d="M22 12c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" fill="white"/>
-            <circle cx="22" cy="22" r="4" fill="white"/>
-          </svg>
-          <b>rmax.ai</b>
-        </a>
-        <nav>
-          <a href="/" class="navlink">Home</a>
-          <a href="/notes/" class="navlink">Notes</a>
-          <a href="https://github.com/rmax-ai" target="_blank" rel="noopener">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#94a3b8" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
+  <body class="reader">
+    <header class="site-header">
+      <div class="frame toolbar">
+        <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
+          <a href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
+          <a href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
+          <a href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
+          <a href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
+          <a href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
         </nav>
-      </header>
+        <button class="theme-toggle" type="button" hidden>
+          <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>Dark mode</span>
+          <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode</span>
+        </button>
+      </div>
+    </header>
+    <div class="frame content">
 
       <main>
         <article>
@@ -976,5 +790,6 @@ THEN decision = REQUIRE_NAMED_RISK_OWNER
       ];
     </script>
     <script src="/scripts/footer.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
   </body>
 </html>
