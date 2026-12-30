@@ -254,7 +254,15 @@ Why the bottleneck in software engineering is no longer typing code, but context
 
 <!-- ABOUT -->
 ## About
-I’m Max, a software engineer focused on data-intensive systems, cloud platforms, and agent-assisted development. I work on problems where scale, constraints, and decision-making matter more than code volume. Increasingly, my focus is on how humans and AI agents collaborate: humans define intent and boundaries; agents execute within them. This site is where I publish technical notes, essays, and experiments on software engineering, systems thinking, and applied AI—written to clarify thinking, not to chase trends.
+I’m Max, a software engineer and independent researcher working at the intersection of software engineering, artificial intelligence, and systems design. My background is in mathematics, machine learning, and data-intensive systems.
+
+I founded rmax.ai to investigate a question that has become central to my work: **How do we engineer AI systems whose work we can trust, verify, and improve?**
+
+I build and operate agent systems as part of my research. These systems serve as experimental environments for studying verification, coordination, autonomy, and the evolving relationship between humans and intelligent machines.
+
+Here I publish experiments, field reports, technical essays, and research proposals. I document failures alongside successes, distinguish observations from hypotheses, and share methods that other engineers can test independently.
+
+[Research charter](/research/charter/) · [First-year retrospective](/notes/rmax-ai-year-one-from-agents-to-verified-work/)
 
 ---
 
