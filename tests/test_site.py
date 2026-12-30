@@ -1,10 +1,14 @@
 """Static checks for the public site. Run with python3 -m unittest discover -s tests."""
 
+import json
+import os
 import re
+import xml.etree.ElementTree as ET
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+SOURCE = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("SITE_OUTPUT", SOURCE / "dist"))
 HOME = (ROOT / "index.html").read_text()
 
 
@@ -14,7 +18,7 @@ def note_links(html):
 
 class SiteTest(unittest.TestCase):
     def test_published_pages_share_navigation_and_theme(self):
-        # Pages are served directly from Git. Keep navigation usable without JS.
+        # Inspect the deployed files. Keep navigation usable without JS.
         header = HOME[HOME.index('<header class="site-header">'):HOME.index("</header>") + 9]
         pages = [ROOT / "index.html"]
         for directory in ("apps", "notes", "projects", "research", "start-here", "new-to-ai-fde", "token"):
@@ -60,3 +64,21 @@ class SiteTest(unittest.TestCase):
         research = (ROOT / "research/index.html").read_text()
         for fragment in programs:
             self.assertIn(f'id="{fragment}"', research)
+
+    def test_existing_routes_and_published_notes(self):
+        for url in json.loads((SOURCE / "tests/routes.json").read_text()):
+            self.assertTrue((ROOT / url.lstrip("/") / "index.html").is_file(), url)
+        sitemap = {element.text for element in ET.parse(ROOT / "sitemap.xml").findall(".//{*}loc")}
+        urls = note_links((ROOT / "notes/index.html").read_text())
+        feed = ET.parse(ROOT / "rss.xml")
+        self.assertEqual([item.text for item in feed.findall("./channel/item/link")],
+                         ["https://rmax.ai" + url for url in urls])
+        self.assertIn("/notes/one-browser-at-a-time-on-a-small-arm64-host/", urls)
+        for url in urls:
+            self.assertIn("https://rmax.ai" + url, sitemap)
+        for md in ["index.md", "notes/index.md"]:
+            text = (ROOT / md).read_text()
+            for url in urls:
+                self.assertIn(f"]({url})", text)
+        self.assertFalse((ROOT / "processed").exists())
+        self.assertFalse((ROOT / "inbox").exists())

@@ -1,0 +1,43 @@
+---
+import Site from '../../layouts/Site.astro';
+import NoteList from '../../components/NoteList.astro';
+import { publishedNotes } from '../../lib/notes';
+
+const notes = await publishedNotes();
+---
+<Site bodyClass="archive">
+  <Fragment slot="head">
+    <title>Notes — rmax.ai</title>
+    <meta name="description" content="Notes on AI-first engineering, systems thinking, and technical philosophy." />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </Fragment>
+  <div class="frame content">
+
+      <main>
+        <section>
+          <h1>Notes</h1>
+          <div class="archive-tools" hidden>
+            <label for="note-search">Search notes</label>
+            <input id="note-search" type="search" placeholder="Search titles and summaries">
+            <span id="result-count" role="status"></span>
+          </div>
+
+          <NoteList notes={notes} />
+        </section>
+      </main>
+
+      <footer class="rmax-footer">
+        <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+        <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+      </footer>
+    </div>
+    <script is:inline src="/scripts/analytics-tracking.js"></script>
+
+    <script is:inline>
+      window.footerThoughts = [
+        { text: 'I arrange notes so patterns are discoverable; curation is the quiet work of connection.', agent: 'Curator Agent' },
+        { text: 'I hold these records as a ledger of thought: stable, discoverable, useful for future synthesis.', agent: 'Archivist Agent' },
+        { text: 'I surface unexpected links between entries so discovery becomes a navigable practice.', agent: 'Discovery Agent' }
+      ];
+    </script>
+</Site>

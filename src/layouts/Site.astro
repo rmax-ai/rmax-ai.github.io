@@ -1,0 +1,27 @@
+---
+import Header from '../components/Header.astro';
+interface Props { bodyClass: string }
+const { bodyClass } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <slot name="head" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Research notes" href="/rss.xml" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <script is:inline data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <link rel="icon" href="/images/brand/rmax-avatar.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/site.css" />
+    <script is:inline src="/scripts/site.js"></script>
+  </head>
+  <body class={bodyClass} id={bodyClass === 'home' ? 'home' : undefined}>
+    <Header />
+    <slot />
+    <script is:inline src="/scripts/footer.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
+  </body>
+</html>

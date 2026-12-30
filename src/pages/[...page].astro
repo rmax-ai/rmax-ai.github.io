@@ -1,0 +1,8 @@
+---
+import Edition from '../components/Edition.astro';
+import { pages } from '../lib/routes';
+export function getStaticPaths() {
+  return pages.map(page => ({ params: { page } }));
+}
+---
+<Edition path={Astro.params.page + '/index.html'} />

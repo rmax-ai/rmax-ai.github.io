@@ -1,0 +1,350 @@
+{
+  "beyond-the-slop-manifesto": {
+    "topic": "verify",
+    "sha256": "c9d78e5cae61bb1d19111008b1aae1a4de11502c7ae68ea340ab3135a2b8be3a"
+  },
+  "ai-native-software-engineering-2027": {
+    "topic": "verify",
+    "sha256": "fab9524c3918ff094030f9ae9c05269c170bb2cf5fccbc0de38375ee8c3ba8fe"
+  },
+  "codex-swarm-weekend": {
+    "topic": "agents",
+    "sha256": "97dc74ba288961a4fe9a459dd6844afc2023ec00f4de6b4a15856f789d0ad72b"
+  },
+  "what-an-agent-grader-can-prove": {
+    "topic": "verify",
+    "sha256": "4c998fd88631e035073c1705f5e16a30449f55701cd84bf5d0ec5723e61372e4"
+  },
+  "what-is-a-failed-experiment-worth": {
+    "topic": "verify",
+    "sha256": "c1465388e443e7312b89113a2acb733e6063d7d48b2109f7a166b5553abfb143"
+  },
+  "the-patch-you-threw-away": {
+    "topic": "verify",
+    "sha256": "c098c2eff6c58a6639dc45e28f0caddda17e8109f0cf5a3a608dc3643fb05830"
+  },
+  "the-verification-frontier": {
+    "topic": "verify",
+    "sha256": "218bf7bf8c787c63cbf503f59759862a9f819e2b4c65af20b4f324d4e4185dd5"
+  },
+  "personality-and-ai-adoption-in-specialized-work": {
+    "topic": "knowledge",
+    "sha256": "2a6e49cfac623dbcd819d52befc8d61b0f7f558e18dd142ae39b3daeba8cd95c"
+  },
+  "rmax-ai-year-one-from-agents-to-verified-work": {
+    "topic": "agents",
+    "sha256": "694c351cb6c081ab7bf64b8ef265299e1eee3efe25f68b884350ee0ae827ce13"
+  },
+  "the-assistant-that-killed-its-own-optimizations": {
+    "topic": "verify",
+    "sha256": "08e1e081fe04e6239dc0c5b90df07c1275321602acd7e714acefd56dd84d7a01"
+  },
+  "specialized-inference-is-not-a-smaller-llm": {
+    "topic": "verify",
+    "sha256": "a7e480a715b209c817a4b475af1729036addcdf731a6e8be70bec5189daabb4c"
+  },
+  "jev-vs-clef-launch-week-stress-test": {
+    "topic": "verify",
+    "sha256": "378c3fdfe1233afd02cd515ef9c4f746ed1440224603022f93dfa2fda0b33ab7"
+  },
+  "read-the-whole-paper-ai-research-pipelines": {
+    "topic": "knowledge",
+    "sha256": "f9b54a859a22d061b4a64bf95556dfa1b31e0944e27145bc877773a40cfe0348"
+  },
+  "system-one-decision-models-agent-infrastructure": {
+    "topic": "agents",
+    "sha256": "79fca88218fb072796442c37732cfdd2ef34bb579b10cfdca98e3c1055c02d89"
+  },
+  "from-feature-ownership-to-system-ownership": {
+    "topic": "agents",
+    "sha256": "c9f4558d664fd6e740e7dc90ee98031ed074cd25f49f5a36cee18d596153392d"
+  },
+  "from-human-orchestrated-agent-to-autonomous-control-plane": {
+    "topic": "agents",
+    "sha256": "2a733dec0624829e0dcfd7d97be0124d52a0f674e2e48696bd8707d7c364a816"
+  },
+  "jev-vs-generative-models-for-typed-software-decisions": {
+    "topic": "verify",
+    "sha256": "dbe9ef3fed900f64db0dd43ebc701853d69fd4efdaed13bb069a438e38213ff3"
+  },
+  "bm25-machine-queries-and-agent-workspaces": {
+    "topic": "knowledge",
+    "sha256": "37abf3c4d50ee2f86908b01432bebcaf1da3cd5b4dfb658fd9da27e4e941c3f4"
+  },
+  "skill-lifecycle-platform-primitive": {
+    "topic": "agents",
+    "sha256": "aa81378dc4dc37ba1d52fb6da39693d5119849e3d20b8683dd3d409e0c1da472"
+  },
+  "recursive-self-improvement-engineering-problem": {
+    "topic": "verify",
+    "sha256": "7ef0a70d8d794e720cd52fc935bf14d336a57d1f2a709114f70f0543578f5fa5"
+  },
+  "when-ai-use-becomes-infrastructure": {
+    "topic": "agents",
+    "sha256": "2c90fa9b3395b313cd027829a48ee0839bcb5ec6723b3a662b055303c6f9426d"
+  },
+  "fde-intake-like-a-technical-leader": {
+    "topic": "knowledge",
+    "sha256": "3f68982bfebb7405d133f0c1d16ee687f8e13c5d6444dcfcf41282f7157cd232"
+  },
+  "everyone-build-ai-expert-role": {
+    "topic": "agents",
+    "sha256": "66201496ce7c72d2d8d3ba1138c4f11c916338e6886538de6582a8524808523a"
+  },
+  "watch-later-as-a-knowledge-pipeline": {
+    "topic": "knowledge",
+    "sha256": "d6b563ceaa1fd28e4d83176a35ddc76b0ae2c7af9902a99ae6bde1a19d67877d"
+  },
+  "the-change-is-the-unit-of-assurance": {
+    "topic": "verify",
+    "sha256": "0268d3b3c61270f5d3912fe32c40699243d1f4fa462d25a189cd027438577d03"
+  },
+  "the-harness-is-becoming-the-runtime": {
+    "topic": "agents",
+    "sha256": "3ef85d5581784e697a96a52864ca622acda8a3af7af7daac2c06df0c3568c0c8"
+  },
+  "beyond-evals-assurance-model": {
+    "topic": "verify",
+    "sha256": "4842c4847a30cf53d53a8a288970e7af46a5c435bdf98aad25b711d90459683b"
+  },
+  "stop-evaluating-ai-one-response-at-a-time": {
+    "topic": "verify",
+    "sha256": "c02cfe8dbea4684da1049d38d6c9fb53c807bd9df60400e800d9a12659a70c86"
+  },
+  "verification-first-software-engineering": {
+    "topic": "verify",
+    "sha256": "085d30bb2ffa748562581b61406acc22d604a5d8185d46cbc0f479356ace1430"
+  },
+  "new-scarcity-software-engineering": {
+    "topic": "verify",
+    "sha256": "fa0f19bcc01b8a0a9f28811e9a204a411ff58c74f37517628366e654202e3248"
+  },
+  "harness-gap": {
+    "topic": "verify",
+    "sha256": "6e1b8e7949b264b2ad885cf3183bbbfd853c9756c36045dfa1baff094cce07d5"
+  },
+  "organizational-stages-of-ai-adoption": {
+    "topic": "agents",
+    "sha256": "ef06663b6d28d77b15a260f43ad2954a761049d0cf393b0baf8b1bde06065ef2"
+  },
+  "prompts-as-contracts-gpt-5-6-agent-design": {
+    "topic": "agents",
+    "sha256": "9b5aea8bef20a52b5dca6e4f164d7b9c48c64ed89471e64d9ed223be73200bdd"
+  },
+  "evidence-carrying-changes": {
+    "topic": "verify",
+    "sha256": "072a5a7bbb6357e69106ec08347882b27597fae1e46c56257a21947ef804a38b"
+  },
+  "deterministic-runtimes": {
+    "topic": "agents",
+    "sha256": "0c214e19264dd4a3b520a7849529c9e78630c372caa39d067bd8f01dc0425d66"
+  },
+  "first-class-agent-identities": {
+    "topic": "agents",
+    "sha256": "67db23cf92df09f67603abac17ed44a347e4936d2a06ed6cf6c1aa33ce7adb64"
+  },
+  "workflow-agent-deployment": {
+    "topic": "agents",
+    "sha256": "e248506c691ea94f451afad087f5e2d687ec9d1e82897fc1709802eb8b515494"
+  },
+  "fde-principles-production-ai": {
+    "topic": "agents",
+    "sha256": "09928de51a9091477525b9584a63abc280e6101031df88493b931835d1878a35"
+  },
+  "personas-skills-agents-harnesses": {
+    "topic": "agents",
+    "sha256": "0f28d86bf7875857a9aad37abaf5a86d05f24ea3e1cef9b82713d626a89408c7"
+  },
+  "recursive-execution-missing-layer": {
+    "topic": "agents",
+    "sha256": "b69b497043202d0fc7eb8683d9de19a2755e492b489ac318470358cac382127f"
+  },
+  "automatic-harness-synthesis": {
+    "topic": "verify",
+    "sha256": "6eb3f713c8afba8f8be2f4d4f48068283cc507bf06c54c388f3d331796e4903c"
+  },
+  "ai-fde-organizational-learning-systems": {
+    "topic": "knowledge",
+    "sha256": "cc624af754a215ec64d6bc8f143a5b6979e676ffc20a0bb2360a803c0e070bf4"
+  },
+  "ai-native-workflow-redesign": {
+    "topic": "agents",
+    "sha256": "490f7ea2d000283f8e43a2ad97dfbed6a896dbdfb538b9b7c5cf32bd6d297ae7"
+  },
+  "enterprise-ai-workflow-redesign": {
+    "topic": "agents",
+    "sha256": "3da6cfcadda5f4b4cab00e116a32cb5f1e2355be70e9f03fb267faa4c830d1c7"
+  },
+  "build-systems-not-prompts": {
+    "topic": "verify",
+    "sha256": "de1a7dad345b901e4851e488721ec86c14b47762212e500f85c872925731d483"
+  },
+  "deep-research-evidence-workflow": {
+    "topic": "knowledge",
+    "sha256": "823732b9d90a9cccba0573295fd1eccd6e038e20d5607444dccc124e2e1ec671"
+  },
+  "loop-engineering": {
+    "topic": "agents",
+    "sha256": "836673b8a1800925a92cad5fae23867e694128f94e70217fa9d2858502d6db03"
+  },
+  "cloudflare-temporary-accounts-ai-agents": {
+    "topic": "agents",
+    "sha256": "b907b2a29030277518bfb5a102c5b22630ab005dac024e130f293c89d5883d49"
+  },
+  "why-agentic-systems-fail-demo-to-production": {
+    "topic": "verify",
+    "sha256": "a3c0cf0f8840ca22a70fdc9b2c7dc0ffb7f1dd0ddbc3390de00e459ef341bcf4"
+  },
+  "ai-fde-operating-model": {
+    "topic": "agents",
+    "sha256": "2fc9d71b4518ee48d5d5b84a898380106ba7fd460e6fd8e78bf12c2c64325998"
+  },
+  "agents-repeating-service-complexity-crisis": {
+    "topic": "agents",
+    "sha256": "fc10751bc4c96e4e3ac95b0863fd6d400f47e40b5d1a6af8353efe7ddac5d829"
+  },
+  "knowledge-as-source-code": {
+    "topic": "knowledge",
+    "sha256": "7261fb147f737ab6a2a13d4619c72980de5505bcebc79f149de377ade73f96ef"
+  },
+  "mcp-design-best-practices-for-agents": {
+    "topic": "verify",
+    "sha256": "b2ede34982ef69ae9b0ebd21bcfca2050989700e04ec4109182edae759a72952"
+  },
+  "fde-playbook-governed-agentic-adoption": {
+    "topic": "agents",
+    "sha256": "3f6cbfa273d795c887880d057008d95c1aba33f18dd886b839d611187a212f2f"
+  },
+  "microsoft-iq-enterprise-agent-context-layer": {
+    "topic": "knowledge",
+    "sha256": "587408c4c10da3b5c51779e73eb641f200c5f8bec59136e8f2d0ce208a63d951"
+  },
+  "forward-deployed-engineer-enterprise-ai": {
+    "topic": "agents",
+    "sha256": "4b75f366079247ee6570383b2b00fcafec6831e03c0a2a6f97ab6f11c19fef44"
+  },
+  "enterprise-ai-agents-knowledge-layer-beyond-rag": {
+    "topic": "knowledge",
+    "sha256": "b98f396f35113e2ae3dae166d4f6bc2e1d178b82fc7234ea63b80440863682e9"
+  },
+  "stateful-enterprise-cognition": {
+    "topic": "knowledge",
+    "sha256": "b8f3635577947740da0a1d7e9cc636bc5573ebc1df961b3a3e087f920c3474bc"
+  },
+  "enterprise-ai-needs-harness-engineering": {
+    "topic": "agents",
+    "sha256": "63d8ad8997a191bed47bfd0a2ea136e9e51aa88b0fa509306cbb1321736ad58e"
+  },
+  "docs-vs-skills-agent-context-delivery": {
+    "topic": "knowledge",
+    "sha256": "348486e59ee03e43e7adbc3b4c9d69af1cbe3c155b03763d33c49f7cf383ccc3"
+  },
+  "mlops-agent-harness-engineering": {
+    "topic": "agents",
+    "sha256": "9fe1edc185b97c257f4580a12f0ea2f02b0e0f50e8c428600f9f14b6880847b3"
+  },
+  "from-task-automation-to-goal-driven-systems": {
+    "topic": "agents",
+    "sha256": "e27b4abe241def22d5d09ed57f366c29bd874fc40c06da302fbf66af55ae06c1"
+  },
+  "building-an-autonomous-development-loop": {
+    "topic": "agents",
+    "sha256": "48192333d9aeae811fa12761b00c17634f7022d0c3aa1b1264febc9c843c9ac9"
+  },
+  "ai-native-sdlc-proposal": {
+    "topic": "verify",
+    "sha256": "c4ad70a34320e967bccfd63a5e9f559d457ba09c447066518f9ef2229084f33b"
+  },
+  "agent-oriented-clis-teach-themselves": {
+    "topic": "knowledge",
+    "sha256": "e0681373218b814db8eff15ac2fe765f03086d986bb3d3f497e7d64522a7de2a"
+  },
+  "harness-new-model-agent-systems-2026": {
+    "topic": "agents",
+    "sha256": "dcdfde3717c9787e5435ecbb4de422235a5051c2d01411bc2cc1135fe12cb23d"
+  },
+  "rx-lean-agent-kernels-beat-general-coding-frameworks": {
+    "topic": "agents",
+    "sha256": "f8acec0cd2dd4018fcc6e4f98959f1b288e0a982788ddf676fe714d96ac3912b"
+  },
+  "tests-not-silver-bullet-resilience-first-observability": {
+    "topic": "verify",
+    "sha256": "239b4d171dc3c26afbb55bd6ac2e2c807a737f5faaadf9886702d445a445d1a8"
+  },
+  "agency-vs-privilege-high-agency-agents-infrastructure": {
+    "topic": "agents",
+    "sha256": "af980d784fe7ce881ae72f8deb780ca7730c9b7280621d02e1d954476c281990"
+  },
+  "trust-patience-craft-working-modern-agentic-ai": {
+    "topic": "agents",
+    "sha256": "5a4975d197f6a03c47317663eba6415012d8358e2a00ebcafc2ac51118e04c94"
+  },
+  "human-loop-orientation": {
+    "topic": "knowledge",
+    "sha256": "924c8a522cce6827d05ab91af0b0d1cc870e845d976e6b4e05c03910b1c96958"
+  },
+  "personal-software-factory": {
+    "topic": "agents",
+    "sha256": "4940194d9fd9b7493fc87a05f36ccc37aa5b7a7e789c2a58e32f98ae764006ba"
+  },
+  "from-prompting-to-cultivation": {
+    "topic": "knowledge",
+    "sha256": "921fef3204c2c411f297f312ca66e84eecadda2b4060c7e92f302bc8c2b13771"
+  },
+  "personal-operating-systems-micro-apps": {
+    "topic": "agents",
+    "sha256": "209e0546936bdf2afac25385fc3ce71362ff123b221547972015e9b8c6ea0489"
+  },
+  "open-source-after-coding-agents": {
+    "topic": "verify",
+    "sha256": "8ebaafd02bd96a4271f36dbc8f06e12be486b744e8a912ccc4eb9da20233a722"
+  },
+  "evolution-of-ai-coding-agents-autocomplete-to-autonomous-sdlc": {
+    "topic": "agents",
+    "sha256": "8f88e7e8196ddabd3f2bab372968172f30757279f5cf9da076bb89e30bfde37e"
+  },
+  "code-is-the-new-assembly": {
+    "topic": "verify",
+    "sha256": "fc2abb75d8fae0b7baba3bba29b9ed40a423e4fa37c2f6c97e23e159dce5f557"
+  },
+  "the-software-replacement-age": {
+    "topic": "verify",
+    "sha256": "37cbf847846ed0b34ce5c38ff6d399337f6d09e10d6218191d4418d244a7c92a"
+  },
+  "github-copilot-model-selection-guidelines": {
+    "topic": "knowledge",
+    "sha256": "4a75c06e20f438386e0a9420b08ec1c2fb3cee4b1f7a1cfbe2ece7e74935c4a1"
+  },
+  "ai-native-engineering": {
+    "topic": "verify",
+    "sha256": "40b3aef577bae93388f69ff07f37da3acca474749678f43efb5a435e3889dcce"
+  },
+  "authority-first-agent-architecture": {
+    "topic": "agents",
+    "sha256": "8ef057e95b4c189bd4a77c74b437d6f539cdeb06ce61f833485b75c0131a4a94"
+  },
+  "failure-oriented-orchestration": {
+    "topic": "agents",
+    "sha256": "ddb4ae610e08c207b3cdc71875d0a1a6af08d9d864d114ff880e85ba7157f946"
+  },
+  "earned-agent-autonomy": {
+    "topic": "verify",
+    "sha256": "214791567b60cc11b084be3dff573b6c7b4b1a0512a6c4156463f676fee1a0fe"
+  },
+  "agent-execution-contracts": {
+    "topic": "verify",
+    "sha256": "770911e3e18fec4a2be3ddae03aa21ad92c7b9dcdc3606aea98c365e00640500"
+  },
+  "agent-first-software-engineering": {
+    "topic": "agents",
+    "sha256": "2aaf4c2d7783e701086bdcbcb197ded0076e45401526c7717fe4597b3a9a42df"
+  },
+  "typing-code-is-solved": {
+    "topic": "agents",
+    "sha256": "cc55667d479fa8ca48eef373a7f91b783e6d1fb0562a6bc735998c1ee992e48c"
+  },
+  "one-browser-at-a-time-on-a-small-arm64-host": {
+    "topic": "agents",
+    "sha256": "653209207c7637f5796ed81b5c23d52f03479bb4fbceaf81791358a32dc9c7bd"
+  }
+}

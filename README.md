@@ -16,12 +16,12 @@ rMax.AI is an agent-first research lab focused on building, evaluating, and publ
 - inbox/: captured ideas and raw inputs that feed agent workflows.
 - processed/: agent-produced drafts and intermediate artifacts.
 - [Research tooling](docs/researchctl.md) scaffolds commissions and checks staged evidence, citations and figures.
-- notes/: published notes and essays (public output).
+- notes/: note sources and historical editions.
 - research/: longer-form projects, experiments and notebooks.
 - scripts/: helper scripts (e.g., scripts/generate-sitemap.py).
 - docs/: supporting documentation and operational playbooks.
-- images/: site and asset images.
-- index.md / index.html: static site entry points.
+- public/: shared assets served at their original URLs.
+- src/: Astro pages, layouts, components and content collections.
 
 ## Agent workflow (high-level)
 1. Idea captured in inbox/.
@@ -36,12 +36,52 @@ rMax.AI is an agent-first research lab focused on building, evaluating, and publ
 3. Prefer small, testable behaviors with explicit success criteria and recovery paths.
 4. Test changes by running the agent orchestration in a controlled environment or via manual prompt simulations.
 
-## Local preview
+## Publish one article
 
-- This is a static site. Quick local preview:
-  - python -m http.server 8000
-  - Open http://localhost:8000
-- Use scripts/ for maintenance tasks such as sitemap generation.
+Add one file such as `notes/verification-costs.md` and submit it for review.
+
+```markdown
+---
+title: Verification costs
+description: How long does it take to review a proposed change?
+date: 2026-12-30
+topic: verify
+---
+
+Start the article here.
+
+## Results
+
+A reviewer checked **six changes** in thirty minutes.
+```
+
+The filename gives the stable URL `/notes/verification-costs/`. Use lowercase words separated by hyphens. The title, description and ISO date are required. The template supplies the main heading, author (Max) and reading time. Topic is optional and accepts `agents` (default), `knowledge` or `verify`. Set `status: draft` to omit the page from publication. Dates control order, not scheduling. Keep confidential drafts outside this public repository.
+
+A build generates the article, the latest four on the homepage, the full archive used by search and reading tools, both Markdown indexes, the sitemap and RSS. Do not edit the lists, create HTML or add a new entry to `editions.json`.
+
+For local media use `notes/verification-costs/index.md` with assets alongside it. Use one form per slug. The format also accepts the existing metadata in `notes/schema.yaml`. For interactive content use `.mdx` and import a component after the frontmatter. For example, in `notes/verification-costs.mdx` use
+
+```mdx
+import ReviewBudget from '../src/components/ReviewBudget';
+
+<ReviewBudget minutes={30} perReview={5} client:visible />
+```
+
+MDX can execute code at build time. Review imports and expressions like other source code. Ordinary Markdown needs no React components.
+
+## Build and preview
+
+Use Node from `.node-version` and Python 3. Run `npm ci`, then `npm run dev` for local editing. Run `npm test` before merging. This builds the site, runs route and repository checks and compiles disposable Markdown and MDX articles outside the working tree. Run `npm run preview` to serve the tested `dist/`. With Chromium installed, run `node tests/browser.mjs` against that preview. Set `CHROMIUM` to a local executable or `TEST_SITE` to a different preview origin if needed.
+
+### Historical editions
+
+The 87 original Markdown files drive discovery. Their unchanged, hand-typeset HTML editions retain audio, equations, art direction, custom layouts and anchors. `src/lib/editions.json` records their original Markdown digests, reading topics and tie order. Only an exact match uses the historical HTML. Editing an original Markdown file, including its metadata, switches that article to the standard template. Before merging such an edit, carry over any media or custom markup unique to the historical HTML into Markdown or MDX and check its anchors. Standalone pages, companions and the redirect are listed in `src/lib/routes.ts`. Shared assets live in `public/`.
+
+### Deployment
+
+Deploy only the contents of `dist/`. Serve directory indexes and keep the original paths, including article assets. Canonical URLs point to rmax.ai. Preview hosts must keep access controls in place.
+
+The workflow example is inactive. A maintainer with workflow permissions must first copy `docs/site.yml.example` to `.github/workflows/site.yml` and commit it on the migration branch. Check that the pull request build passes. Coordinate the production merge with a repository administrator switching the GitHub Pages source from the root of `main` to GitHub Actions. The root no longer contains a built homepage. The site workflow tests pull requests and deploys a successful push to `main` only. To roll back, revert the migration and restore the old Pages source. Keep preview deployment separate.
 
 ## Contributing
 - Open issues or PRs on GitHub: https://github.com/rmax-ai/rmax-ai.github.io
@@ -66,4 +106,4 @@ rMax.AI is an agent-first research lab focused on building, evaluating, and publ
 - Run a task: `MOON_TOOLCHAIN_FORCE_GLOBALS=true moon run <task>`.
 - `fmt`, `lint`, `test`, and `build` are explicit no-ops for now.
 - Run `MOON_TOOLCHAIN_FORCE_GLOBALS=true moon run check` to aggregate them.
-- Preview remains `python -m http.server 8000`.
+- Use the npm commands above for site builds and previews.

@@ -1,0 +1,14 @@
+---
+import type { Note } from '../lib/notes';
+interface Props { notes: Note[] }
+const { notes } = Astro.props;
+---
+<div class="note-list">
+  {notes.map(({ entry: { data }, url, topic, date, length }) => (
+    <a href={url} class="note-item">
+      <div class="note-title">{data.title}</div>
+      <div class="note-meta" data-topic={topic}>{date} • {length} read</div>
+      <div class="note-desc">{data.description}</div>
+    </a>
+  ))}
+</div>

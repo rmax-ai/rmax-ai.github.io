@@ -27,7 +27,9 @@ htmlcov/
 coverage/
 build/
 dist/
-node_modules/
 .next/
 .svelte-kit/
 .turbo/
+
+node_modules
+.astro

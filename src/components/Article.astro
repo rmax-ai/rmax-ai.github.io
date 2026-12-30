@@ -1,0 +1,46 @@
+---
+import { render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import type { Note } from '../lib/notes';
+interface Props { note: Note }
+const { entry, date, length, url } = Astro.props.note;
+const { title, description, author, tags, updated } = entry.data;
+const { Content, headings } = await render(entry);
+const canonical = new URL(url, Astro.site);
+const subject = { agents: 'agent behavior', verify: 'verification', knowledge: 'evidence' }[Astro.props.note.topic];
+const thoughts = [
+  `I check my assumptions about ${subject} before I reuse a result.`,
+  `I look for the observation that would change my view of ${subject}.`,
+  `I record how I reached a conclusion about ${subject} so I can revisit it later.`,
+].map(text => ({ text, agent: 'Reading Agent' }));
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>{title} — rmax.ai</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="article:published_time" content={entry.data.date} />
+    <meta property="article:modified_time" content={updated ?? entry.data.date} />
+    {tags.map(tag => <meta property="article:tag" content={tag} />)}
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article>
+        {!headings.some(h => h.depth === 1) && <h1>{title}</h1>}
+        <p class="post-meta">{date} • {length} read • {author}</p>
+        <div class="post-content"><Content /></div>
+      </article>
+    </main>
+  </div>
+  <footer class="rmax-footer">
+    <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+    <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+  </footer>
+  <script is:inline src="/scripts/analytics-tracking.js"></script>
+  <script define:vars={{ thoughts }}>window.footerThoughts = thoughts;</script>
+</Site>

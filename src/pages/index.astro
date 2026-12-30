@@ -1,39 +1,17 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+---
+import Site from '../layouts/Site.astro';
+import NoteList from '../components/NoteList.astro';
+import { publishedNotes } from '../lib/notes';
+
+const notes = (await publishedNotes()).slice(0, 4);
+---
+<Site bodyClass="home">
+  <Fragment slot="head">
     <title>RMax.ai — Applied AI research</title>
     <meta name="description" content="Independent research on agent verification and evaluation, reliable multi-agent coordination and evidence engineering at RMax.ai." />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-    <link rel="stylesheet" href="/styles/footer.css">
-    <!-- 100% privacy-first analytics -->
-    <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-    <link rel="icon" href="/images/brand/rmax-avatar.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles/tokens.css">
-    <link rel="stylesheet" href="/styles/site.css">
-    <script src="/scripts/site.js"></script>
-  </head>
-  <body class="home" id="home">
-    <header class="site-header">
-      <div class="frame toolbar">
-        <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
-        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
-        <nav id="site-nav" aria-label="Main navigation">
-          <a href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
-          <a href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
-          <a href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
-          <a href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
-          <a href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
-          <a href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
-        </nav>
-        <button class="theme-toggle" type="button" hidden>
-          <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>Dark mode</span>
-          <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode</span>
-        </button>
-      </div>
-    </header>
-    <main>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </Fragment>
+  <main>
       <section class="hero">
         <div class="frame intro">
           <p class="kicker">Applied AI research</p>
@@ -88,28 +66,7 @@
           <div class="section-title">
             <h2>Research notes</h2>
           </div>
-          <div class="note-list">
-            <a href="/notes/beyond-the-slop-manifesto/" class="note-item">
-              <div class="note-title">Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation</div>
-              <div class="note-meta">December 19, 2026 • 8–9 min read</div>
-              <div class="note-desc">A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.</div>
-            </a>
-            <a href="/notes/ai-native-software-engineering-2027/" class="note-item">
-              <div class="note-title">The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness</div>
-              <div class="note-meta">December 16, 2026 • 20–24 min read</div>
-              <div class="note-desc">When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027.</div>
-            </a>
-            <a href="/notes/codex-swarm-weekend/" class="note-item">
-              <div class="note-title">Building a Codex Swarm in a Weekend: What Broke</div>
-              <div class="note-meta">December 14, 2026 • 5–7 min read</div>
-              <div class="note-desc">Two sockets were enough to demonstrate parallel Codex turns. Lost replies and failed checks showed when the runner had to withhold work.</div>
-            </a>
-            <a href="/notes/what-an-agent-grader-can-prove/" class="note-item">
-              <div class="note-title">What an Agent Grader Can Prove</div>
-              <div class="note-meta">December 13, 2026 • 10–12 min read</div>
-              <div class="note-desc">Twelve synthetic publication runs show which errors a grader must make with limited evidence and how to test whether another observation changes the decision.</div>
-            </a>
-          </div>
+          <NoteList notes={notes} />
           <a class="archive-link" data-simple-event="click_cta" data-simple-cta-id="notes_view_all" href="/notes/">Browse the archive</a>
         </section>
 
@@ -197,16 +154,13 @@
       <a class="analytics-badge" href="https://www.simpleanalytics.com?utm_source=rmax.ai&amp;utm_content=badge" referrerpolicy="origin" target="_blank" rel="noopener"><img src="/images/simple-analytics-badge.svg" alt="Analytics by Simple Analytics" width="168" height="40"></a>
     </footer>
 
-    <script src="/scripts/analytics-tracking.js"></script>
+    <script is:inline src="/scripts/analytics-tracking.js"></script>
 
-    <script>
+    <script is:inline>
       window.footerThoughts = [
         { text: "I refine intent into guarded actions—small steps that respect boundaries and failure modes.", agent: "Orchestration Agent" },
         { text: "I reflect on my own decisions to surface when autonomy should yield to human judgment.", agent: "Reflection Agent" },
         { text: "I summarize complex systems into verifiable contracts so humans and agents can collaborate safely.", agent: "Contract Agent" }
       ];
     </script>
-    <script src="/scripts/footer.js"></script>
-    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade"/></noscript>
-  </body>
-</html>
+</Site>
