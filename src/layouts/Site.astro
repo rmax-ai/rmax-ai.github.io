@@ -17,6 +17,7 @@ const { bodyClass } = Astro.props;
     <link rel="stylesheet" href="/styles/tokens.css" />
     <link rel="stylesheet" href="/styles/site.css" />
     <script is:inline src="/scripts/site.js"></script>
+    <slot name="head-end" />
   </head>
   <body class={bodyClass} id={bodyClass === 'home' ? 'home' : undefined}>
     <Header />

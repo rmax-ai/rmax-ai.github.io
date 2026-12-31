@@ -34,6 +34,14 @@ class SiteTest(unittest.TestCase):
                     self.assertIn(f'"/{asset}"', html)
                     self.assertTrue((ROOT / asset).is_file())
 
+    def test_observatory_is_home_only(self):
+        for asset in ("styles/observatory.css", "scripts/observatory.js"):
+            self.assertTrue((ROOT / asset).is_file())
+            self.assertEqual(HOME.count(f'"/{asset}"'), 1)
+            self.assertNotIn(asset, (ROOT / "notes/index.html").read_text())
+        self.assertIn('<canvas class="observatory" aria-hidden="true" hidden', HOME)
+        self.assertIn('<button class="hero-motion" type="button" hidden', HOME)
+
     def test_latest_notes_follow_the_archive(self):
         archive = note_links((ROOT / "notes/index.html").read_text())
         self.assertGreater(len(archive), 5)

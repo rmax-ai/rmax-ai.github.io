@@ -11,6 +11,10 @@ const notes = (await publishedNotes()).slice(0, 4);
     <meta name="description" content="Independent research on agent verification and evaluation, reliable multi-agent coordination and evidence engineering at RMax.ai." />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </Fragment>
+  <Fragment slot="head-end">
+    <link rel="stylesheet" href="/styles/observatory.css" />
+    <script is:inline defer src="/scripts/observatory.js"></script>
+  </Fragment>
   <main>
       <section class="hero">
         <div class="frame intro">
@@ -30,6 +34,11 @@ const notes = (await publishedNotes()).slice(0, 4);
             </a>
           </div>
         </div>
+        <canvas class="observatory" aria-hidden="true" hidden></canvas>
+        <button class="hero-motion" type="button" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>
+          <span>Play · 12s</span>
+        </button>
       </section>
       <div class="frame">
         <section id="research" class="band">

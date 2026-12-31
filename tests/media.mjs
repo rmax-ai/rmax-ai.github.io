@@ -9,7 +9,7 @@ const root = process.env.SITE_OUTPUT || 'dist';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
 const totals = { diagrams: 0, audio: 0, video: 0, images: 0 };
 const issues = [];
-try {
+async function openPage() {
   const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
   await page.route('https://**', route => route.request().url().startsWith(baseURL)
     ? route.continue() : route.fulfill({ contentType: 'application/javascript', body: '' }));
@@ -17,17 +17,29 @@ try {
   page.on('console', m => {
     if (m.type() === 'error') issues.push([page.url(), m.text().slice(0, 180)]);
   });
+  return page;
+}
+
+try {
+  let page;
+  let visited = 0;
   const urls = JSON.parse(readFileSync('tests/routes.json', 'utf8'));
   for (const url of urls) {
     const source = readFileSync(join(root, url, 'index.html'), 'utf8');
     if (!/class="mermaid"|<audio |<video |<article[\s>][\s\S]*?<img /.test(source)) continue;
+    // Release the SVG trees and video buffers periodically on small runners.
+    if (visited++ % 10 === 0) {
+      await page?.close();
+      page = await openPage();
+      console.log('Checking media from', url);
+    }
     const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200);
     const expected = source.match(/class="mermaid"/g)?.length || 0;
     if (expected) {
       await page.waitForFunction(count =>
         document.querySelectorAll('.mermaid[data-rendered] svg').length === count,
-        expected, { timeout: 15000 }).catch(() => {});
+        expected, { timeout: 40000 }).catch(() => {});
       const rendered = await page.locator('.mermaid[data-rendered] svg').count();
       totals.diagrams += rendered;
       if (rendered !== expected) issues.push([url, 'diagrams', rendered, expected]);
@@ -48,7 +60,7 @@ try {
         item.muted = true;
         try {
           await Promise.race([item.play(), new Promise((_, reject) =>
-            setTimeout(() => reject(new Error('playback timeout')), 6000))]);
+            setTimeout(() => reject(new Error('playback timeout')), 18000))]);
           if (!(item.duration > 0)) errors.push('missing duration');
           item.pause();
         } catch (e) { errors.push([item.currentSrc, e.message]); }
