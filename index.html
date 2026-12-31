@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="/styles/tokens.css">
     <link rel="stylesheet" href="/styles/site.css">
     <script src="/scripts/site.js"></script>
+    <link rel="stylesheet" href="/styles/observatory.css">
+    <script defer src="/scripts/observatory.js"></script>
   </head>
   <body class="home" id="home">
     <header class="site-header">
@@ -52,6 +54,11 @@
             </a>
           </div>
         </div>
+        <canvas class="observatory" aria-hidden="true" hidden></canvas>
+        <button class="hero-motion" type="button" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>
+          <span>Play · 12s</span>
+        </button>
       </section>
       <div class="frame">
         <section id="research" class="band">

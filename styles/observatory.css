@@ -1,0 +1,52 @@
+/* Replace the original backdrop only after the first frame paints. */
+.hero.has-observatory::before { content: none; }
+.observatory {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(100%, 1700px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 86%;
+  pointer-events: none;
+}
+.hero-motion {
+  position: absolute;
+  bottom: 23px;
+  right: max(4%, calc((100% - 1240px) / 2));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #ffffff73;
+  border-radius: 24px;
+  color: white;
+  background: #0b1421c9;
+  backdrop-filter: blur(8px);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.hero-motion:hover { background: #172a38; }
+.hero-motion:focus-visible { outline: 2px solid white; box-shadow: 0 0 0 7px #0b1421; }
+
+@media (min-width: 1701px) {
+  .observatory { right: calc(50% - 850px); mask-image: linear-gradient(90deg, transparent, black 20%, black 95%, transparent); }
+}
+@media (max-width: 1140px) {
+  .observatory { mask-image: linear-gradient(90deg, transparent 23%, black 60%); }
+}
+@media (max-width: 940px) {
+  .observatory { object-position: 77% 85%; mask-image: linear-gradient(90deg, transparent 29%, black 65%); }
+}
+@media (max-width: 740px) {
+  .observatory {
+    top: auto;
+    height: min(55vw, 340px);
+    object-position: 88% bottom;
+    mask-image: linear-gradient(transparent, black 21%);
+  }
+  .hero-motion { bottom: 12px; right: 5%; height: 44px; min-width: 44px; padding: 0 11px; }
+}
