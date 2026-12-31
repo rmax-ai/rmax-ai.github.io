@@ -1,0 +1,178 @@
+[
+  {
+    "label": "desktop-light",
+    "viewport": [
+      1280,
+      900
+    ],
+    "theme": "light",
+    "closed": {
+      "x": 102.40625,
+      "y": 2284.265625,
+      "width": 1075.1875,
+      "height": 726.578125,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "scrollHeight": 3627,
+      "detailsOpen": false,
+      "summaryFont": "14.4px",
+      "pFont": "17px"
+    },
+    "open": {
+      "x": 102.40625,
+      "y": 2284.265625,
+      "width": 1075.1875,
+      "height": 965.328125,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "scrollHeight": 3866,
+      "detailsOpen": true,
+      "summaryFont": "14.4px",
+      "pFont": "17px"
+    },
+    "keyboard_focus": {
+      "ok": true,
+      "tag": "SUMMARY",
+      "focusVisible": false
+    },
+    "reclosed": {
+      "open": false
+    },
+    "files": [
+      "about-desktop-light-closed.png",
+      "about-desktop-light-open.png"
+    ]
+  },
+  {
+    "label": "desktop-dark",
+    "viewport": [
+      1280,
+      900
+    ],
+    "theme": "dark",
+    "closed": {
+      "x": 102.40625,
+      "y": 2284.265625,
+      "width": 1075.1875,
+      "height": 726.578125,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "scrollHeight": 3627,
+      "detailsOpen": false,
+      "summaryFont": "14.4px",
+      "pFont": "17px"
+    },
+    "open": {
+      "x": 102.40625,
+      "y": 2284.265625,
+      "width": 1075.1875,
+      "height": 965.328125,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "scrollHeight": 3866,
+      "detailsOpen": true,
+      "summaryFont": "14.4px",
+      "pFont": "17px"
+    },
+    "keyboard_focus": {
+      "ok": true,
+      "tag": "SUMMARY",
+      "focusVisible": true
+    },
+    "reclosed": {
+      "open": false
+    },
+    "files": [
+      "about-desktop-dark-closed.png",
+      "about-desktop-dark-open.png"
+    ]
+  },
+  {
+    "label": "mobile-light",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "closed": {
+      "x": 19.5,
+      "y": 3073.6875,
+      "width": 351,
+      "height": 788.078125,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 4649,
+      "detailsOpen": false,
+      "summaryFont": "14.4px",
+      "pFont": "16px"
+    },
+    "open": {
+      "x": 19.5,
+      "y": 3073.6875,
+      "width": 351,
+      "height": 1134.4375,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 4995,
+      "detailsOpen": true,
+      "summaryFont": "14.4px",
+      "pFont": "16px"
+    },
+    "keyboard_focus": {
+      "ok": true,
+      "tag": "SUMMARY",
+      "focusVisible": true
+    },
+    "reclosed": {
+      "open": false
+    },
+    "files": [
+      "about-mobile-light-closed.png",
+      "about-mobile-light-open.png"
+    ]
+  },
+  {
+    "label": "mobile-dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "closed": {
+      "x": 19.5,
+      "y": 3073.6875,
+      "width": 351,
+      "height": 788.078125,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 4649,
+      "detailsOpen": false,
+      "summaryFont": "14.4px",
+      "pFont": "16px"
+    },
+    "open": {
+      "x": 19.5,
+      "y": 3073.6875,
+      "width": 351,
+      "height": 1134.4375,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 4995,
+      "detailsOpen": true,
+      "summaryFont": "14.4px",
+      "pFont": "16px"
+    },
+    "keyboard_focus": {
+      "ok": true,
+      "tag": "SUMMARY",
+      "focusVisible": true
+    },
+    "reclosed": {
+      "open": false
+    },
+    "files": [
+      "about-mobile-dark-closed.png",
+      "about-mobile-dark-open.png"
+    ]
+  }
+]
