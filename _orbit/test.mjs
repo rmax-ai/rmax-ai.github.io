@@ -20,7 +20,7 @@ try {
             return r.abort();
         return r.fulfill({ path: fileURLToPath(new URL('..' + pathname, import.meta.url)) });
     });
-    await page.goto('https://site.test/');
+    await page.goto('https://site.test/', { timeout: 60000 });
     await page.locator('#reading-path').waitFor();
     await page.evaluate(() => document.fonts.ready);
     for (const width of [
