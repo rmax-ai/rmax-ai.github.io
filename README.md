@@ -71,7 +71,7 @@ MDX can execute code at build time. Review imports and expressions like other so
 
 ## Build and preview
 
-Use Node from `.node-version` and Python 3. Run `npm ci`, then `npm run dev` for local editing. Run `npm test` before merging. This builds the site, runs route and repository checks and compiles disposable Markdown and MDX articles outside the working tree. Run `npm run preview` to serve the tested `dist/`. With Chromium installed, run `node tests/browser.mjs` for reading tools and `node tests/media.mjs` for diagram rendering, image decoding and media playback. Set `CHROMIUM` to a local executable or `TEST_SITE` to a different preview origin if needed.
+Use Node from `.node-version` and Python 3. Run `npm ci`, then `npm run dev` for local editing. Run `npm test` before merging. This builds the site, runs route and repository checks and compiles disposable Markdown and MDX articles outside the working tree. Run `npm run preview` to serve the tested `dist/`. Run `npx --no-install playwright-core install --only-shell chromium` once if Chromium is missing. Run `node tests/preview.mjs` after `npm test` to serve the build temporarily and check the homepage animation, navigation, reading tools, mobile layout, diagrams, images and playback. Set `CHROMIUM` to use a local executable. To test an existing server, set `TEST_SITE` and run `node tests/browser.mjs` and `node tests/media.mjs` individually.
 
 ### Media in articles
 
@@ -104,7 +104,11 @@ Companion articles live in `src/content/`. Astro pages and the historical redire
 
 Deploy only the contents of `dist/`. Serve directory indexes and keep the original paths, including article assets. Canonical URLs point to rmax.ai. Preview hosts must keep access controls in place.
 
-The workflow example is inactive. A maintainer with workflow permissions must first copy `docs/site.yml.example` to `.github/workflows/site.yml` and commit it on the migration branch. Check that the pull request build passes. Coordinate the production merge with a repository administrator switching the GitHub Pages source from the root of `main` to GitHub Actions. The root no longer contains a built homepage. The site workflow tests pull requests and deploys a successful push to `main` only. To roll back, revert the migration and restore the old Pages source. Keep preview deployment separate.
+[Static site](.github/workflows/site.yml) builds and tests pull requests and pushes to `migrate/astro-mdx` and `main`. Only a successful push to `main` uploads the tested `dist/` artifact and deploys to the `github-pages` environment. Keep action revisions pinned to full commit SHAs.
+
+For the initial cutover, wait for the site owner's explicit production approval. Coordinate switching the GitHub Pages source from the root of `main` to GitHub Actions with the migration merge. Keep the custom domain and DNS unchanged. Check the deployment run, homepage, article media, archive, RSS and sitemap. If the migration needs to be rolled back, restore the pre-migration site on `main` and restore the old Pages source. Preview deployments remain separate.
+
+After cutover, publish a note by merging the one-file change above after review and passing checks. The workflow rebuilds all indexes and deploys automatically.
 
 ## Contributing
 - Open issues or PRs on GitHub: https://github.com/rmax-ai/rmax-ai.github.io
