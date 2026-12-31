@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
+import { sitePage } from './site-page.mjs';
 
 const baseURL = process.env.TEST_SITE || 'http://127.0.0.1:4321';
 const root = process.env.SITE_OUTPUT || 'dist';
@@ -10,9 +11,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
 const totals = { diagrams: 0, audio: 0, video: 0, images: 0 };
 const issues = [];
 async function openPage() {
-  const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
-  await page.route('https://**', route => route.request().url().startsWith(baseURL)
-    ? route.continue() : route.fulfill({ contentType: 'application/javascript', body: '' }));
+  const page = await sitePage(browser, baseURL);
   page.on('pageerror', e => issues.push([page.url(), e.message]));
   page.on('console', m => {
     if (m.type() === 'error') issues.push([page.url(), m.text().slice(0, 180)]);
@@ -35,6 +34,10 @@ try {
     }
     const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200);
+    if (source.includes('id="substack-cta-container"')) {
+      const iframe = page.locator('#substack-cta-container iframe');
+      assert.equal(await iframe.getAttribute('src'), 'https://rmax.substack.com/embed', url);
+    }
     const expected = source.match(/class="mermaid"/g)?.length || 0;
     if (expected) {
       await page.waitForFunction(count =>

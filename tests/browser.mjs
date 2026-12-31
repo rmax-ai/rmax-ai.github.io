@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { sitePage } from './site-page.mjs';
 
 const baseURL = process.env.TEST_SITE || 'http://127.0.0.1:4321';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
 try {
-  const page = await browser.newPage({ baseURL, reducedMotion: 'reduce', colorScheme: 'light' });
+  const page = await sitePage(browser, baseURL, { colorScheme: 'light' });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => {
     if (r.url().startsWith(baseURL) && r.status() >= 400) errors.push(r.url());
   });
-  await page.route('https://**', route => route.request().url().startsWith(baseURL)
-    ? route.continue() : route.fulfill({ contentType: 'application/javascript', body: '' }));
   page.setDefaultTimeout(20000);
   const dialog = page.locator('dialog[open]');
   const close = async () => {
