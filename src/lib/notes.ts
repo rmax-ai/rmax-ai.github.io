@@ -1,8 +1,4 @@
 import { getCollection } from 'astro:content';
-import editions from './editions.json';
-
-const originals = new Map(Object.entries(editions));
-const order = new Map([...originals.keys()].map((key, i) => [key, i]));
 const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export async function publishedNotes() {
@@ -19,16 +15,15 @@ export async function publishedNotes() {
     }
     if (sources.has(slug)) throw new Error('Duplicate route: ' + sources.get(slug) + ' and ' + id);
     sources.set(slug, id);
-    const original = originals.get(slug);
     const words = entry.body?.trim().split(/\s+/).length ?? 0;
     return {
-      entry, slug, url, original,
-      topic: data.topic ?? original?.topic ?? 'agents',
+      entry, slug, url,
+      topic: data.topic ?? 'agents',
       date: format.format(new Date(data.date)),
       length: data.reading_time?.replace(/ read$/, '') ?? Math.max(1, Math.ceil(words / 220)) + ' min',
     };
   }).sort((a, b) => b.entry.data.date.localeCompare(a.entry.data.date)
-    || (order.get(a.slug) ?? Infinity) - (order.get(b.slug) ?? Infinity)
+    || a.entry.data.order - b.entry.data.order
     || a.slug.localeCompare(b.slug));
 }
 

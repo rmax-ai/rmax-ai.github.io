@@ -18,12 +18,14 @@ const supplements = new Set([
 export async function getStaticPaths() {
   const paths = [];
   for (const { slug, entry } of await publishedNotes()) {
+    // The historical index.md download follows the article's single source.
+    paths.push({ params: { slug, asset: 'index.md' }, props: { file: 'notes/' + entry.id } });
     if (!entry.id.includes('/')) continue;
     const cwd = 'notes/' + slug;
     for (const asset of globSync('**/*', { cwd })) {
       const file = cwd + '/' + asset;
-      const supplement = supplements.has(file) || entry.id === slug + '/' + asset && asset === 'index.md';
-      if (!supplement && !/\.(svg|png|jpe?g|webp|gif|mp3|ogg|mp4|pdf|css)$/i.test(asset)) continue;
+      const supplement = supplements.has(file);
+      if (!supplement && !/\.(svg|png|jpe?g|webp|gif|mp3|ogg|mp4|vtt|pdf|css)$/i.test(asset)) continue;
       if (!lstatSync(file).isFile()) continue;
       paths.push({ params: { slug, asset }, props: { file } });
     }
@@ -32,5 +34,5 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = ({ props: { file } }) => new Response(readFileSync(file), {
-  headers: { 'Content-Type': lookup(file) || 'text/plain' },
+  headers: { 'Content-Type': file.endsWith('.mdx') ? 'text/markdown; charset=utf-8' : lookup(file) || 'text/plain' },
 });

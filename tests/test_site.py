@@ -82,3 +82,38 @@ class SiteTest(unittest.TestCase):
                 self.assertIn(f"]({url})", text)
         self.assertFalse((ROOT / "processed").exists())
         self.assertFalse((ROOT / "inbox").exists())
+
+    def test_article_sources_and_media(self):
+        # The former HTML editions must never become an alternative input.
+        for folder in ("notes", "src", "public"):
+            self.assertFalse(list((SOURCE / folder).rglob("*.html")))
+        archive = note_links((ROOT / "notes/index.html").read_text())
+        for url in archive:
+            with self.subTest(article=url):
+                slug = url.strip("/").split("/")[-1]
+                page = ROOT / url.lstrip("/")
+                candidates = [SOURCE / "notes" / name for name in
+                              (slug + ".md", slug + ".mdx", slug + "/index.md", slug + "/index.mdx")]
+                sources = [file for file in candidates if file.is_file()]
+                self.assertEqual(len(sources), 1)
+                self.assertEqual((page / "index.md").read_bytes(), sources[0].read_bytes())
+                html = (page / "index.html").read_text()
+                self.assertEqual(len(re.findall(r"<h1\b", html)), 1)
+                self.assertIn(f'href="https://rmax.ai{url}"', html)
+                self.assertIn("window.footerThoughts", html)
+
+        totals = dict(mermaid=0, audio=0, video=0, figure=0)
+        for file in ROOT.rglob("index.html"):
+            html = file.read_text()
+            totals["mermaid"] += html.count('class="mermaid"')
+            for tag in ("audio", "video", "figure"):
+                totals[tag] += len(re.findall(fr"<{tag}\b", html))
+            for src in re.findall(r'<(?:source|img|video|audio)\b[^>]*?\s(?:src|srcset)="([^"]+)"', html):
+                if src.startswith(("https://", "http://", "data:", "//")):
+                    continue
+                for candidate in src.split(","):
+                    path = candidate.split()[0].split("?")[0].split("#")[0]
+                    self.assertTrue(((ROOT if path.startswith("/") else file.parent)
+                                     / path.lstrip("/")).is_file(), (file, path))
+        for kind, count in dict(mermaid=186, audio=8, video=2, figure=45).items():
+            self.assertGreaterEqual(totals[kind], count, kind)

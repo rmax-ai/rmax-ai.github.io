@@ -1,0 +1,35 @@
+---
+import Site from "../../../../layouts/Site.astro";
+import Footer from "../../../../components/Footer.astro";
+import Newsletter from "../../../../components/Newsletter.astro";
+import Body from "../../../../content/notes/codex-swarm-weekend/evidence/evidence.mdx";
+const thoughts = [
+  "I keep the intermediate reply alongside the final one.",
+  "I can trace the result back to its mission.",
+  "I count the jobs reconciled in the run that actually happened.",
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>Codex Swarm experiment evidence — rmax.ai</title>
+    <meta content="Steering measurements, mission outcomes, and queue tests from the Codex Swarm weekend experiments." name="description"/>
+    <meta content="Max" name="author"/>
+    <link href="https://rmax.ai/notes/codex-swarm-weekend/evidence/" rel="canonical"/>
+    <meta content="Codex Swarm experiment evidence" property="og:title"/>
+    <meta content="Steering measurements, mission outcomes, and queue tests from the Codex Swarm weekend experiments." property="og:description"/>
+    <meta content="https://rmax.ai/notes/codex-swarm-weekend/evidence/" property="og:url"/>
+    <meta content="article" property="og:type"/>
+    <meta content="summary" name="twitter:card"/>
+    <meta content="2026-12-14" property="article:published_time"/>
+    <meta content="2026-12-14" property="article:modified_time"/>
+    <link href="/styles/substack-cta.css" rel="stylesheet"/>
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article><Body /></article>
+
+      <Newsletter />
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

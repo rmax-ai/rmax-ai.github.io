@@ -1,0 +1,9 @@
+---
+interface Props { id: string; language: string; source: string }
+const { id, language, source } = Astro.props;
+// Keep published links to individual lines stable.
+const lines = source.trim().split('\n').map((line, i) => ({ line, anchor: id + '-' + (i + 1) }));
+---
+<div class="sourceCode" id={id}>
+  <pre class={`sourceCode ${language}`}><code class={`sourceCode ${language}`}>{lines.map(({ anchor, line }, i) => <>{i > 0 && '\n'}<span id={anchor}><a href={'#' + anchor} aria-hidden="true" tabindex="-1"></a>{line}</span></>)}</code></pre>
+</div>

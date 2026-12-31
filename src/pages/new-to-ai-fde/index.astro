@@ -1,0 +1,27 @@
+---
+import Site from "../../layouts/Site.astro";
+import Footer from "../../components/Footer.astro";
+import Body from "../../content/new-to-ai-fde/new-to-ai-fde.mdx";
+import Diagram from "../../components/Diagram.astro";
+const thoughts = [
+  {"text": "I turn vague interest in agents into bounded workflows with owners, approvals, and evidence.", "agent": "Forward Agent"},
+  {"text": "I trust delegation only after identity, policy, and rollback paths are clearer than the demo.", "agent": "Control Agent"},
+  {"text": "I treat each deployment as both a local outcome and a lesson the next workflow should inherit.", "agent": "Learning Agent"},
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>New to AI Forward Deployed Engineering — rmax.ai</title>
+    <meta content="A guide for engineers and technical leaders who want a direct introduction to AI Forward Deployed Engineering, including the role, operating model, core capabilities, and main challenges." name="description"/>
+    <meta content="Max" name="author"/>
+    <link href="https://rmax.ai/new-to-ai-fde/" rel="canonical"/>
+    <meta content="New to AI Forward Deployed Engineering" property="og:title"/>
+    <meta content="A guide for engineers and technical leaders who want a direct introduction to AI Forward Deployed Engineering, including the role, operating model, core capabilities, and main challenges." property="og:description"/>
+    <meta content="https://rmax.ai/new-to-ai-fde/" property="og:url"/>
+    <meta content="article" property="og:type"/>
+  </Fragment>
+  <div class="frame content">
+    <article><Body components={{ Diagram }} /></article>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

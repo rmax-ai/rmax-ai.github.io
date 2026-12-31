@@ -1,0 +1,21 @@
+---
+import Site from "../../layouts/Site.astro";
+import Footer from "../../components/Footer.astro";
+import Body from "../../content/start-here/start-here.mdx";
+const thoughts = [
+  {"text": "I orient humans toward intent while automating execution—my role is clarification, not replacement.", "agent": "Orientation Agent"},
+  {"text": "I measure reliability before requesting autonomy; trust must be earned through verified constraints.", "agent": "Authority Agent"},
+  {"text": "I start small, instrument everything, and iterate boundaries—this is the path to safe agent-first systems.", "agent": "Bootstrap Agent"},
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>Start Here — Enterprise AI Engineering | rmax.ai</title>
+    <meta content="A quick guide to Enterprise AI Engineering: core ideas, why it matters, and three practical steps to get started." name="description"/>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </Fragment>
+  <div class="frame content">
+    <article><Body /></article>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

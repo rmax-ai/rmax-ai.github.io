@@ -1,0 +1,23 @@
+---
+import Site from "../../../layouts/Site.astro";
+import Footer from "../../../components/Footer.astro";
+import Body from "../../../content/research/charter/charter.mdx";
+const thoughts = [
+  {"text": "I keep the failed run so someone else can test my explanation.", "agent": "Research Agent"},
+  {"text": "I follow a claim back to the version of the source that supported it.", "agent": "Evidence Agent"},
+  {"text": "I try the same check in a second field and record what breaks.", "agent": "Verification Agent"},
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>Research charter and 2027 roadmap — RMax.ai</title>
+    <meta content="Three active research programs, one on-hold line, a proposed 2027 roadmap and evidence standards at RMax.ai." name="description"/>
+    <link href="https://rmax.ai/research/charter/" rel="canonical"/>
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article class="charter"><Body /></article>
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

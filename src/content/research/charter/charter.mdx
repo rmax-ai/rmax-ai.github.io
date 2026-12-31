@@ -1,0 +1,128 @@
+<div class="research-label">RMax.ai · 2027 programme · Version 1.1 · 14 December 2026</div>
+
+<h1>Research charter</h1>
+
+<p class="lead">Which methods for verifying, coordinating and updating agent systems remain useful as tasks, models and evidence change?</p>
+
+RMax.ai is an independent applied research lab. We prioritize reproducible experiments over multiplying research topics. A useful result is a method another engineer can test, together with evidence of its limitations.
+
+<nav class="contents" aria-label="Charter sections"> <a href="#lines">Active programs</a><a href="#on-hold">On hold</a><a href="#roadmap">2027 roadmap</a><a href="#independence">Domain independence</a><a href="#standards">Evidence standards</a> </nav>
+
+<h2 id="lines">Three active research programs</h2>
+
+These are distinct research questions, not separate products. Verification determines what can be accepted; coordination studies how work is organized and executed; knowledge and evidence engineering preserves the justification for decisions when sources change.
+
+<section>
+
+<span class="research-label">Priority 1 · Core</span>
+
+### [Verification & Evaluation Engineering](/research/#verification-and-evaluation-engineering)
+
+Merge the prior Verification and Agent Evaluation lines. Independently test claims, calibrate graders, detect hidden regressions and report false acceptance, false rejection, counterexamples and reviewer cost. Favor measurable coverage over more verification machinery.
+
+</section>
+
+<section>
+
+<span class="research-label">Priority 2 · Core</span>
+
+### [Agent Systems & Coordination Engineering](/research/#agent-systems-and-coordination-engineering)
+
+Expand the former Harness line with coordination research. Study durable execution, explicit authority, worker dependencies, collaboration, failure recovery and safe policy adaptation. [Swarm Lab](/research/#swarm-lab) is an exploratory test bed: compare solo and multi-agent policies on controlled tasks, distinguish assigned topology from actual interaction, and test proposed improvements on unseen problems. Parallel execution alone does not demonstrate emergence.
+
+</section>
+
+<section>
+
+<span class="research-label">Priority 3 · Scoped</span>
+
+### [Knowledge & Evidence Engineering](/research/#knowledge-and-evidence-engineering)
+
+Retain a narrower mandate: provenance, source correction, evidence dependencies and revision of affected conclusions. Focus on an independently verified evidence-revision experiment and infrastructure reused by other programs. A general-purpose knowledge platform is not an active commitment.
+
+</section>
+
+<h2 id="on-hold">On hold and consolidation decisions</h2>
+
+<section>
+
+### [Agent Workflow Engineering](/research/#agent-workflow-engineering) · standalone program on hold
+
+Workflow-centered tool design remains useful, but its decisions, approvals and recovery methods overlap systems engineering and verification. Retain the previous articles, experiments and proposals. Defer the standalone API-versus-workflow-tools study until a distinct falsifiable question, independent cross-domain cases and a bounded budget justify its opportunity cost.
+
+</section>
+
+**Mapping from v1.0:** Verification + Agent Evaluation → Verification & Evaluation; Agent Harness + proposed Agent Coordination → Agent Systems & Coordination; Knowledge and Evidence → retained and scoped; Agent Workflow → on hold as a standalone line. Previous publications remain intact and old research-index links keep working.
+
+<h2 id="roadmap">Proposed 2027 roadmap</h2>
+
+One main experiment per quarter. Every study must produce a reusable, independently checkable result. These are planned tests—not evidence that the anticipated effects have occurred.
+
+<section>
+
+<span class="research-label">Q1 · January–March · Verification & Evaluation</span>
+
+### Which agent failures do graders miss?
+
+Compare response, final-state and trace graders against independently labeled synthetic tasks, alternative valid solutions and deliberately seeded faults. Freeze cases, grader versions and adjudication. Measure false acceptance, false rejection, presentation sensitivity and reviewer cost.
+
+**Release** · Annotated cases, executable graders and a calibration matrix.
+
+</section>
+
+<section>
+
+<span class="research-label">Q2 · April–June · Agent Systems & Coordination</span>
+
+### When does a swarm outperform solo execution?
+
+Compare solo agents, fixed parallel decomposition and dependency-aware coordination across synthetic software tasks with different coupling and dependency depth. Introduce requirement changes; use identical independent acceptance checkpoints, pinned models, accounted cost and observed artifact-consumption traces. Test patterns through controlled interventions, not observational rankings alone.
+
+**Release** · Reproducible task families, a trace schema, paired baseline results and an initial coordination-pattern atlas, including negative findings.
+
+</section>
+
+<section>
+
+<span class="research-label">Q3 · July–September · Knowledge & Evidence</span>
+
+### When evidence changes, which conclusions must change?
+
+Correct or revoke synthetic records after decisions have been recorded. Compare overwriting summaries with versioned dependency-aware evidence against an independent reference. Test one separately authored second problem family before claiming transfer. Measure missed revisions, unnecessary re-evaluation, stale answers and review effort.
+
+**Release** · Evidence fixtures, a revision-propagation benchmark and a qualified transfer report.
+
+</section>
+
+<section>
+
+<span class="research-label">Q4 · October–December · Systems + Verification</span>
+
+### Can a coordinator improve without hiding regressions?
+
+Use observed failures to propose versioned changes to scheduling, delegation or recovery. Compare each proposal with a frozen baseline on unseen workloads. Keep the evaluator, spend limits, approval rules and release authority outside the modifying agent’s control. Reject critical violations and retain negative results.
+
+**Release** · Reproducible comparisons, explicit decisions, rollback evidence and a year-end review.
+
+</section>
+
+<h2 id="independence">Domain independence policy</h2>
+
+Choose tasks for the structural properties they test, not to showcase one industry. Start with independent synthetic booking, inventory, software-delivery and configuration examples. Life-sciences and employer-specific material remain outside this research program.
+
+- **Independent origin.** Use public, appropriately licensed or synthetic sources. Record origins, licenses and transformations. Never recreate confidential cases by changing names.
+- **Separate workspaces.** Keep accounts, repositories, compute, credentials, memory and logs independent of employer and client environments; exclude unpublished code, workflows, prompts and evaluation assets.
+- **Review before release.** Audit artifact provenance and publication rights. Hold material with uncertain ownership or disclosure rights.
+- **Test portability.** State task descriptors, assumptions and domain rules. A single-domain result stays a case study. Test independently in another setting before claiming transfer.
+
+<h2 id="standards">Evidence standards and priorities</h2>
+
+Every active project needs one primary program, a falsifiable hypothesis, baseline, independent acceptance cases, expected failures, budget, stop rule and minimum useful result. Reuse an existing fixture before creating a new project. Label untested ideas as proposals.
+
+For multi-agent comparisons record the starting revision, seeds, exact model and runtime versions, planned versus observed coordination, failures, actual token use and latency. Apply the same external checks at the same requirement-change checkpoints. Unknown usage or uncertain dispatch is not a success or a zero-cost result.
+
+The experimental controller cannot rewrite protected graders, spending limits or release gates. Bounded offline trials may be proposed; live model runs require separately authorized scope, account and budget. Human review controls public claims and promotion of self-modifying changes.
+
+Reassess the portfolio quarterly, including the opportunity cost of on-hold topics. Record priority changes and negative results in version control.
+
+[Explore the programs and technical notes →](/research/)

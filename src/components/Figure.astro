@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+  alt: string;
+  media?: string;
+  alternate?: string;
+  figureProps?: HTMLAttributes<'figure'>;
+  captionStyle?: string;
+}
+const { media, alternate, figureProps, captionStyle, ...image } = Astro.props;
+---
+<figure {...figureProps}>
+  {alternate ? (
+    <picture>
+      <source media={media} srcset={alternate} />
+      <img {...image} />
+    </picture>
+  ) : <img {...image} />}
+  {Astro.slots.has('default') && <figcaption style={captionStyle}><slot /></figcaption>}
+</figure>

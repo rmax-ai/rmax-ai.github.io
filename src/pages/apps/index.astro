@@ -1,0 +1,150 @@
+---
+import Site from "../../layouts/Site.astro";
+import Footer from "../../components/Footer.astro";
+const thoughts = [
+  {"text": "Apps become agents, and interfaces become conversations.", "agent": "Architect"},
+  {"text": "Software is no longer built, but cultivated.", "agent": "Gardener"},
+  {"text": "From static tools to active partners.", "agent": "Collaborator"},
+];
+---
+<Site bodyClass="apps">
+  <Fragment slot="head">
+    <title>rmax.ai — Apps</title>
+    <meta content="Portfolio of Enterprise AI Engineering apps and experiments." name="description"/>
+    <link href="/sitemap.xml" rel="sitemap" title="Sitemap" type="application/xml"/>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <h1>Apps & Experiments</h1>
+
+      <div class="app-grid">
+
+        <!-- Zelf Reflection -->
+        <article class="app-card">
+          <div class="app-image-container">
+            <img src="zelf-preview-opt.png" alt="Zelf Reflection Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">Zelf Reflection <span class="pill">Preview</span></h2>
+            <div class="app-description">
+              Reflective companion emphasizing calm, memory, and guided presence.
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Enter name, accept terms, manage memory/notes, adjust presence/music presets, enter reflection space.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- IdeaPad -->
+        <article class="app-card">
+          <div class="app-image-container">
+            <img src="ideapad-preview-opt.png" alt="IdeaPad Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">IdeaPad <span class="pill">Preview</span></h2>
+            <div class="app-description">
+              Creative partner that captures idea sessions with persona controls and a notepad.
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Provide name, accept terms, activate Anchor persona, clear memory, review idea log.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gemini Multiturn TTS Demo -->
+        <a href="https://multiturn-demo.rmax.app" class="app-card" style="text-decoration:none; color:inherit;">
+          <div class="app-image-container">
+            <img src="multiturn-demo-opt.png" alt="Gemini Multiturn TTS Demo Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">Gemini Multiturn TTS Demo</h2>
+            <div class="app-description">
+              Script-driven interface for multi-speaker dialogues using Gemini voices.
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Configure speakers/voices, add/import/export dialogue, set style instructions, provide Gemini API key, generate audio.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Maxi-Tutor -->
+        <article class="app-card">
+          <div class="app-image-container">
+            <img src="maxi-tutor-preview-opt.png" alt="Maxi-Tutor Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">Maxi-Tutor <span class="pill">Preview</span></h2>
+            <div class="app-description">
+              Spanish coach (Rioplatense accent) that guides you through conversations and lessons.
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Enter name, accept terms, explore conversation/lesson/accent tools, start mic-led practice.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Agent Font Compare -->
+        <a href="https://agent-font-compare.rmax.app" class="app-card" style="text-decoration:none; color:inherit;">
+          <div class="app-image-container">
+            <img src="agent-font-compare-opt.png" alt="Agent Font Compare Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">Agent Font Compare</h2>
+            <div class="app-description">
+              Compare UI/monospace fonts for AI interfaces with real sample text (Rust code).
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Choose UI and code fonts, switch scenarios, copy code snippets, toggle dark mode.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Lotta Ari Assistant (Private) -->
+        <!--
+        <article class="app-card">
+          <div class="app-image-container">
+            <img src="lotta-ari-assistant-opt.png" alt="Lotta Ari Assistant Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">Lotta Ari Assistant <span class="pill">Private</span></h2>
+            <div class="app-description">
+              Brazilian Portuguese voice tutor offering accent labs, contrast drills, and lesson mode.
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Tap to start speaking, choose Accent Lab, Contrast, or Lesson Mode, practice with microphone.</p>
+            </div>
+          </div>
+        </article>
+        -->
+
+        <!-- Gemma Voice Assistant (Private) -->
+        <!--
+        <article class="app-card">
+          <div class="app-image-container">
+            <img src="gemma-assistant-opt.png" alt="Gemma Voice Assistant Screenshot" class="app-image" loading="lazy">
+          </div>
+          <div class="app-content">
+            <h2 class="app-title">Gemma Voice Assistant</h2>
+            <div class="app-description">
+              Voice-first companion with persona buttons, notepad, and idea tracking.
+            </div>
+            <div class="app-capabilities">
+              <h4>What you can do</h4>
+              <p>Tap to talk, toggle captions, open notepad, end session, switch personas.</p>
+            </div>
+          </div>
+        </article>
+        -->
+
+      </div>
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

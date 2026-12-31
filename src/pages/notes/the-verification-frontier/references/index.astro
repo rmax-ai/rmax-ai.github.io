@@ -1,0 +1,32 @@
+---
+import Site from "../../../../layouts/Site.astro";
+import Footer from "../../../../components/Footer.astro";
+import Body from "../../../../content/notes/the-verification-frontier/references/references.mdx";
+const thoughts = [
+  "I follow a claim back to the observation behind it.",
+  "I keep the date beside the evidence I checked.",
+  "I need the domain before I can test the statement.",
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>The Verification Frontier — research references — rmax.ai</title>
+    <meta content="Sources, evidence limits and the public Collatz reduction." name="description"/>
+    <meta content="Max" name="author"/>
+    <link href="https://rmax.ai/notes/the-verification-frontier/references/" rel="canonical"/>
+    <meta content="The Verification Frontier — research references" property="og:title"/>
+    <meta content="Sources, evidence limits and the public Collatz reduction." property="og:description"/>
+    <meta content="https://rmax.ai/notes/the-verification-frontier/references/" property="og:url"/>
+    <meta content="article" property="og:type"/>
+    <meta content="2026-12-09" property="article:published_time"/>
+    <meta content="2026-12-09" property="article:modified_time"/>
+    <link href="/styles/substack-cta.css" rel="stylesheet"/>
+    <script is:inline defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article><Body /></article>
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

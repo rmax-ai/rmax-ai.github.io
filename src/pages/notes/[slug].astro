@@ -1,9 +1,6 @@
 ---
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { publishedNotes, type Note } from '../../lib/notes';
 import Article from '../../components/Article.astro';
-import Edition from '../../components/Edition.astro';
 
 export async function getStaticPaths() {
   return (await publishedNotes()).map(note => ({
@@ -12,8 +9,5 @@ export async function getStaticPaths() {
 }
 interface Props { note: Note }
 const { note } = Astro.props;
-// An edit, including metadata, automatically opts into the Markdown renderer.
-const unchanged = note.original && createHash('sha256')
-  .update(readFileSync('notes/' + note.entry.id)).digest('hex') === note.original.sha256;
 ---
-{unchanged ? <Edition path={'notes/' + note.slug + '/index.html'} /> : <Article note={note} />}
+<Article note={note} />

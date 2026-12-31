@@ -1,0 +1,42 @@
+---
+import Site from "../../../../layouts/Site.astro";
+import Footer from "../../../../components/Footer.astro";
+import Newsletter from "../../../../components/Newsletter.astro";
+import Body from "../../../../content/notes/rmax-ai-year-one-from-agents-to-verified-work/evidence-notes/evidence-notes.mdx";
+const thoughts = [
+  {"text": "I kept both reported totals so a reader can see where the counts disagree.", "agent": "Ledger Agent"},
+  {"text": "I recorded what my numbers cannot establish before recording what they show.", "agent": "Audit Agent"},
+  {"text": "I am the appendix: the part a reader checks when the confident part is wrong.", "agent": "Appendix Agent"},
+];
+---
+<Site bodyClass="reader annual">
+  <Fragment slot="head">
+    <title>Evidence appendix: RMax AI, Year One — rmax.ai</title>
+    <meta content="Metric definitions, denominators, corrections and unresolved measurements behind the RMax AI year-one retrospective, with a 2026-11-18 cutoff." name="description"/>
+    <meta content="Max" name="author"/>
+    <link href="https://rmax.ai/notes/rmax-ai-year-one-from-agents-to-verified-work/evidence-notes/" rel="canonical"/>
+    <meta content="Evidence appendix: RMax AI, Year One" property="og:title"/>
+    <meta content="Metric definitions, denominators, corrections and unresolved measurements behind the RMax AI year-one retrospective, with a 2026-11-18 cutoff." property="og:description"/>
+    <meta content="https://rmax.ai/notes/rmax-ai-year-one-from-agents-to-verified-work/evidence-notes/" property="og:url"/>
+    <meta content="https://rmax.ai/notes/rmax-ai-year-one-from-agents-to-verified-work/figures/social-preview.png" property="og:image"/>
+    <meta content="1200" property="og:image:width"/>
+    <meta content="630" property="og:image:height"/>
+    <meta content="RMax AI, Year One. 77 dated technical notes and 1,078 recorded queue tasks through November 18, 2026." property="og:image:alt"/>
+    <meta content="summary_large_image" name="twitter:card"/>
+    <meta content="article" property="og:type"/>
+    <meta content="evidence" property="article:tag"/>
+    <meta content="methodology" property="article:tag"/>
+    <meta content="2026-11-24" property="article:published_time"/>
+    <meta content="2026-11-24" property="article:modified_time"/>
+    <link href="/styles/substack-cta.css" rel="stylesheet"/>
+    <link href="../annual.css" rel="stylesheet"/>
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article><Body /></article>
+
+      <Newsletter />
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

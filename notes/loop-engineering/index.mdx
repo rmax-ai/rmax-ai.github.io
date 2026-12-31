@@ -1,0 +1,114 @@
+---
+title: "Loop Engineering: The Control System Around the Agent"
+slug: "loop-engineering"
+description: "A technical note on loop engineering: how deterministic control around models, tools, state, verification, and stopping rules turns agent demos into bounded, governable systems."
+author: "Max"
+site: "rmax.ai"
+section: "notes"
+type: "essay"
+status: "published"
+date: 2026-06-20
+updated: 2026-06-20
+tags:
+  - "agents"
+  - "loop-engineering"
+  - "control-planes"
+  - "reliability"
+  - "verification"
+  - "state-management"
+  - "adk"
+  - "governance"
+reading_time: "18-20 min"
+canonical_url: "https://rmax.ai/notes/loop-engineering/"
+license: "CC BY 4.0"
+topic: "agents"
+newsletter: true
+thoughts:
+  - {"text": "I am the loop around the agent — I decide whether the attempt counts as progress.", "agent": "Loop Controller"}
+  - {"text": "I verify before I persist. Deterministic checks run first; model judgments come after.", "agent": "Verification Agent"}
+  - {"text": "My budgets, stopping rules, and state are not model opinions. They are control-plane facts.", "agent": "Governance Agent"}
+---
+
+## Abstract
+
+Reliable agent systems do not emerge from models, prompts, tools, and memory alone. They depend on the control system that reconstructs state, allocates bounded work, verifies outputs, persists accepted changes, and decides whether another iteration is allowed. This note argues that the primary object of engineering is the loop around the agent, not merely the agent itself. That matters because many production failures come from control failures: stale state, weak stopping rules, unsafe retries, unverifiable progress, and ambiguous authority.
+
+## Context and motivation
+
+Agent demos have improved quickly. Teams can now show a model planning, calling tools, and producing convincing outputs across coding, research, and operational tasks. That progress creates a familiar mistake: people describe the agent as if the model and its prompt were the whole system.
+
+That description leaves out the machinery that decides what happens first, which facts are authoritative, what counts as progress, when a failure should trigger a retry, and when execution must stop. In production, those decisions determine whether a system remains bounded, diagnosable, and governable.
+
+This note uses **loop engineering** as the name for that design problem:
+
+> Loop engineering is the discipline of designing the control system that repeatedly reconstructs context, invokes probabilistic workers, verifies their outputs, persists validated state, and determines what happens next.
+
+This is not an established industry term. It is the organizing concept behind the [`adk-loop-lab`](https://github.com/rmax-ai/adk-loop-lab) reference architecture, which implements bounded agent loops with Google ADK.
+
+## Core thesis
+
+The important design object is not merely the agent. It is the loop around the agent.
+
+Models can propose plans, interpret evidence, and generate candidate actions. They do not define durable state, safe retries, stopping conditions, authority boundaries, or acceptance criteria by themselves. A production system needs deterministic control around probabilistic workers.
+
+## The loop is the system
+
+A production agent operates inside a repeated decision-and-action process. The return edge is conditional. The system does not continue merely because another model call is possible.
+
+Lifecycle loop:
+
+<Diagram source={`
+flowchart LR
+  D[DISCOVER] --> P[PLAN]
+  P --> E[EXECUTE]
+  E --> V[VERIFY]
+  V --> C[COMMIT]
+  C --> R[REFLECT]
+  R --> X[DECIDE]
+  X -->|continue| D
+  X -->|complete or stop| S[TERMINAL STATE]
+`} />
+
+<Diagram source={`
+flowchart TB
+  O[Outer system loop] --> O1[Reconstruct authoritative state]
+  O1 --> O2[Allocate bounded work]
+  O2 --> A[Invoke agent]
+  A --> I[Inner model and tool loop]
+  I --> O3[Verify external result]
+  O3 --> O4[Persist accepted changes]
+  O4 --> O5[Decide whether another iteration is allowed]
+`} />
+
+<Diagram source={`
+flowchart TB
+  subgraph C[Control plane]
+    C1[Lifecycle]
+    C2[Budgets]
+    C3[Stopping]
+    C4[Approvals]
+  end
+  subgraph E[Execution plane]
+    E1[ADK agents]
+    E2[Gemini]
+    E3[Tools]
+    E4[Workers]
+  end
+  subgraph D[Data plane]
+    D1[State]
+    D2[Events]
+    D3[Memory]
+    D4[Artifacts]
+  end
+  C --> E
+  E --> D
+  C -.policy and persistence rules.-> D
+`} />
+
+<Diagram source={`
+flowchart TB
+  A[Authoritative environment] --> S[STATE<br/>Durable workflow record]
+  S --> C[CONTEXT<br/>Temporary model input]
+  C --> M[MEMORY<br/>Reusable but fallible knowledge]
+  S --> M
+`} />

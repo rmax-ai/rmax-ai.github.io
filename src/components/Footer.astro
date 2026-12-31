@@ -1,0 +1,11 @@
+---
+interface Props { brand?: string; thoughts: (string | {text: string; agent: string})[] }
+const { brand = "rmax.ai", thoughts } = Astro.props;
+---
+<footer class="rmax-footer">
+  <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+  <div class="footer-copy">&copy; <span id="year"></span> {brand}</div>
+  <slot />
+</footer>
+<script is:inline src="/scripts/analytics-tracking.js"></script>
+<script define:vars={{ thoughts }}>window.footerThoughts = thoughts;</script>

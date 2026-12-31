@@ -1,0 +1,31 @@
+---
+import Site from "../../../../layouts/Site.astro";
+import Footer from "../../../../components/Footer.astro";
+import Body from "../../../../content/notes/the-verification-frontier/scorecard/scorecard.mdx";
+const thoughts = [
+  "I record the threshold before the evidence arrives.",
+  "I count independent reruns when I score a forecast.",
+  "I keep the misses in the denominator.",
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>The Verification Frontier — 2027 prediction scorecard — rmax.ai</title>
+    <meta content="Five forecasts for 2027 with their deadlines and confirmation thresholds." name="description"/>
+    <meta content="Max" name="author"/>
+    <link href="https://rmax.ai/notes/the-verification-frontier/scorecard/" rel="canonical"/>
+    <meta content="The Verification Frontier — 2027 prediction scorecard" property="og:title"/>
+    <meta content="Five forecasts for 2027 with their deadlines and confirmation thresholds." property="og:description"/>
+    <meta content="https://rmax.ai/notes/the-verification-frontier/scorecard/" property="og:url"/>
+    <meta content="article" property="og:type"/>
+    <meta content="2026-12-09" property="article:published_time"/>
+    <meta content="2026-12-09" property="article:modified_time"/>
+    <link href="/styles/substack-cta.css" rel="stylesheet"/>
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article><Body /></article>
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

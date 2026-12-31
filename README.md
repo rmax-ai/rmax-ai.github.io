@@ -16,7 +16,7 @@ rMax.AI is an agent-first research lab focused on building, evaluating, and publ
 - inbox/: captured ideas and raw inputs that feed agent workflows.
 - processed/: agent-produced drafts and intermediate artifacts.
 - [Research tooling](docs/researchctl.md) scaffolds commissions and checks staged evidence, citations and figures.
-- notes/: note sources and historical editions.
+- notes/: Markdown and MDX articles with their media.
 - research/: longer-form projects, experiments and notebooks.
 - scripts/: helper scripts (e.g., scripts/generate-sitemap.py).
 - docs/: supporting documentation and operational playbooks.
@@ -57,7 +57,7 @@ A reviewer checked **six changes** in thirty minutes.
 
 The filename gives the stable URL `/notes/verification-costs/`. Use lowercase words separated by hyphens. The title, description and ISO date are required. The template supplies the main heading, author (Max) and reading time. Topic is optional and accepts `agents` (default), `knowledge` or `verify`. Set `status: draft` to omit the page from publication. Dates control order, not scheduling. Keep confidential drafts outside this public repository.
 
-A build generates the article, the latest four on the homepage, the full archive used by search and reading tools, both Markdown indexes, the sitemap and RSS. Do not edit the lists, create HTML or add a new entry to `editions.json`.
+A build generates the article, the latest four on the homepage, the full archive used by search and reading tools, both Markdown indexes, the sitemap and RSS. The build discovers notes automatically. Only the article source needs to change.
 
 For local media use `notes/verification-costs/index.md` with assets alongside it. Use one form per slug. The format also accepts the existing metadata in `notes/schema.yaml`. For interactive content use `.mdx` and import a component after the frontmatter. For example, in `notes/verification-costs.mdx` use
 
@@ -71,11 +71,34 @@ MDX can execute code at build time. Review imports and expressions like other so
 
 ## Build and preview
 
-Use Node from `.node-version` and Python 3. Run `npm ci`, then `npm run dev` for local editing. Run `npm test` before merging. This builds the site, runs route and repository checks and compiles disposable Markdown and MDX articles outside the working tree. Run `npm run preview` to serve the tested `dist/`. With Chromium installed, run `node tests/browser.mjs` against that preview. Set `CHROMIUM` to a local executable or `TEST_SITE` to a different preview origin if needed.
+Use Node from `.node-version` and Python 3. Run `npm ci`, then `npm run dev` for local editing. Run `npm test` before merging. This builds the site, runs route and repository checks and compiles disposable Markdown and MDX articles outside the working tree. Run `npm run preview` to serve the tested `dist/`. With Chromium installed, run `node tests/browser.mjs` for reading tools and `node tests/media.mjs` for diagram rendering, image decoding and media playback. Set `CHROMIUM` to a local executable or `TEST_SITE` to a different preview origin if needed.
 
-### Historical editions
+### Media in articles
 
-The 87 original Markdown files drive discovery. Their unchanged, hand-typeset HTML editions retain audio, equations, art direction, custom layouts and anchors. `src/lib/editions.json` records their original Markdown digests, reading topics and tie order. Only an exact match uses the historical HTML. Editing an original Markdown file, including its metadata, switches that article to the standard template. Before merging such an edit, carry over any media or custom markup unique to the historical HTML into Markdown or MDX and check its anchors. Standalone pages, companions and the redirect are listed in `src/lib/routes.ts`. Shared assets live in `public/`.
+All 87 migrated articles use `notes/<slug>/index.mdx`. Edit the MDX directly. The historical `/notes/<slug>/index.md` download serves the same source. The layout supplies the title, byline, canonical URL and footer. Keep published heading IDs when editing headings.
+
+The article template provides the following components without imports. Keep each block on its own with a blank line on each side.
+
+```mdx
+<AudioPlayer src="podcast.mp3" ogg="podcast.ogg" label="Listen to the discussion" />
+
+<VideoPlayer src="demo.mp4" label="Review workflow" />
+
+<Diagram source={`
+flowchart LR
+  A[Propose] --> B[Review]
+  B --> C[Deliver]
+`} />
+
+<Figure src="overview.svg" alt="The three stages of review"
+  alternate="overview-wide.svg" media="(min-width: 701px)">
+  A proposal passes through review before delivery.
+</Figure>
+```
+
+The audio player accepts an optional OGG alternative. Video accepts `poster` and `captions` URLs. Mermaid loads from the site on pages with diagrams. When JavaScript is unavailable readers can still see the diagram source. Use `math: true` for display equations and `newsletter: true` for the subscription form.
+
+Companion articles live in `src/content/`. Astro pages and the historical redirect live in `src/pages/`. Shared assets live in `public/`. The standalone sitemap entries are listed in `src/lib/routes.ts`.
 
 ### Deployment
 

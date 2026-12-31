@@ -1,5 +1,4 @@
-// Reviewed standalone pages only. A draft's companion pages must not be
-// discovered just because they have an HTML file.
+// Standalone sitemap entries. Article URLs come from the notes collection.
 export const redirect = 'notes/one-week-rmax-ai-autonomous-agent-control-plane';
 export const pages = [
   'apps', 'projects', 'research', 'research/charter', 'start-here', 'new-to-ai-fde', 'token',

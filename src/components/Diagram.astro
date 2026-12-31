@@ -1,0 +1,40 @@
+---
+interface Props { source: string }
+---
+<pre class="mermaid">{Astro.props.source.trim()}</pre>
+
+<script>
+  import library from 'mermaid/dist/mermaid.min.js?url';
+
+  // Astro includes this script once per page. Leave the source readable if
+  // scripts are disabled, or one chart in the article fails to render.
+  const script = document.createElement('script');
+  script.src = library;
+  script.onload = async () => {
+    const { mermaid } = window as unknown as Window & { mermaid: typeof import('mermaid').default };
+    const dark = document.querySelector('[data-diagram-theme="dark"]');
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: dark ? 'dark' : 'base',
+      themeCSS: '.label foreignObject { overflow: visible; }',
+      flowchart: { htmlLabels: true, useMaxWidth: true },
+      themeVariables: dark ? {} : {
+        background: 'transparent', primaryColor: '#1a1a2e', primaryBorderColor: '#7c3aed',
+        primaryTextColor: '#e6eef8', lineColor: '#94a3b8', secondaryColor: '#16213e',
+        tertiaryColor: '#0b1220', clusterBkg: 'transparent', clusterBorder: '#334155',
+        edgeLabelBackground: '#0f1724', nodeBorder: '#334155', mainBkg: '#1a1a2e',
+      },
+    });
+    for (const node of document.querySelectorAll<HTMLElement>('.mermaid')) {
+      const source = node.textContent;
+      try {
+        await mermaid.run({ nodes: [node] });
+        node.dataset.rendered = 'true';
+      } catch (error) {
+        node.textContent = source;
+        console.error('Diagram rendering failed', error);
+      }
+    }
+  };
+  document.head.append(script);
+</script>

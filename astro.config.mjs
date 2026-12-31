@@ -7,6 +7,6 @@ export default defineConfig({
   output: 'static',
   outDir: process.env.SITE_OUTPUT || './dist',
   compressHTML: false,
-  integrations: [mdx(), react()],
+  integrations: [mdx({ smartypants: false }), react()],
   devToolbar: { enabled: false },
 });

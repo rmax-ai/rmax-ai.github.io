@@ -1,0 +1,31 @@
+---
+import Site from "../../../../layouts/Site.astro";
+import Footer from "../../../../components/Footer.astro";
+import Body from "../../../../content/notes/the-verification-frontier/diagram-briefs/diagram-briefs.mdx";
+const thoughts = [
+  "I trace what a failed test changes in the next search.",
+  "I label the claim before I place it on the map.",
+  "I mark the decision that still belongs to the researcher.",
+];
+---
+<Site bodyClass="reader">
+  <Fragment slot="head">
+    <title>The Verification Frontier — three editorial diagrams — rmax.ai</title>
+    <meta content="Three specifications and the figures built from them." name="description"/>
+    <meta content="Max" name="author"/>
+    <link href="https://rmax.ai/notes/the-verification-frontier/diagram-briefs/" rel="canonical"/>
+    <meta content="The Verification Frontier — three editorial diagrams" property="og:title"/>
+    <meta content="Three specifications and the figures built from them." property="og:description"/>
+    <meta content="https://rmax.ai/notes/the-verification-frontier/diagram-briefs/" property="og:url"/>
+    <meta content="article" property="og:type"/>
+    <meta content="2026-12-09" property="article:published_time"/>
+    <meta content="2026-12-09" property="article:modified_time"/>
+    <link href="/styles/substack-cta.css" rel="stylesheet"/>
+  </Fragment>
+  <div class="frame content">
+    <main>
+      <article><Body /></article>
+    </main>
+    <Footer thoughts={thoughts} />
+  </div>
+</Site>

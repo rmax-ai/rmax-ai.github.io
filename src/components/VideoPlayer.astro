@@ -1,0 +1,9 @@
+---
+interface Props { src: string; label: string; poster?: string; captions?: string }
+const { src, label, poster, captions } = Astro.props;
+---
+<video class="project-video" controls preload="metadata" playsinline aria-label={label} poster={poster}>
+  <source src={src} type="video/mp4" />
+  {captions && <track kind="captions" src={captions} srclang="en" label="English" />}
+  Your browser does not support the video tag.
+</video>
