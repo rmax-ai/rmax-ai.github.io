@@ -1,0 +1,77 @@
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { extname } from 'node:path';
+// Fail closed to the 2D view on machines without WebGL.
+const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM,
+    args: ['--disable-webgl', '--disable-dev-shm-usage'],
+});
+try {
+    const page = await browser.newPage();
+    const requests = [];
+    page.setDefaultTimeout(10000);
+    await page.route('**/*', (r) => {
+        let { origin, pathname } = new URL(r.request().url());
+        if (origin !== 'https://site.test') return r.abort();
+        requests.push(pathname);
+        if (pathname.endsWith('/')) pathname += 'index.html';
+        if (!['.js', '.css', '.html', '.svg', '.png', '.woff2'].includes(extname(pathname)))
+            return r.abort();
+        return r.fulfill({ path: fileURLToPath(new URL('..' + pathname, import.meta.url)) });
+    });
+    await page.goto('https://site.test/');
+    await page.locator('#reading-path').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [
+        320, 360, 375, 390, 430, 480, 640, 740, 741, 750, 768, 790, 820, 860, 900, 901, 980, 1024, 1050,
+        1051, 1080, 1100, 1140, 1200, 1280, 1366, 1440, 1600, 1700, 1920, 2560, 3200,
+    ]) {
+        await page.setViewportSize({ width, height: 800 });
+        const issues = await page.evaluate(() => {
+            const button = document.querySelector('[data-orbit-open]');
+            const o = button.getBoundingClientRect();
+            const overlap = [...document.querySelectorAll('.hero .actions > *,.hero-motion,.hero h1')]
+                .filter((el) => {
+                    const b = el.getBoundingClientRect();
+                    return (
+                        b.width > 0 &&
+                        b.height > 0 &&
+                        o.left < b.right + 4 &&
+                        o.right > b.left - 4 &&
+                        o.bottom > b.top - 4 &&
+                        o.top < b.bottom + 4
+                    );
+                })
+                .map((a) => a.textContent.trim());
+            if (document.documentElement.scrollWidth > innerWidth + 1) overlap.push('overflow');
+            if (!button.contains(document.elementFromPoint(o.x + o.width / 2, o.y + o.height / 2)))
+                overlap.push('covered');
+            return overlap;
+        });
+        assert.deepEqual(issues, [], width + ' ' + issues);
+    }
+    console.log('Hero controls fit at all tested widths');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.click('.hero-motion');
+    assert.equal(await page.getAttribute('.hero-motion', 'title'), 'Pause animation');
+    await page.click('.hero-motion');
+    assert.equal(await page.getAttribute('.hero-motion', 'title'), 'Play animation');
+    await page.click('[data-orbit-open]');
+    assert(!requests.includes('/orbit/model.js'));
+    await page.click('[data-orbit-mode]');
+    await page.waitForSelector('[data-orbit-fallback]:visible');
+    assert(requests.includes('/orbit/model.js'));
+    await page.click('[data-reaction=joy]');
+    await page.click('[data-orbit-pause]');
+    await page.getByText('Resume', { exact: true }).click();
+    await page.getByText('Pause', { exact: true }).click();
+    await page.click('[data-orbit-guide]');
+    await page.waitForSelector('#reading-goal');
+    await page.keyboard.press('Escape');
+    await page.click('.menu-toggle');
+    await page.waitForSelector('#site-nav:visible');
+    console.log('Observatory, WebGL fallback, pause, resume, guide, mobile menu passed');
+} finally {
+    await browser.close();
+}

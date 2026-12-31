@@ -1,0 +1,3 @@
+/orbit/app.js linguist-generated=true
+# Preserve bundled Three.js shader strings byte-for-byte.
+/orbit/model.js linguist-generated=true -diff
