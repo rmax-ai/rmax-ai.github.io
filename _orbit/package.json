@@ -1,0 +1,10 @@
+{
+    "name": "rmax-orbit",
+    "private": true,
+    "dependencies": {
+        "three": "0.180.0"
+    },
+    "devDependencies": {
+        "playwright-core": "1.66.0"
+    }
+}

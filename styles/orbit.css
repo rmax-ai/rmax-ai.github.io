@@ -1,0 +1,174 @@
+[data-orbit-open] {
+    --size: clamp(96px, 8.5vw, 142px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    bottom: 4%;
+    right: max(26%, calc(50% - 405px));
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 22px;
+}
+[data-orbit-open] img {
+    width: var(--size);
+    height: var(--size);
+    transition: transform var(--motion) ease;
+    filter: drop-shadow(0 3px 4px #07142335);
+}
+[data-orbit-open] span {
+    border-radius: 99px;
+    padding: 6px 13px;
+    background: var(--panel);
+    color: var(--ink);
+    font: 600 14px/1.35 var(--font-body);
+    box-shadow: 0 2px 6px #07142324;
+    margin-top: -1px;
+}
+[data-orbit-open]:hover img,
+[data-orbit-open]:focus-visible img {
+    transform: translateY(-3px);
+}
+[data-orbit-open]:focus-visible {
+    outline-color: var(--panel);
+    box-shadow: 0 0 0 4px var(--ink);
+}
+[data-theme='dark'] [data-orbit-open] img,
+[data-theme='dark'] [data-orbit-art] svg,
+[data-theme='dark'] .home .sheet:has(#reading-goal) .kicker::before {
+    filter: drop-shadow(0 1px 1px #97bcff) drop-shadow(0 -1px 1px #97bcff);
+}
+.home .sheet:has(#reading-goal) .kicker::before {
+    width: 42px;
+    height: 42px;
+    background: transparent url('/orbit/orbit.svg') center/contain no-repeat;
+}
+#orbit-panel {
+    width: min(415px, 93vw);
+    max-height: 92dvh;
+    padding: clamp(15px, 4vw, 25px);
+}
+.orbit-head,
+.orbit-reactions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.orbit-head h2 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+    margin: 0.1em 0 0;
+}
+.orbit-head em {
+    color: var(--accent);
+    font-weight: 440;
+}
+#orbit-panel button:not(.primary) {
+    font: 600 0.9rem/1.3 var(--font-body);
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    min-height: 44px;
+    padding: 7px 8px;
+    touch-action: manipulation;
+}
+#orbit-panel button[data-orbit-close] {
+    width: 44px;
+    display: grid;
+    place-items: center;
+}
+.orbit-stage {
+    position: relative;
+    margin: 14px 0;
+    display: grid;
+    place-items: center;
+    grid-template-rows: 100%;
+    height: clamp(190px, 33dvh, 296px);
+    border-radius: var(--radius-card);
+    background: var(--tint);
+}
+.orbit-stage [data-orbit-art],
+.orbit-stage canvas {
+    display: block;
+    width: auto;
+    height: calc(100% - 46px);
+    max-width: 100%;
+    aspect-ratio: 1;
+    align-self: start;
+    margin-top: 3px;
+}
+.orbit-stage canvas {
+    touch-action: pan-y;
+    cursor: grab;
+}
+.orbit-stage [data-orbit-art] svg {
+    width: 100%;
+    height: 100%;
+}
+.orbit-stage button {
+    position: absolute;
+    bottom: 6px;
+}
+#orbit-panel .orbit-stage button {
+    min-height: 40px;
+    padding: 7px 13px;
+    font-size: 0.86rem;
+}
+[data-orbit-pause] {
+    left: 8px;
+}
+[data-orbit-mode] {
+    right: 8px;
+}
+.orbit-reactions button {
+    flex: 1;
+}
+#orbit-panel [data-reaction][aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+}
+#orbit-panel button:not(.primary):hover {
+    border-color: var(--muted);
+}
+.orbit-line,
+[data-orbit-fallback] {
+    font-size: 1rem;
+    text-align: center;
+    color: var(--muted);
+    margin: 16px auto;
+    line-height: 1.4;
+    text-wrap: balance;
+}
+[data-orbit-guide] {
+    width: 100%;
+    justify-content: center;
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+    [data-orbit-open] {
+        right: 24%;
+        --size: 90px;
+    }
+}
+@media (max-width: 740px) {
+    [data-orbit-open] {
+        left: 6%;
+        right: auto;
+        bottom: 14px;
+        --size: clamp(80px, 23vw, 116px);
+    }
+}
+@media (max-width: 360px) {
+    #orbit-panel .orbit-reactions button {
+        font-size: 0.83rem;
+        padding-inline: 4px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-orbit-open]:hover img,
+    [data-orbit-open]:focus-visible img {
+        transform: none;
+    }
+}
