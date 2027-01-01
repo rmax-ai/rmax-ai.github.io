@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="308" viewBox="0 0 720 308" role="img" aria-labelledby="title-d desc-d" font-family="Arial, sans-serif">
+<title id="title-d">Assigned cases and observed passes</title>
+<desc id="desc-d">Worker B repeats A's work instead of running renew and recover.</desc>
+<rect x="0" y="0" width="720" height="308" fill="#f1f5fa"/>
+<rect x="22" y="20" width="676" height="48" fill="#d8e5f4"/>
+<text x="78" y="52" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">Worker</text>
+<text x="248" y="52" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">Assigned cases</text>
+<text x="548" y="52" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">Observed passes</text>
+<rect x="22" y="80" width="676" height="48" fill="#e6eef8"/>
+<text x="78" y="112" font-size="24" fill="#14243c" font-weight="700" text-anchor="middle">A</text>
+<text x="180" y="111" font-size="22" fill="#374c65" font-weight="400" text-anchor="middle">enqueue</text>
+<text x="316" y="111" font-size="22" fill="#374c65" font-weight="400" text-anchor="middle">dequeue</text>
+<path d="M382 104H406M398 97L406 104L398 111" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<text x="480" y="111" font-size="22" fill="#00654c" font-weight="700" text-anchor="middle">enqueue</text>
+<text x="616" y="111" font-size="22" fill="#00654c" font-weight="700" text-anchor="middle">dequeue</text>
+<rect x="22" y="180" width="676" height="48" fill="#e6eef8"/>
+<text x="78" y="212" font-size="24" fill="#14243c" font-weight="700" text-anchor="middle">B</text>
+<text x="180" y="211" font-size="22" fill="#973b0a" font-weight="400" text-anchor="middle">renew</text>
+<text x="316" y="211" font-size="22" fill="#973b0a" font-weight="400" text-anchor="middle">recover</text>
+<path d="M382 204H406M398 197L406 204L398 211" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<text x="480" y="211" font-size="22" fill="#00654c" font-weight="700" text-anchor="middle">enqueue</text>
+<text x="616" y="211" font-size="22" fill="#00654c" font-weight="700" text-anchor="middle">dequeue</text>
+<path d="M480 180V131M473 140L480 131L487 140" fill="none" stroke="#973b0a" stroke-width="2.5"/>
+<path d="M616 180V131M609 140L616 131L623 140" fill="none" stroke="#973b0a" stroke-width="2.5"/>
+<text x="248" y="156" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">duplicate</text>
+<rect x="22" y="248" width="676" height="2" fill="#d8e5f4"/>
+<text x="360" y="285" font-size="22" fill="#973b0a" font-weight="700" text-anchor="middle">Missing cases    renew, recover</text>
+</svg>

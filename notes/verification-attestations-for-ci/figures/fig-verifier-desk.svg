@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="378" viewBox="0 0 720 378" role="img" aria-labelledby="title-d desc-d" font-family="Arial, sans-serif">
+<title id="title-d">Verifier decisions</title>
+<desc id="desc-d">The verifier compares obligations with completed cases and routes each outcome.</desc>
+<rect x="0" y="0" width="720" height="378" fill="#f1f5fa"/>
+<rect x="22" y="16" width="328" height="90" fill="#e6eef8"/>
+<rect x="22" y="16" width="328" height="40" fill="#d8e5f4"/>
+<text x="186" y="43" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">controller</text>
+<text x="186" y="88" font-size="22" fill="#374c65" font-weight="400" text-anchor="middle">approved manifest</text>
+<path d="M186 106V146M179 138L186 146L193 138" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<rect x="370" y="16" width="328" height="90" fill="#e6eef8"/>
+<rect x="370" y="16" width="328" height="40" fill="#d8e5f4"/>
+<text x="534" y="43" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">runner</text>
+<text x="534" y="88" font-size="22" fill="#374c65" font-weight="400" text-anchor="middle">observed outcomes</text>
+<path d="M534 106V146M527 138L534 146L541 138" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<rect x="104" y="148" width="512" height="54" fill="#14243c"/>
+<text x="360" y="184" font-size="26" fill="#f1f5fa" font-weight="700" text-anchor="middle">verifier</text>
+<path d="M360 202V225M130 225H590" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<path d="M130 225V249M123 241L130 249L137 241" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<rect x="22" y="251" width="216" height="105" fill="#e6eef8"/>
+<rect x="22" y="251" width="216" height="4" fill="#973b0a"/>
+<text x="130" y="283" font-size="22" fill="#973b0a" font-weight="700" text-anchor="middle">missing</text>
+<path d="M130 294V318M123 310L130 318L137 310" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<text x="130" y="344" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">schedule</text>
+<path d="M360 225V249M353 241L360 249L367 241" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<rect x="252" y="251" width="216" height="105" fill="#e6eef8"/>
+<rect x="252" y="251" width="216" height="4" fill="#973b0a"/>
+<text x="360" y="283" font-size="22" fill="#973b0a" font-weight="700" text-anchor="middle">failed</text>
+<path d="M360 294V318M353 310L360 318L367 310" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<text x="360" y="344" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">investigate</text>
+<path d="M590 225V249M583 241L590 249L597 241" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<rect x="482" y="251" width="216" height="105" fill="#e6eef8"/>
+<rect x="482" y="251" width="216" height="4" fill="#00654c"/>
+<text x="590" y="283" font-size="22" fill="#00654c" font-weight="700" text-anchor="middle">satisfied</text>
+<path d="M590 294V318M583 310L590 318L597 310" fill="none" stroke="#374c65" stroke-width="2.5"/>
+<text x="590" y="344" font-size="22" fill="#14243c" font-weight="700" text-anchor="middle">eligible</text>
+</svg>
