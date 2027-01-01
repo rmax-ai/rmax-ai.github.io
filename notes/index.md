@@ -3,6 +3,9 @@
 
 Thoughts on software, AI, and systems.
 
+### [Which tests ran on this revision? Verification attestations for CI](/notes/verification-attestations-for-ci/)
+*January 1, 2027* — A release gate can check which tests completed on a specific revision by comparing signed execution records with independently defined test obligations.
+
 ### [Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation](/notes/beyond-the-slop-manifesto/)
 *December 19, 2026* — A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.
 

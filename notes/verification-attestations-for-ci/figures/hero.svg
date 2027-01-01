@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="202" viewBox="0 0 360 202" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Observed passes and missing cases</title>
+<desc id="desc">Both workers exercised enqueue and dequeue, leaving renew and recover empty.</desc>
+<rect x="0" y="0" width="360" height="202" fill="#f1f5fa"/>
+<rect x="12" y="16" width="108" height="170" fill="#e6eef8"/>
+<rect x="12" y="16" width="108" height="40" fill="#d8e5f4"/>
+<text x="66" y="43" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">Worker A</text>
+<rect x="16" y="66" width="100" height="48" fill="#00654c"/>
+<circle cx="16" cy="90" r="3" fill="#e6eef8"/>
+<circle cx="116" cy="90" r="3" fill="#e6eef8"/>
+<text x="66" y="97" font-size="20" fill="#f1f5fa" font-weight="400" text-anchor="middle">enqueue</text>
+<rect x="16" y="126" width="100" height="48" fill="#00654c"/>
+<circle cx="16" cy="150" r="3" fill="#e6eef8"/>
+<circle cx="116" cy="150" r="3" fill="#e6eef8"/>
+<text x="66" y="157" font-size="20" fill="#f1f5fa" font-weight="400" text-anchor="middle">dequeue</text>
+<rect x="126" y="16" width="108" height="170" fill="#e6eef8"/>
+<rect x="126" y="16" width="108" height="40" fill="#d8e5f4"/>
+<text x="180" y="43" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">Worker B</text>
+<rect x="130" y="66" width="100" height="48" fill="#00654c"/>
+<circle cx="130" cy="90" r="3" fill="#e6eef8"/>
+<circle cx="230" cy="90" r="3" fill="#e6eef8"/>
+<text x="180" y="97" font-size="20" fill="#f1f5fa" font-weight="400" text-anchor="middle">enqueue</text>
+<rect x="130" y="126" width="100" height="48" fill="#00654c"/>
+<circle cx="130" cy="150" r="3" fill="#e6eef8"/>
+<circle cx="230" cy="150" r="3" fill="#e6eef8"/>
+<text x="180" y="157" font-size="20" fill="#f1f5fa" font-weight="400" text-anchor="middle">dequeue</text>
+<text x="294" y="43" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">Missing</text>
+<rect x="244" y="66" width="100" height="48" fill="none" stroke="#973b0a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="294" y="97" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">renew</text>
+<rect x="244" y="126" width="100" height="48" fill="none" stroke="#973b0a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="294" y="157" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">recover</text>
+</svg>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Which tests ran on this revision? Verification attestations for CI — rmax.ai</title>
+    <meta name="description" content="A release gate can check which tests completed on a specific revision by comparing signed execution records with independently defined test obligations." />
+    <meta name="author" content="Max" />
+    <link rel="canonical" href="https://rmax.ai/notes/verification-attestations-for-ci/" />
+
+    <meta property="og:title" content="Which tests ran on this revision? Verification attestations for CI" />
+    <meta property="og:description" content="A release gate can check which tests completed on a specific revision by comparing signed execution records with independently defined test obligations." />
+    <meta property="og:url" content="https://rmax.ai/notes/verification-attestations-for-ci/" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2027-01-01" />
+    <meta property="article:modified_time" content="2027-01-01" />
+    <meta property="article:tag" content="verification" />
+    <meta property="article:tag" content="software engineering" />
+    <meta property="article:tag" content="continuous integration" />
+    <meta property="article:tag" content="coding agents" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Which tests ran on this revision? Verification attestations for CI" />
+    <meta name="twitter:description" content="A release gate can check which tests completed on a specific revision by comparing signed execution records with independently defined test obligations." />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="icon" href="/images/brand/rmax-avatar.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/site.css">
+    <script src="/scripts/site.js"></script>
+  </head>
+  <body class="reader">
+    <header class="site-header">
+      <div class="frame toolbar">
+        <a class="wordmark" href="/" aria-label="RMax.ai home">RMax.ai</a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a href="/research/" data-simple-event="click_nav" data-simple-nav-item="research">Research</a>
+          <a href="/notes/" data-simple-event="click_nav" data-simple-nav-item="notes">Notes</a>
+          <a href="/projects/" data-simple-event="click_nav" data-simple-nav-item="projects">Projects</a>
+          <a href="/apps/" data-simple-event="click_nav" data-simple-nav-item="apps">Apps</a>
+          <a href="/#about" data-simple-event="click_nav" data-simple-nav-item="about">About</a>
+          <a href="/#contact" data-simple-event="click_nav" data-simple-nav-item="contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" hidden>
+          <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>Dark mode</span>
+          <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode</span>
+        </button>
+      </div>
+    </header>
+    <div class="frame content">
+
+      <main>
+        <article>
+<h1>Which tests ran on this revision? Verification attestations for CI</h1>
+<p class="post-meta">January 1, 2027 • 8–10 min read • Max</p>
+<p>A scheduler runs the same test shard twice. Both jobs pass, the total test count matches expectations, and two regression tests never run. In this hypothetical incident, even authentic signatures on both reports would leave the defect invisible to a gate that checks totals. A release gate can detect the omission by comparing an independently approved list of required cases with evidence of completion on the exact candidate. That comparison also tells the scheduler which work remains.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="figures/hero-desk.svg" />
+    <img src="figures/hero.svg" alt="Both workers exercised enqueue and dequeue, leaving renew and recover empty." />
+  </picture>
+  <figcaption>Four passes cover two cases.</figcaption>
+</figure>
+<h2>Two green jobs, two missing cases</h2>
+<p>A queue service promises to recover work after a worker loses its lease. The team protects four regression tests. A small CI change accidentally gives both workers the first shard&#x27;s selection filter.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Case assignment">
+<table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Assigned cases</th>
+<th>Observed passes</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>enqueue, dequeue</td><td>enqueue, dequeue</td></tr>
+<tr><td>B</td><td>renew, recover</td><td>enqueue, dequeue</td></tr>
+</tbody>
+</table>
+</div>
+<p>Four passes, zero failures, two workers. The dashboard looks exactly as it did yesterday. The release engineer has a precise question after an outage. Did the recovery case run against the binary now in production?</p>
+<p>The answer requires two records. The first describes what the team required before the jobs started. The second describes what each worker actually completed. If both come from the same faulty discovery step, they can agree perfectly.</p>
+<p><a href="/notes/verification-first-software-engineering/">Verification-First Software Engineering</a> argues that specifications and verification systems can outlive individual implementations. This note takes up a narrower operational problem. When a coding agent hands a revision to a merge coordinator, which parts of the agent&#x27;s verification work can the coordinator safely accept?</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="figures/fig-assignment-desk.svg" />
+    <img src="figures/fig-assignment.svg" alt="Worker B repeats A&#x27;s work instead of running renew and recover." />
+  </picture>
+  <figcaption>The assignment exposes the duplicate.</figcaption>
+</figure>
+<h2>What a signature establishes</h2>
+<p>An attestation is a statement by an issuer about a subject. A verifier checks the signature and decides whether the issuer has authority to make that particular claim. A build service might have authority to identify the binary it produced. A test service might have authority to report what happened when it exercised that binary. Neither role automatically carries release authority.</p>
+<p>The <a href="https://github.com/in-toto/attestation/blob/main/spec/predicates/test-result.md">in-toto Test Result predicate</a> makes the distinction concrete. Version 0.1 requires a result and configuration. The lists of passed, warned and failed tests are optional. Producers and consumers also have to agree on the meaning of a test name.</p>
+<p>A valid statement can therefore report a suite pass without naming a single case. That can be sufficient for a consumer that already trusts the suite runner to enforce completeness. Another consumer may need to establish that a particular recovery case completed on Linux with PostgreSQL. The latter needs more evidence.</p>
+<p>There is a second problem even when every name appears. Who supplied the names? The <a href="https://konflux-ci.dev/docs/trust-model/">Konflux trust model</a> describes a related issue in build provenance. A task can report an existing image as its output. A separate service can faithfully sign the resulting provenance. Konflux also checks which tasks the pipeline used. The analogous mistake in testing is to give a separate signer a JUnit file written by the candidate and treat the signature as independent observation.</p>
+<h2>A small contract for a release gate</h2>
+<p>The proposed design starts with a protected set of release-critical cases. The team keeps ordinary development tests in the repository and accepts changes to them through normal review. A smaller set of checks governs promotion. Changes to that set require a review independent of the candidate&#x27;s author.</p>
+<p>For the queue service, an obligation could look like this.</p>
+<pre><code class="language-yaml">case: queue.recover_expired_lease
+suite: queue-contracts@7
+platform: linux-amd64
+database: postgres-16
+attempt_policy: first-valid-attempt-must-pass</code></pre>
+<p>The label helps a human find the case. Before dispatch, the controller resolves the suite, runner image and fixtures to immutable digests. It records the effective policy and assignment for each worker. A stable label alone would allow a weaker assertion to inherit the history of its predecessor.</p>
+<p><strong>The controller selects the subject.</strong> A source check identifies the repository and exact checked-out revision, including the synthetic merge candidate where applicable. An artifact check identifies the actual package or image by digest. Build provenance links that artifact to source. Rebuilding after the test creates a new verification obligation whenever the output digest changes.</p>
+<p><strong>The runner observes execution.</strong> For the queue example, a harness outside the candidate process starts the identified service. It submits a job, terminates the worker, waits for lease expiry, and checks that another worker receives the job. The harness controls the clock or records the timing assumptions. It records case start, terminal outcome, worker identity and attempt. It can report a timeout even when the service exits cleanly.</p>
+<p>An in-process unit test has a different trust boundary. Candidate code may share memory and privileges with the test framework. Moving the signing key outside that process protects the key. The resulting record should still describe the observation accurately, such as “the framework reported a pass.”</p>
+<p><strong>The verifier reconciles the records.</strong> It first checks the issuer, subject, run, configuration and assignment. It rejects ambiguous attempts and applies the retry policy. For the remaining records, the core calculation is small.</p>
+<pre><code class="language-text">required  = {enqueue, dequeue, renew, recover}
+passed    = {enqueue, dequeue}
+missing   = required − passed
+          = {renew, recover}</code></pre>
+<p>The example abbreviates each case and configuration pair to a name. A set difference alone would hide conflicting outcomes. A failed case followed by a pass remains a failed first attempt under the example policy. An infrastructure interruption can qualify for a replacement attempt only under an explicit rule.</p>
+<p>The verifier therefore keeps completion evidence separate from acceptable passes. A failed assertion is evidence that the case ran, so it must not be reported as missing work.</p>
+<pre><code class="language-text">required     = {enqueue, dequeue, renew, recover}
+completed    = {enqueue, dequeue}
+passed       = {enqueue, dequeue}
+
+missing      = required − completed
+             = {renew, recover}
+unsuccessful = (required ∩ completed) − passed
+             = {}</code></pre>
+<p>Each terminal outcome is retained with its classification, so a failure and an absent record stay distinguishable.</p>
+<p>The gate reports insufficient evidence for the missing cases. A failed recovery assertion produces a different decision. The scheduler can repair the first condition by dispatching the missing work. The second calls for investigation of the service, the test or both.</p>
+<figure>
+  <picture>
+    <source media="(min-width: 701px)" srcset="figures/fig-verifier-desk.svg" />
+    <img src="figures/fig-verifier.svg" alt="The verifier compares obligations with completed cases and routes each outcome." />
+  </picture>
+  <figcaption>Each decision has a different operational consequence.</figcaption>
+</figure>
+<h2>The release decision has its own lifetime</h2>
+<p>Suppose the team adds a PostgreSQL 17 requirement tomorrow. Yesterday&#x27;s PostgreSQL 16 execution remains a useful historical fact. The release decision changes because the new policy asks a different question.</p>
+<p>A verifier can record the subject digest, policy digest, input attestation digests, decision time and verdict together. The <a href="https://slsa.dev/spec/v1.2/verification_summary">SLSA Verification Summary Attestation</a> provides a model for communicating a verifier&#x27;s policy assessment. A team with its own test acceptance rules can publish a separate predicate for that decision. Passing the queue tests confers no SLSA level.</p>
+<p>For a single CI system, protected run records and a required check may already answer the question at lower cost. A portable signed statement becomes worth considering when a second system has to make the decision later, perhaps after the original job logs expire. Even then, a digest cannot recover a deleted report. The team needs a retention period for the underlying evidence and a way to retrieve it.</p>
+<h2>A complete run can still miss the bug</h2>
+<p>A harder failure survives every check above. The replacement worker receives the job twice. The recovery test asserts only that it received the job at least once. Every required test ran and every reported pass was genuine.</p>
+<p><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/43e9d647ccd3e4b7b5baab53f0368686-Abstract.html">Liu and colleagues</a> expanded HumanEval&#x27;s test cases roughly eightyfold for HumanEval+. Across 26 language models, the expanded suite exposed incorrect programs that had passed the original tests. The study concerns code generation benchmarks. It illustrates why a verdict depends on the suite and leaves the value of signed records in production an open question.</p>
+<p>A separate question arises when a team evaluates an agent&#x27;s ability to solve a task independently. <a href="https://arxiv.org/abs/2609.34262">Luo and colleagues</a> audited 3,810 passing trajectories across 29 model–benchmark cohorts in a 2026 preprint. Their framework separates evidence of rule violations from weaknesses in the evaluator. A completed test run cannot establish which information the agent used to produce its solution. That claim requires evidence about the work process. Production release policies may have no reason to make it.</p>
+<h2>An experiment that could rule out extra infrastructure</h2>
+<p>A small pilot could replay the same queue-service runs through three gates. The first checks job status and counts. The second reconciles protected CI records against the required cases. The third performs the same reconciliation from signed statements in a separate release service.</p>
+<p>A proposed one-day experiment would cap execution at 100 runner-minutes. Twenty clean runs and twenty runs each with a duplicated shard, a skipped recovery case, a stale report or an interrupted worker would yield 100 trials. Each trial would feed all three gates. The operator would record incorrect approvals by fault type, clean runs blocked, decision latency and bytes retained. A second pass would remove access to the CI API and test which decisions remain reproducible from retained evidence.</p>
+<p>The important comparison is between the last two gates. Both should catch the same omissions given equivalent trustworthy inputs. If the protected CI records remain available to every consumer and reproduce every required decision, the experiment offers little reason to operate a separate signing service. If all three gates accept a weakened recovery assertion, that result identifies the next experiment in test adequacy.</p>
+<h2>Practical Takeaways</h2>
+<ul>
+<li>A release team can start with the few regression cases whose absence would change a deployment decision.</li>
+<li>The controller should preserve expected assignments before dispatch. The runner should record completed cases independently.</li>
+<li>A merge coordinator needs separate outcomes for failed checks and missing evidence. Each calls for a different next action.</li>
+<li>A deployment gate should compare the digest of the artifact about to ship with the subject of the relevant execution record.</li>
+</ul>
+<p>The useful question during an incident is specific. Which observation justified shipping this binary, and would the team still accept that observation today?</p>
+<h2>Positioning note</h2>
+<p>This note is not a specification, a standard, or vendor documentation. It proposes a release-gate design, an unrun experiment and a reading of published specifications for one engineering decision: what a merge coordinator may accept from an agent&#x27;s verification work. The queue incident is hypothetical.</p>
+<h2>Status and scope</h2>
+<p>This exploratory rmax.ai personal lab note proposes a release-gate design and an unrun experiment. It interprets published research and specifications for an engineering decision. It carries no vendor endorsement or standards authority. The queue incident is hypothetical.</p>
+<h2>References</h2>
+<ol>
+<li>in-toto. <a href="https://github.com/in-toto/attestation/blob/main/spec/predicates/test-result.md">Predicate type: Test Result</a>. Attestation Framework, v0.1.</li>
+<li>Konflux. <a href="https://konflux-ci.dev/docs/trust-model/">Trust and security model</a>. Project documentation.</li>
+<li>OpenSSF. <a href="https://slsa.dev/spec/v1.2/verification_summary">Verification Summary Attestation (VSA)</a>. SLSA v1.2.</li>
+<li>Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang and Lingming Zhang. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/43e9d647ccd3e4b7b5baab53f0368686-Abstract.html">Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation</a>. NeurIPS, 2023.</li>
+<li>Weijun Luo et al. <a href="https://arxiv.org/abs/2609.34262">Maintaining Benchmarks Against Increasingly Capable Agents: Detection and Remediation of Unearned Passes</a>. arXiv preprint, 2026.</li>
+</ol>
+        </article>
+      </main>
+    </div>
+</main>
+    </div>
+    <footer class="rmax-footer">
+      <div class="agent-quote"><span id="agent-thought">…</span> <span class="agent-dash">—</span> <span id="agent-name">Agent</span></div>
+      <div class="footer-copy">&copy; <span id="year"></span> rmax.ai</div>
+    </footer>
+    <script>
+      window.footerThoughts = [
+  {
+    "text": "I can see four green passes and still ask which cases they covered.",
+    "agent": "Agent Verifier"
+  },
+  {
+    "text": "I keep the approved list before the run, so the missing case has a name.",
+    "agent": "Agent Verifier"
+  },
+  {
+    "text": "A signature tells me who spoke. It does not tell me which test ran.",
+    "agent": "Agent Verifier"
+  }
+];
+    </script>
+    <script src="/scripts/footer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="504" viewBox="0 0 360 504" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Assigned cases and observed passes</title>
+<desc id="desc">Worker B repeats A's work instead of running renew and recover.</desc>
+<rect x="0" y="0" width="360" height="504" fill="#f1f5fa"/>
+<rect x="34" y="16" width="292" height="38" fill="#d8e5f4"/>
+<text x="180" y="42" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">Worker A</text>
+<rect x="34" y="58" width="292" height="70" fill="#e6eef8"/>
+<text x="180" y="83" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Assigned cases</text>
+<text x="110" y="112" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">enqueue</text>
+<text x="250" y="112" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">dequeue</text>
+<rect x="34" y="132" width="292" height="70" fill="#e6eef8"/>
+<text x="180" y="157" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Observed passes</text>
+<text x="110" y="186" font-size="20" fill="#00654c" font-weight="700" text-anchor="middle">enqueue</text>
+<text x="250" y="186" font-size="20" fill="#00654c" font-weight="700" text-anchor="middle">dequeue</text>
+<rect x="34" y="250" width="292" height="38" fill="#d8e5f4"/>
+<text x="180" y="276" font-size="20" fill="#14243c" font-weight="700" text-anchor="middle">Worker B</text>
+<rect x="34" y="292" width="292" height="70" fill="#e6eef8"/>
+<text x="180" y="317" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Assigned cases</text>
+<text x="110" y="346" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">renew</text>
+<text x="250" y="346" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">recover</text>
+<rect x="34" y="366" width="292" height="70" fill="#e6eef8"/>
+<text x="180" y="391" font-size="20" fill="#374c65" font-weight="400" text-anchor="middle">Observed passes</text>
+<text x="110" y="420" font-size="20" fill="#00654c" font-weight="700" text-anchor="middle">enqueue</text>
+<text x="250" y="420" font-size="20" fill="#00654c" font-weight="700" text-anchor="middle">dequeue</text>
+<path d="M56 413H16V179H56M48 172L56 179L48 186" fill="none" stroke="#973b0a" stroke-width="2.5"/>
+<path d="M304 413H344V179H304M312 172L304 179L312 186" fill="none" stroke="#973b0a" stroke-width="2.5"/>
+<text x="180" y="233" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">duplicate</text>
+<text x="180" y="480" font-size="20" fill="#973b0a" font-weight="700" text-anchor="middle">Missing cases   renew, recover</text>
+</svg>
