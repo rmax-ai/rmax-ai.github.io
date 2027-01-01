@@ -41,6 +41,9 @@ When sources change, which claims, decisions and downstream conclusions require 
 ### [Beyond the Slop Manifesto: Engineering Systems That Scale Verification with Generation](/notes/beyond-the-slop-manifesto/)
 *December 19, 2026* — A shared replay can narrow eight patches to one review, but the team still needs to count time spent fixing the replay and checking rejected patches.
 
+### [One browser at a time on a small ARM64 host](/notes/one-browser-at-a-time-on-a-small-arm64-host/)
+*December 18, 2026* — How a Playwright comparison of Lightpanda and Chromium on a two-CPU ARM64 host shaped the way our agents share one browser and a 704 MiB memory budget.
+
 ### [The Rise of AI-Native Software Engineering: From Writing Code to Engineering Correctness](/notes/ai-native-software-engineering-2027/)
 *December 16, 2026* — When coding agents produce changes faster than teams can assess them, which investments increase trustworthy delivery? A production model and three industry predictions for 2027.
 

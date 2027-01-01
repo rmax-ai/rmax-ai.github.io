@@ -1,38 +1,4 @@
-// The published archive is the catalog. No second index or build step is required.
-const topics = {
-  verify: {
-    label: 'Verification', goal: 'Check a result',
-    terms: 'check verify evaluation evals tests testing benchmark regression quality assurance failure reliability proof',
-  },
-  agents: {
-    label: 'Agent systems', goal: 'Coordinate agents',
-    terms: 'coordinate coordination agents multi swarm handoff delegation workflow teamwork orchestration parallel',
-  },
-  knowledge: {
-    label: 'Knowledge', goal: 'Improve memory',
-    terms: 'knowledge memory evidence retrieval context documents trace provenance sources citations research',
-  },
-};
-
-function parseNotes(source) {
-  return Array.from(source.querySelectorAll('a.note-item'), link => {
-    const meta = link.querySelector('.note-meta');
-    const url = link.getAttribute('href');
-    if (!/^\/notes\/[a-z0-9-]+\/$/.test(url) || !Object.hasOwn(topics, meta.dataset.topic)) {
-      throw new Error('Invalid archive entry');
-    }
-    const [date, length] = meta.textContent.split('•').map(s => s.trim());
-    const title = link.querySelector('.note-title').textContent.trim();
-    const summary = link.querySelector('.note-desc').textContent.trim();
-    return {
-      url, title, summary, date,
-      topic: meta.dataset.topic, length: length.replace(/ read$/, ''),
-      // Use the upper end of a published range to stay within the reader's budget.
-      minutes: Math.max(...length.match(/\d+/g).map(Number)),
-      text: (title + ' ' + summary).toLowerCase(),
-    };
-  });
-}
+import { topics, words, matchesQuery, parseNotes } from './catalog.js';
 
 let catalog;
 async function loadNotes() {
@@ -186,14 +152,54 @@ function link(label, url, className = '') {
   a.href = url;
   return a;
 }
+const exercises = {
+  'beyond-the-slop-manifesto': 'Time a replay of two candidate patches. Include time spent maintaining the replay and checking the rejected patch.',
+  'one-browser-at-a-time-on-a-small-arm64-host': 'Compare two browser runs. Check which process owns each memory measurement before comparing the peaks.',
+  'ai-native-software-engineering-2027': 'Take the last change you shipped. Compare time spent writing code with time spent establishing that it works.',
+  'codex-swarm-weekend': 'Sketch what happens if a worker finishes but its reply never arrives. Which evidence would let you recover without repeating the work?',
+  'the-patch-you-threw-away': 'Replay one rejected patch with an independent test. Would the same patch win today?',
+  'stateful-enterprise-cognition': 'Find two conflicting versions of one fact. Record when each became valid and which source can settle the conflict.',
+  'human-loop-orientation': 'Write down what a reviewer would need to remember to resume an interrupted task tomorrow.',
+};
 function preview(note, back) {
   const sheet = panel('preview', note.title, back);
+  const topic = topics[note.topic];
   const tools = element('div', 'actions');
   tools.append(link('Read full note', note.url, 'primary'), readButton(note), bookmark(note));
-  sheet.append(element('span', 'topic ' + note.topic, topics[note.topic].label),
+  sheet.append(element('span', 'topic ' + note.topic, topic.label),
     element('p', 'date', note.date + ' · ' + note.length),
-    element('p', '', note.summary), tools);
+    element('p', '', note.summary), tools,
+    element('h3', '', 'Try it'), element('p', '', exercises[note.slug] ?? topic.exercise));
+  const related = topic.path.map(slug => notes.find(n => n.slug === slug && n !== note))
+    .find(Boolean) ?? notes.find(n => n.topic === note.topic && n !== note);
+  if (related) {
+    sheet.append(element('h3', '', 'Related reading'), link(related.title, related.url));
+  }
   syncState();
+}
+
+// The four static links provide short editorial copy and work without JavaScript.
+const teasers = new Map([...document.querySelectorAll('#notes .note-item')].map(a =>
+  [a.getAttribute('href'), {
+    title: a.querySelector('.note-title').textContent,
+    summary: a.querySelector('.note-desc').textContent,
+  }]));
+// The newest four in each topic can differ from the homepage selection.
+const topicTeasers = {
+  'what-an-agent-grader-can-prove': ['What an agent grader can prove', 'Twelve runs test the limits of partial evidence.'],
+  'what-is-a-failed-experiment-worth': ['What is a failed test worth?', 'A pagination bug points to the next experiment.'],
+  'rmax-ai-year-one-from-agents-to-verified-work': ['RMax.ai, year one', 'What could we verify across 1,078 delegated tasks?'],
+  'system-one-decision-models-agent-infrastructure': ['Fast decisions for agents', 'Where does a small decision model fit?'],
+  'personality-and-ai-adoption-in-specialized-work': ['When do experts trust AI?', 'What brings specialists back after a first trial?'],
+  'read-the-whole-paper-ai-research-pipelines': ['Read the whole paper', 'What evidence disappears in a handoff?'],
+  'bm25-machine-queries-and-agent-workspaces': ['How machines search', 'Why agent queries change the case for BM25.'],
+  'fde-intake-like-a-technical-leader': ['From intake to a decision', 'How engineers clarify an ambiguous request.'],
+};
+for (const [slug, [title, summary]] of Object.entries(topicTeasers)) {
+  teasers.set('/notes/' + slug + '/', { title, summary });
+}
+function shortDate(date) {
+  return date.replace(/^([A-Za-z]{3})[A-Za-z]* (\d+), \d{4}$/, '$1 $2');
 }
 function renderNotes(container, notes, compact = true) {
   container.replaceChildren();
@@ -201,19 +207,22 @@ function renderNotes(container, notes, compact = true) {
     const row = element('div', 'reading-row ' + note.topic);
     const open = link('', note.url, 'read-note');
     const copy = element('span', 'note-copy');
-    copy.append(element('strong', '', note.title));
+    const teaser = !compact && teasers.get(note.url);
+    copy.append(element('strong', '', teaser ? teaser.title : note.title));
     if (!compact) {
       const meta = element('span', 'note-info');
-      meta.append(element('span', 'topic', topics[note.topic].label), element('span', '', note.date));
+      const date = element('span', '', shortDate(note.date));
+      date.title = note.date;
+      meta.append(element('span', 'topic', topics[note.topic].label), date);
       open.append(meta);
-      copy.append(element('span', '', note.summary));
-    } else {
-      open.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        preview(note, returnTo);
-      });
+      copy.append(element('span', '', teaser ? teaser.summary : note.summary));
     }
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview(note, compact ? returnTo : undefined);
+    });
     const time = element('span', 'duration');
     time.dataset.duration = note.url;
     time.dataset.label = note.length;
@@ -260,9 +269,7 @@ function showSearch(value = '') {
   sheet.append(input);
   const results = browse(sheet, []);
   const search = () => {
-    const terms = input.value.toLowerCase().trim().split(/\s+/);
-    const matches = notes.filter(n => terms.every(t =>
-      n.text.includes(t) || topics[n.topic].label.toLowerCase().includes(t)));
+    const matches = notes.filter(matchesQuery(input.value));
     renderNotes(results, matches);
     if (!matches.length) results.append(element('p', '', 'No matches. Try a different keyword.'));
   };
@@ -272,36 +279,47 @@ function showSearch(value = '') {
   input.focus();
 }
 
-// Consider sets of up to three notes, rewarding topic matches, saved work and variety.
+// Prefer the most relevant article even when several weak matches would fit.
 function plan(goal, budget) {
   const phrase = goal.trim().toLowerCase();
-  const preset = Object.keys(topics).find(key => topics[key].goal.toLowerCase() === phrase);
-  const words = [...new Set(phrase.match(/[a-z0-9]{3,}/g))].filter(w =>
+  const preset = Object.values(topics).find(t =>
+    t.goal.toLowerCase() === phrase || t.aliases.includes(phrase));
+  const terms = [...new Set(words(phrase))].filter(w => w.length >= 3 &&
     !'the for and can how that what have want about are with from'.split(' ').includes(w));
-  const rated = notes.map(note => {
-    const vocabulary = topics[note.topic].terms.split(' ');
-    const score = preset ? Number(preset === note.topic) : words.reduce((sum, word) =>
-      sum + (note.text.includes(word) ? 4 : 0) + (vocabulary.includes(word) ? 3 : 0), 0);
-    return { note, score };
-  });
-  const matched = rated.some(item => item.score);
-  const pool = rated.filter(({note, score}) => (!matched || score) && note.minutes <= budget);
-  let best = { value: 0, picks: [], minutes: 0, matched };
-  function choose(start, picks, minutes, value) {
-    if (value > best.value) best = { value, picks, minutes, matched };
-    if (picks.length === 3) return;
-    for (let i = start; i < pool.length; i++) {
-      const { note, score } = pool[i];
-      if (minutes + note.minutes > budget) continue;
-      const bonus = (read.has(note.url) ? 0 : 6) + (saved.has(note.url) ? 3 : 0)
-        + (!matched && !picks.some(n => n.topic === note.topic) ? 4 : 0);
-      choose(i + 1, [...picks, note], minutes + note.minutes, value + score * 6 + bonus + 1);
+  function relevance(note) {
+    if (preset) {
+      const rank = preset.path.indexOf(note.slug);
+      return rank < 0 ? 0 : preset.path.length - rank;
     }
+    const label = words(note.title);
+    const vocabulary = topics[note.topic].terms.split(' ');
+    return terms.reduce((sum, term) => sum + (label.includes(term) ? 8 :
+      note.text.includes(term) ? 5 : vocabulary.includes(term) ? 1 : 0), 0);
   }
-  choose(0, [], 0, 0);
-  return best;
+  const rated = notes.map(note => ({
+    note, score: relevance(note),
+    preference: Number(saved.has(note.url)) + 2 * Number(!read.has(note.url)),
+  }));
+  const matched = rated.some(item => item.score > 0);
+  const picks = [];
+  let minutes = 0;
+  rated.sort((a, b) => b.score - a.score || b.preference - a.preference);
+  for (const { note, score } of rated) {
+    if (minutes + note.minutes > budget) continue;
+    if (matched ? !score : picks.some(n => n.topic === note.topic)) continue;
+    picks.push(note);
+    minutes += note.minutes;
+    if (picks.length === 3) break;
+  }
+  return { picks, minutes, matched, preset };
 }
-function showGuide(goal = '', budget = 10) {
+
+// Keep the reader's free text in memory only, even when storage is available.
+let guideGoal = '';
+let guideBudget = 10;
+function showGuide() {
+  let budget = guideBudget;
+  const goal = guideGoal;
   const sheet = panel('guide', 'Find a reading path');
   const label = element('label', '', 'What are you working on?');
   const input = element('input', '');
@@ -325,15 +343,18 @@ function showGuide(goal = '', budget = 10) {
   sheet.append(element('p', 'fine', 'Keyword matching runs in this tab. Time estimates use the upper end of each reading range.'));
   function update() {
     for (const b of presets.children) b.setAttribute('aria-pressed', String(b.textContent === input.value));
+    guideGoal = input.value;
+    guideBudget = budget;
     const path = plan(input.value, budget);
     status.textContent = path.picks.length ? 'Your path · ' + path.minutes + ' min' : 'No match within this time';
     why.textContent = !path.picks.length ? 'Try a longer time or another topic.'
-      : path.matched ? 'Ranked by topic, with a preference for saved and unread notes.'
+      : path.preset ? 'Selected for this goal, in suggested reading order.'
+      : path.matched ? 'Ranked by keyword and topic, with a preference for saved and unread notes.'
       : input.value.trim() ? 'No exact topic match. Here’s a sampler across the programs.'
       : 'Choose a goal to narrow down this selection.';
     renderNotes(results, path.picks);
   }
-  returnTo = () => showGuide(input.value, budget);
+  returnTo = showGuide;
   input.addEventListener('input', update);
   update();
 }
@@ -378,21 +399,27 @@ async function homepage() {
   const reveal = button('View all notes', 'plain', () => {
     expanded = !expanded;
     update();
-    if (!expanded) section.scrollIntoView();
+    if (expanded) {
+      listing.querySelectorAll('.read-note')[4]?.focus();
+    } else {
+      section.scrollIntoView();
+    }
   });
   const filters = [['all', 'All'], ...Object.entries(topics).map(([id, t]) => [id, t.label])];
   section.querySelector('.section-title').append(choices(filters, filter, id => {
     filter = id;
-    expanded = false;
     update();
   }));
   const listing = section.querySelector('.note-list');
+  const archive = section.querySelector('.archive-link');
+  listing.before(archive);
   listing.after(reveal);
   function update() {
     const items = notes.filter(n => filter === 'all' || n.topic === filter);
     reveal.hidden = items.length <= 4;
+    archive.hidden = !expanded && !reveal.hidden;
     reveal.setAttribute('aria-expanded', String(expanded));
-    reveal.textContent = expanded ? 'Show fewer ↑' : 'View all notes ↓';
+    reveal.textContent = expanded ? 'Show fewer ↑' : 'View all ' + items.length + ' notes ↓';
     renderNotes(listing, expanded ? items : items.slice(0, 4), false);
   }
   update();
@@ -405,6 +432,7 @@ async function homepage() {
         returnTo = showProgram;
         const sheet = panel(topic, card.querySelector('h3').textContent);
         sheet.append(element('p', '', card.querySelector('p').textContent),
+          element('h3', '', 'Sample experiment'), element('p', '', topics[topic].experiment),
           link('Explore program', card.href, 'primary'), element('h3', '', 'From the notebook'));
         browse(sheet, notes.filter(n => n.topic === topic).slice(0, 3));
       }
@@ -417,7 +445,12 @@ async function homepage() {
     event.preventDefault();
     const sheet = panel('charter', 'Research charter');
     sheet.append(element('p', '', 'Which methods for verifying, coordinating and updating agent systems remain useful as tasks, models and evidence change?'),
-      element('p', '', 'The charter sets out our three research programs, evidence standards and proposed experimental roadmap for 2027.'),
+      element('h3', '', 'Define success before the run'),
+      element('p', '', 'Choose an observable outcome and name the person responsible for accepting it.'),
+      element('h3', '', 'Test a failure case'),
+      element('p', '', 'Try a plausible shortcut. If the test still passes, narrow the claim or improve the test.'),
+      element('h3', '', 'Leave a reproducible record'),
+      element('p', '', 'Share the setup, limits and evidence another team would need to repeat the work.'),
       link('Read the charter', charter.href, 'primary'));
   });
 }

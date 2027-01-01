@@ -72,22 +72,9 @@
     }
 
     const search = document.getElementById('note-search');
-    if (!search) return;
-    const count = document.getElementById('result-count');
-    const notes = [...document.querySelectorAll('.note-item')];
-    function filterNotes() {
-      const query = search.value.trim().toLowerCase();
-      let matches = 0;
-      for (const note of notes) {
-        note.hidden = !note.textContent.toLowerCase().includes(query);
-        if (!note.hidden) matches++;
-      }
-      count.textContent = matches ? matches + (matches === 1 ? ' note' : ' notes')
-        : 'No notes found. Try a different keyword.';
+    if (search) {
+      import('/scripts/catalog.js').then(({ archiveSearch }) => archiveSearch(search))
+        .catch(() => { /* The full static archive stays visible. */ });
     }
-    search.parentElement.hidden = false;
-    search.addEventListener('input', filterNotes);
-    window.addEventListener('pageshow', filterNotes);
-    filterNotes();
   });
 })();
