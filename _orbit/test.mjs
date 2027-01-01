@@ -22,6 +22,10 @@ try {
     });
     await page.goto('https://site.test/', { timeout: 60000 });
     await page.locator('#reading-path').waitFor();
+    await page.locator('.toolbar [data-orbit-open]').waitFor();
+    assert.equal(await page.locator('.hero [data-orbit-open]').count(), 0);
+    const companion = page.locator('[data-orbit-companion]');
+    await companion.waitFor({ state: 'hidden' });
     await page.evaluate(() => document.fonts.ready);
     for (const width of [
         320, 360, 375, 390, 430, 480, 640, 740, 741, 750, 768, 790, 820, 860, 900, 901, 980, 1024, 1050,
@@ -31,16 +35,16 @@ try {
         const issues = await page.evaluate(() => {
             const button = document.querySelector('[data-orbit-open]');
             const o = button.getBoundingClientRect();
-            const overlap = [...document.querySelectorAll('.hero .actions > *,.hero-motion,.hero h1')]
+            const overlap = [...document.querySelectorAll('.toolbar > :is(button, a, nav):not([data-orbit-open])')]
                 .filter((el) => {
                     const b = el.getBoundingClientRect();
                     return (
                         b.width > 0 &&
                         b.height > 0 &&
-                        o.left < b.right + 4 &&
-                        o.right > b.left - 4 &&
-                        o.bottom > b.top - 4 &&
-                        o.top < b.bottom + 4
+                        o.left < b.right - 1 &&
+                        o.right > b.left + 1 &&
+                        o.bottom > b.top + 1 &&
+                        o.top < b.bottom - 1
                     );
                 })
                 .map((a) => a.textContent.trim());
@@ -51,7 +55,7 @@ try {
         });
         assert.deepEqual(issues, [], width + ' ' + issues);
     }
-    console.log('Hero controls fit at all tested widths');
+    console.log('Orbit fits in the toolbar at all tested widths');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click('.hero-motion');
     assert.equal(await page.getAttribute('.hero-motion', 'title'), 'Pause animation');
@@ -71,7 +75,19 @@ try {
     await page.keyboard.press('Escape');
     await page.click('.menu-toggle');
     await page.waitForSelector('#site-nav:visible');
-    console.log('Observatory, WebGL fallback, pause, resume, guide, mobile menu passed');
+    await companion.waitFor({ state: 'hidden' });
+    await page.click('.menu-toggle');
+    await companion.waitFor({ state: 'visible' });
+    const note = '/notes/what-an-agent-grader-can-prove/';
+    await page.goto('https://site.test' + note, { timeout: 60000 });
+    await companion.waitFor({ state: 'visible' });
+    await page.click('[data-orbit-open]');
+    await page.getByRole('button', { name: 'Hide companion' }).click();
+    await page.keyboard.press('Escape');
+    await page.reload({ timeout: 60000 });
+    await page.locator('[data-orbit-open]').waitFor();
+    await companion.waitFor({ state: 'hidden' });
+    console.log('Observatory, WebGL fallback, guide, mobile menu, and note preferences passed');
 } finally {
     await browser.close();
 }

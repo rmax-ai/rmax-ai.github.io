@@ -5,7 +5,7 @@ Commit both browser bundles in `orbit/` with the sources. The build inlines
 `orbit/orbit.svg` for the animated drawing. The static button and reading
 guide reference that same file. Edit the styles directly in `styles/orbit.css`.
 
-The homepage loads the drawing first. Only the 3D control requests the
+The homepage and notes load the drawing first. Only the 3D control requests the
 second bundle, which includes Three.js and its MIT license. GitHub Pages
 serves these files directly, with no build step on deployment.
 
