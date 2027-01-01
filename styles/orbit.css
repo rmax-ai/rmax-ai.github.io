@@ -1,40 +1,60 @@
-[data-orbit-open] {
-    --size: clamp(96px, 8.5vw, 142px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: absolute;
-    bottom: 4%;
-    right: max(26%, calc(50% - 405px));
-    background: none;
-    border: none;
+/* Toolbar access stays available while the companion is tucked away. */
+.toolbar [data-orbit-open] {
+    flex: 0 0 44px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0;
-    border-radius: 22px;
 }
 [data-orbit-open] img {
-    width: var(--size);
-    height: var(--size);
-    transition: transform var(--motion) ease;
-    filter: drop-shadow(0 3px 4px #07142335);
+    display: block;
+    width: 31px;
+    height: 31px;
 }
-[data-orbit-open] span {
-    border-radius: 99px;
-    padding: 6px 13px;
+[data-orbit-companion] {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--orbit-lift, 0px));
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 1px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
     background: var(--panel);
-    color: var(--ink);
-    font: 600 14px/1.35 var(--font-body);
-    box-shadow: 0 2px 6px #07142324;
-    margin-top: -1px;
+    box-shadow: 0 3px 12px #07142322;
+    touch-action: manipulation;
 }
-[data-orbit-open]:hover img,
-[data-orbit-open]:focus-visible img {
-    transform: translateY(-3px);
+[data-orbit-companion] svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
-[data-orbit-open]:focus-visible {
-    outline-color: var(--panel);
-    box-shadow: 0 0 0 4px var(--ink);
+[data-orbit-companion][data-obstructed],
+body:has(dialog[open]) [data-orbit-companion] {
+    visibility: hidden;
+}
+#orbit-panel button[data-orbit-preference] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    border-color: transparent;
+    background: transparent;
+}
+@media (min-width: 741px) and (max-width: 900px) {
+    body:not(.home) .toolbar.has-orbit { width: 94%; }
+    body:not(.home) .has-orbit #site-nav { margin-left: 16px; }
+}
+@media (max-width: 740px) {
+    .toolbar.has-orbit { width: min(94%, var(--measure)); }
+    .has-orbit .wordmark { flex-shrink: 1; min-width: 72px; }
+    [data-orbit-companion] { width: 50px; height: 50px; }
+    body:has(.menu-toggle[aria-expanded=true]) [data-orbit-companion] { visibility: hidden; }
 }
 [data-theme='dark'] [data-orbit-open] img,
+[data-theme='dark'] [data-orbit-companion] svg,
 [data-theme='dark'] [data-orbit-art] svg,
 [data-theme='dark'] .home .sheet:has(#reading-goal) .kicker::before {
     filter: drop-shadow(0 1px 1px #97bcff) drop-shadow(0 -1px 1px #97bcff);
@@ -146,29 +166,9 @@
     width: 100%;
     justify-content: center;
 }
-@media (min-width: 741px) and (max-width: 1050px) {
-    [data-orbit-open] {
-        right: 24%;
-        --size: 90px;
-    }
-}
-@media (max-width: 740px) {
-    [data-orbit-open] {
-        left: 6%;
-        right: auto;
-        bottom: 14px;
-        --size: clamp(80px, 23vw, 116px);
-    }
-}
 @media (max-width: 360px) {
     #orbit-panel .orbit-reactions button {
         font-size: 0.83rem;
         padding-inline: 4px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    [data-orbit-open]:hover img,
-    [data-orbit-open]:focus-visible img {
-        transform: none;
     }
 }

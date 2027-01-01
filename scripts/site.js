@@ -50,9 +50,17 @@
         nav.querySelector('[data-simple-nav-item="' + section + '"]').href = '#' + section;
       }
     }
-    import('/scripts/reading.js').catch(() => {
+    const reading = import('/scripts/reading.js').catch(() => {
       // The static archive and its search remain usable if reading tools fail to load.
     });
+    const note = /^\/notes\/[^/]+\/(?:index\.html)?$/.test(location.pathname) && document.querySelector('main article');
+    if (document.body.classList.contains('home') || note) {
+      const orbitStyle = document.createElement('link');
+      orbitStyle.rel = 'stylesheet';
+      orbitStyle.href = '/styles/orbit.css';
+      orbitStyle.addEventListener('load', () => reading.then(() => import('/orbit/app.js')).catch(() => {}), { once: true });
+      document.head.append(orbitStyle);
+    }
     const setOpen = open => menu.setAttribute('aria-expanded', String(open));
     menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('click', event => {

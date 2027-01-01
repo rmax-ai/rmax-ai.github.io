@@ -1,16 +1,21 @@
 import { rig } from './animate.js';
+import { createCompanion } from './dock.js';
 import art from '../orbit/orbit.svg' with { type: 'text' };
-const hero = document.querySelector('.home .hero');
-if (hero && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal)
-    mount(hero);
-function mount(hero) {
+const themeToggle = document.querySelector('.theme-toggle');
+if (themeToggle && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal)
+    mount();
+
+function mount() {
     const opener = document.createElement('button');
     opener.type = 'button';
     opener.dataset.orbitOpen = '';
     opener.setAttribute('aria-haspopup', 'dialog');
     opener.setAttribute('aria-controls', 'orbit-panel');
-    opener.innerHTML =
-        '<img src="/orbit/orbit.svg" width="100" height="100" alt=""><span>Meet Orbit</span>';
+    opener.setAttribute('aria-label', 'Meet Orbit');
+    opener.title = 'Meet Orbit';
+    opener.innerHTML = '<img src="/orbit/orbit.svg" width="31" height="31" alt="">';
+    themeToggle.before(opener);
+    opener.closest('.toolbar').classList.add('has-orbit');
     const panel = document.createElement('dialog');
     panel.className = 'reading-panel';
     panel.id = 'orbit-panel';
@@ -33,7 +38,8 @@ function mount(hero) {
       <button data-reaction="joy">Joyful</button>
     </div>
     <p class="orbit-line" aria-live="polite"></p>
-    <button class="primary" data-orbit-guide>Find a reading path</button>`;
+    <button class="primary" data-orbit-guide>Find a reading path</button>
+    <button data-orbit-preference>Hide companion</button>`;
     document.body.append(panel);
     const $ = (s) => panel.querySelector(s);
     const svg = $('[data-orbit-art] svg'),
@@ -43,6 +49,7 @@ function mount(hero) {
     const guide = document.getElementById('reading-path');
     const label = $('.orbit-line');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const companion = createCompanion(art, motion, $('[data-orbit-preference]'), opener);
     const flat = rig(null, null, svg);
     let solid,
         model = false,
@@ -136,6 +143,7 @@ function mount(hero) {
         showModel(false);
         $('[data-orbit-guide]').hidden = !guide || guide.hidden;
         panel.showModal();
+        companion.enableOnFirstOpen();
         panel.scrollTop = 0;
     };
     for (const b of actions) b.onclick = () => react(b.dataset.reaction);
@@ -159,5 +167,4 @@ function mount(hero) {
             pause.hidden = true;
         }
     };
-    hero.append(opener);
 }
