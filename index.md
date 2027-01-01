@@ -257,13 +257,20 @@ Why the bottleneck in software engineering is no longer typing code, but context
 
 <!-- ABOUT -->
 ## About
-I’m Max, a software engineer and independent researcher working at the intersection of software engineering, artificial intelligence, and systems design. My background is in mathematics, machine learning, and data-intensive systems.
+I’m Max, a software engineer with a background in mathematics, machine learning and large-scale data systems.
 
-I founded rmax.ai to investigate a question that has become central to my work: **How do we engineer AI systems whose work we can trust, verify, and improve?**
+I run RMax.ai as a semi-autonomous applied AI research lab, with the long-term goal of making its research operations fully autonomous. I direct teams of AI agents that carry out research, experiments and engineering work.
 
-I build and operate agent systems as part of my research. These systems serve as experimental environments for studying verification, coordination, autonomy, and the evolving relationship between humans and intelligent machines.
+The lab itself serves as an experimental environment for studying agent coordination, verification, knowledge management and reliable autonomy. Here I publish experiments, technical notes, research proposals and open-source tools.
 
-Here I publish experiments, field reports, technical essays, and research proposals. I document failures alongside successes, distinguish observations from hypotheses, and share methods that other engineers can test independently.
+<details>
+<summary>Read more about my background</summary>
+
+I started building software in the mid-2000s, working on social networks, vertical search engines and aggregators. In the early 2010s, I worked on large-scale web crawling and data processing projects.
+
+I returned to university to complete my mathematical engineering degree and pursue a master’s, studying applied mathematics and computational simulations. I later worked with deep learning teams to bring ML systems into production. Today, my work focuses on building agentic systems and studying the engineering foundations of reliable autonomy.
+
+</details>
 
 [Research charter](/research/charter/) · [First-year retrospective](/notes/rmax-ai-year-one-from-agents-to-verified-work/)
 
