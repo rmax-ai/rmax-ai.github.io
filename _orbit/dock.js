@@ -1,16 +1,26 @@
 import { createIdle } from './idle.js';
 import { trackReading } from './reading-progress.js';
+import { bindMovement, paintPosition } from './move.js';
 
 const key = 'rmax:orbit';
+const positionKey = 'rmax:orbit:position';
 const controls = 'a[href], button, input, select, textarea, summary, audio[controls], video[controls], iframe';
 
 export function createCompanion(art, motion, preference, opener) {
     let choice = null;
+    let position = null;
     const dock = document.createElement('button');
     dock.type = 'button';
+    dock.draggable = false;
     dock.dataset.orbitCompanion = '';
     dock.hidden = true;
     dock.setAttribute('aria-label', 'Say hello to Orbit');
+    dock.setAttribute('aria-describedby', 'orbit-move-help');
+    const moveHelp = document.createElement('span');
+    moveHelp.id = 'orbit-move-help';
+    moveHelp.hidden = true;
+    moveHelp.textContent = 'Drag Orbit to move it. Use the arrow keys to move it with the keyboard. Home resets the position.';
+    document.body.append(moveHelp);
     dock.innerHTML = art;
     const drawing = dock.querySelector('svg');
     drawing.setAttribute('aria-hidden', 'true');
@@ -42,7 +52,7 @@ export function createCompanion(art, motion, preference, opener) {
 
         // If a large homepage card occupies the corner, look for a nearby gap above it.
         // On articles the companion stays in one position or tucks away.
-        const maxLift = home && compact.matches ? window.innerHeight * 0.28 : 0;
+        const maxLift = !position && home && compact.matches ? window.innerHeight * 0.28 : 0;
         let nextBottom = restingBottom;
         for (const rect of obstructions.sort((a, b) => b.bottom - a.bottom)) {
             if (rect.top < nextBottom && rect.bottom > nextBottom - height) nextBottom = rect.top - 8;
@@ -63,12 +73,14 @@ export function createCompanion(art, motion, preference, opener) {
             !(compact.matches && menu?.getAttribute('aria-expanded') === 'true');
         const hadFocus = document.activeElement === dock;
         dock.hidden = !show;
-        const covered = show && !placeDock();
+        const dragging = dock.hasAttribute('data-orbit-dragging');
+        if (show && !dragging) paintPosition(dock, position);
+        const covered = show && !dragging && !placeDock();
         dock.toggleAttribute('data-obstructed', covered);
         const active = show && !covered;
         if (!active && hadFocus && !document.querySelector('dialog[open]')) opener.focus({ preventScroll: true });
         idle.setActive(active);
-        reading?.setActive(active);
+        reading?.setActive(active && !dragging);
     }
     function schedule() {
         if (choice === 'shown' && frame === null) {
@@ -85,6 +97,12 @@ export function createCompanion(art, motion, preference, opener) {
     function restoreChoice() {
         try {
             choice = localStorage.getItem(key) ?? choice;
+            const saved = localStorage.getItem(positionKey);
+            if (saved !== null) {
+                const point = JSON.parse(saved);
+                if (Array.isArray(point) && point.length === 2 &&
+                    point.every(value => Number.isFinite(value) && value >= 0 && value <= 1)) position = point;
+            }
         } catch {}
         refreshPreference();
     }
@@ -97,7 +115,30 @@ export function createCompanion(art, motion, preference, opener) {
     }
 
     preference.onclick = () => select(choice === 'shown' ? 'hidden' : 'shown');
-    dock.onclick = () => idle.react('touch');
+    bindMovement(dock, {
+        preview(next) {
+            if (lift) {
+                lift = 0;
+                dock.style.removeProperty('--orbit-lift');
+            }
+            paintPosition(dock, next);
+            idle.setActive(false);
+            reading?.setActive(false);
+        },
+        commit(next) {
+            const previous = position;
+            position = next;
+            paintPosition(dock, next);
+            if (next && !placeDock()) position = previous;
+            update();
+            try {
+                if (position) localStorage.setItem(positionKey, JSON.stringify(position));
+                else localStorage.removeItem(positionKey);
+            } catch {}
+        },
+        restore: update,
+        greet: () => idle.react('touch'),
+    });
     window.addEventListener('scroll', schedule, { passive: true, capture: true });
     window.addEventListener('resize', schedule);
     window.addEventListener('pageshow', restoreChoice);

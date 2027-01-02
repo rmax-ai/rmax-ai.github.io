@@ -11,6 +11,7 @@ The format is based on "Keep a Changelog" and this project adheres to Semantic V
 
 ### Changed
 
+- 2027-01-02: Orbit greets keyboard focus. Move the companion by dragging or with the arrow keys, and press Home to reset its position.
 - 2027-01-01: Moved Orbit into the toolbar. After opening its dialog, readers can keep a small animated companion on the homepage and notes, or hide it from the dialog.
 - 2026-12-31: Added Orbit to the homepage with three reactions, an optional 3D view and a shortcut to the reading guide.
 - 2026-12-14: Revised [Building a Codex Swarm in a Weekend: What Broke](notes/codex-swarm-weekend/index.md) in third person, edited prose, three Mermaid diagrams (empty-reply decision, weekend progression, isolated review branch), and seven verified research references. Retitled from the first-person original; `reading_time` now 5–7 min.
